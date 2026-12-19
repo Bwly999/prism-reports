@@ -6,6 +6,7 @@ from urllib.request import urlopen
 from zipfile import ZipFile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from build_skill import files as skill_files
 
 SITE = 'https://bwly999.github.io/prism-reports/'
 ROOT = Path(__file__).resolve().parent
@@ -16,12 +17,11 @@ def verify_kit():
     assert data == (ROOT / 'build/Prism-skill.zip').read_bytes(), 'Online kit and tested archive differ'
     with ZipFile(BytesIO(data)) as archive:
         assert archive.testzip() is None
-        refs = 'prism-reports/references/'
-        for key in (ROOT / 'assets/gallery/web').glob('*.webp'):
-            for suffix in ('.txt', '.html', '-poster.html'):
-                assert archive.read(refs + key.stem + suffix)
-        assert archive.read('prism-reports/SKILL.md') == (ROOT / 'skill/prism-reports/SKILL.md').read_bytes()
-        return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        expected = {p.relative_to(ROOT / 'skill').as_posix(): p for p in skill_files()}
+        assert sorted(archive.namelist()) == sorted(expected)
+        for name, path in expected.items():
+            assert archive.read(name) == path.read_bytes(), name
+        return {'files': len(expected), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
 
 
 def verify(browser, width, height):
@@ -36,6 +36,8 @@ def verify(browser, width, height):
     assert page.url == SITE + '#library'
     assert page.locator('#components').get_attribute('href') == SITE + 'sections/'
     assert page.locator('#charts').get_attribute('href') == SITE + 'charts/'
+    assert page.locator('.libraryTools [download]').get_attribute('href') == SITE + 'Prism-skill.zip'
+    assert page.locator('.libraryTools a').nth(1).get_attribute('href') == 'https://github.com/Bwly999/prism-reports#安装-prism-skill'
     keys = page.eval_on_selector_all('.book', 'cards=>cards.map(c=>c.dataset.v)')
     assert keys[:5] == ['pr', 'issue', 'lab', 'compare', 'tech']
     assert len(set(keys)) == len(keys) == 11

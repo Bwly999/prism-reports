@@ -1,0 +1,11 @@
+{
+  "name": "prism-reports-installer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project-local installer for the Prism report design skill",
+  "bin": {
+    "skill": "./bin/skill.mjs"
+  },
+  "files": ["bin/skill.mjs", "skill/prism-reports"],
+  "engines": { "node": ">=18" }
+}

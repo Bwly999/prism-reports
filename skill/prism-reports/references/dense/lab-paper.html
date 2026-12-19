@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=496"><title>实验报告一图流 · Prism Dense</title>
+<style>@font-face{font-family:Inter;src:url(../../assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ui:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--line:#e4e4e4;--muted:#646464;--edge:1px solid var(--line);--ink:#3386ef;--pale:#e3f3ff;--tint:#aed9fb;--wash:#f2f9ff}
+*{box-sizing:border-box}
+body{font:400 15px/1.62 var(--ui);color:#111;background:#fff;margin:0;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,a,select,input{font:inherit;color:inherit}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+:focus-visible{outline:2px solid #4598f8;outline-offset:3px}
+[hidden]{display:none!important}
+b,strong{font-weight:650;color:#090909}
+h1,h2,h3,p{margin:0}
+.ic{vertical-align:middle;flex:none}
+.issue{--ink:#f67a34;--tint:#ffba86;--pale:#ffe8d4;--wash:#fff6eb}
+.lab{--ink:#eb6276;--pale:#ffe4ea;--wash:#fff5f7;--tint:#ffabb6}
+.compare{--ink:#8a6cf5;--tint:#d0c7fa;--pale:#eee9ff;--wash:#f7f5ff}
+.tech{--ink:#21ae8f;--tint:#97e2d2;--pale:#d8f8f0;--wash:#f0fcf7}
+.bar{background:#fffffff5;border-bottom:var(--edge);position:sticky;top:0;z-index:8;backdrop-filter:blur(14px)}
+.top,.web{width:min(1180px,92%);margin:auto}
+.top,.logo,.top nav,.top a,.top button,.modes,.actions,.paperhead,.sign,.meta,.meta span,.blockhead,.legend,.eyebrow{display:flex;align-items:center}
+.top{height:66px;justify-content:space-between;gap:20px;font-size:14px;white-space:nowrap;font-weight:530}
+.logo{font-size:23px;letter-spacing:-1.25px;font-weight:760;gap:5px;line-height:1;color:#000}
+.logo svg{width:26px;height:26px}
+.logo em{font-size:11px;font-weight:680;text-transform:uppercase;letter-spacing:1.25px;font-style:normal;border:1px solid #cecece;padding:5px 6px 4px;border-radius:5px;margin-left:4px}
+.top nav{height:100%;gap:clamp(16px,2.2vw,36px);margin-right:auto;margin-left:22px}
+nav a{gap:7px;color:#666;height:100%;position:relative}
+nav [aria-current],nav a:hover{color:#000}
+nav [aria-current]{font-weight:650}
+nav [aria-current]:after{position:absolute;bottom:-1px;left:0;right:0;height:3px;background:black;border-radius:6px;content:""}
+.actions{gap:12px;position:relative}
+.modes{border-radius:10px;background:#f2f2f2;padding:3px;font-size:13px;gap:1px}
+.modes a,.top button{height:31px;padding:0 12px;gap:6px;border-radius:7px;color:#676767}
+.modes [aria-current]{background:#fff;color:#111;box-shadow:0 1px 4px #0002}
+.top button{height:37px;border-radius:9px;background:#111;color:#fff;font-size:13px}
+.top button:hover{background:black}
+.menu{position:absolute;top:calc(100% + 10px);right:0;z-index:3;padding:6px;border:var(--edge);border-radius:13px;box-shadow:0 8px 36px #0001,0 3px 8px #0001;background:white;min-width:200px}
+.menu a{gap:10px;font-size:14px;padding:9px 10px;border-radius:8px;font-weight:510}
+.menu a:hover{background:#f2f2f2}
+.menu hr{border:none;border-top:var(--edge);margin:5px}
+.web{padding:0 0 40px}
+.together{white-space:nowrap}
+.hero{display:grid;position:relative;grid-template-columns:minmax(0,1fr) 35%;grid-template-areas:"title art" "lead art" "meta art";padding:28px 0 24px;align-content:center}
+.heading{grid-area:title;align-self:end;position:relative;z-index:1}
+.eyebrow{gap:12px;line-height:1;font-size:13px;color:#555;font-weight:550}
+.eyebrow i{height:12px;width:1px;background:#ccc}
+.eyebrow strong{font-weight:680;letter-spacing:.3px}
+.state,.badge{display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1.4;border-radius:6px;font-weight:580;padding:3px 8px;color:#151515;background:#e0f8ee}
+.state{border-radius:28px;gap:6px;padding:4px 10px;background:var(--pale)}
+.state:before{content:"";width:6px;height:6px;background:var(--ink);border-radius:50%}
+.warn{background:#ffeada}
+h1{font-size:clamp(31px,3.33vw,46px);letter-spacing:-.048em;font-weight:730;line-height:1.24;margin:13px 0 11px;color:black;text-wrap:balance;overflow-wrap:anywhere}
+.lead{grid-area:lead;color:#393939;font-size:16px;line-height:1.74;align-self:center;text-wrap:pretty}
+.meta{grid-area:meta;gap:19px;margin-top:18px;color:#656565;font-size:13px;align-self:start;flex-wrap:wrap;row-gap:4px}
+.meta span{gap:6px}
+.art{position:relative;grid-area:art;align-self:stretch;display:grid;place-items:center;isolation:isolate}
+.art:before{content:"";position:absolute;inset:-16px 0 -14px -15%;z-index:-1;background:radial-gradient(#aaa9 .7px,transparent 1px) center/13px 13px;mask-image:radial-gradient(ellipse,#111 18%,transparent 75%)}
+.glyph{position:absolute;inset:0;display:grid;place-items:center}
+.glyph img,.glyph .chart{position:absolute;object-fit:contain;width:100%;height:100%;filter:drop-shadow(0 14px 13px #0001)}
+.art span{position:absolute;bottom:1%;right:0;font:540 10.5px/1.4 var(--ui);white-space:nowrap;padding:3px 7px;letter-spacing:.1px;background:#ffffffdb;color:#555}
+.art span:before{content:"";width:7px;height:7px;display:inline-block;background:var(--ink);border-radius:1px;margin:0 6px 0 0}
+.issue .glyph img,.lab .glyph img,.tech .glyph .chart{height:120%}
+.art:after{content:"+";position:absolute;top:7%;left:7%;color:#979797;font:400 17px/1 Inter}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #d7d7d7;background:linear-gradient(105deg,var(--wash),#fff 76%);padding:16px 0}
+.facts>div{padding:0 7.8%;position:relative;font-size:14px}
+.facts>div+div{border-left:1px solid #0002}
+.kname{font-weight:550}
+.facts strong{display:block;letter-spacing:-.055em;font-size:clamp(28px,2.64vw,38px);font-weight:615;line-height:1.16;margin:6px 0 4px}
+.facts strong small{font-size:.51em;letter-spacing:-.015em;margin-left:4px;font-weight:560}
+.facts span,.caption,.goal p,.sign,.blockhead small,footer p,.legend{font-size:13px;color:var(--muted)}
+.chart{display:block;width:100%;height:auto;overflow:visible;font-family:var(--ui)}
+.spark{width:25%;position:absolute;right:7%;bottom:15%;max-width:78px}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding-block:24px}
+.spread.leftwide{grid-template-columns:minmax(0,1.19fr) minmax(0,1fr)}
+.spread>:first-child{padding-right:clamp(22px,2.9vw,46px)}
+.spread>:nth-child(2){border-left:var(--edge);padding-left:clamp(22px,2.9vw,46px)}
+.web>.block{padding:28px 0}
+.web>.spread+.spread,.web>.block,.web>.block+.spread,.stack .block+.block{border-top:var(--edge)}
+.stack .block+.block{margin-top:24px;padding-top:24px}
+.blockhead{gap:10px;line-height:1.35;margin-bottom:18px}
+.num{font:620 13px/1.05 Inter;letter-spacing:.04em;background:var(--pale);color:#151515;padding:6px 7px;border-radius:6px}
+h2{font-size:21px;font-weight:670;letter-spacing:-.032em;color:#000}
+.blockhead small{margin-left:auto;white-space:nowrap}
+.block p,.steps{color:#3a3a3a;line-height:1.77;text-wrap:pretty}
+.pathway{display:flex;align-items:center;justify-content:space-between;padding:15px 6%;margin-top:18px;background:var(--wash);border-radius:10px;font-size:13px;color:#555}
+.pathway b{display:block;font-size:19px;font-weight:640;letter-spacing:-.03em;margin-top:2px}
+.goal+.goal{margin-top:14px}
+.goal>div:first-child{display:flex;justify-content:space-between;font-size:14px;font-weight:550}
+.goal span{font-size:13px}
+.goal p{font-size:13px;color:#5d5d5d}
+.slots,.meter{position:relative;display:flex;gap:3px;align-items:center;height:9px;margin:9px 0 6px}
+.meter{border-radius:3px;background:#eee}
+.meter b{position:absolute;height:17px;background:#171717;width:2px}
+.meter i,.slots i{background:var(--ink);border-radius:2px;height:100%}
+.slots i{flex:1;height:11px}
+.slots i:nth-last-child(-n+2){background:#ddd}
+table{width:100%;font-size:14px;border-collapse:collapse;line-height:1.5;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:9px 6px;border-bottom:1px solid #ececec}
+th{padding-top:1px;font-size:13px;font-weight:470;color:#575757}
+tr>:first-child{text-align:left;padding-left:9px}
+tr>:last-child{padding-right:9px}
+td{font-weight:465}
+td b{font-weight:635}
+.highlight{background:var(--wash)}
+td .badge{font-size:12px;min-width:65px;padding:3px 6px}
+.sweep .badge{min-width:auto}
+.note{font-size:14px;margin-top:14px}
+.caption{margin-top:11px;line-height:1.65}
+.legend{gap:15px;margin-bottom:10px;color:#4a4a4a}
+.legend small{font-size:inherit;margin-left:auto}
+.legend span:before{content:"";width:15px;border-top:2px dashed #999;display:inline-block;vertical-align:middle;margin-right:7px}
+.legend span+span:before{border-top:3px solid var(--ink)}
+.block>.chart{max-width:560px;margin-inline:auto}
+.notes>div+div{border-top:var(--edge);margin-top:12px;padding-top:12px}
+.notes p{font-size:14px;margin-top:3px}
+footer{border-top:1px solid #ccc;padding-top:20px;margin-top:5px}
+footer h3{display:flex;gap:7px;align-items:center;font-size:14px;margin-bottom:5px}
+.sign{justify-content:space-between;gap:12px;margin-top:22px}
+.sign b span{color:#bbb;margin-inline:3px}
+.dots{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;margin-top:2px}
+.dots i{aspect-ratio:1;background:#e8e8e8;border-radius:18%}
+.dots .hit9,.dotkey span:nth-child(2):before{background:#ff9b58}
+.dots :is(.hit5,.hit8),.dotkey span:nth-child(3):before{background:#111}
+.dotkey{display:flex;align-items:center;justify-content:space-between;margin-top:13px;font-size:13px;color:#4b4b4b}
+.dotkey span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;background:#e4e4e4;border-radius:2px}
+.rankrow{display:grid;grid-template-columns:44px repeat(10,1fr) 44px;align-items:center;gap:4px;font-size:13px;text-align:center;margin-top:5px;font-variant-numeric:tabular-nums}
+.rankrow>:first-child{text-align:left}
+.rankrow>:last-child{text-align:right}
+.rankrow div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0;border-radius:6px;gap:3px;line-height:1.25}
+.kept{background:#edf1f1}
+.lost{background:#ffe5ce}
+.ranknum{font-size:12px;color:#676767}
+.hbar,.ci{display:grid;align-items:center;grid-template-columns:85px 1fr 54px 51px;font-size:14px;gap:8px;line-height:2.6}
+.hbar i{height:12px;border-radius:4px;background:#faf6f2}
+.hbar i b{display:block;height:100%;background:#ffab70;border-radius:4px}
+.hbar strong,.hbar small{text-align:right;font-variant-numeric:tabular-nums}
+.hbar small{font-size:13px;color:#606060}
+.ci{grid-template-columns:47px 1fr 115px;line-height:2.35}
+.ci>div{background:#f3f3f3;position:relative;height:1px}
+.ci>span{text-align:right;font-variant-numeric:tabular-nums}
+.ci i,.ci u{height:10px;background:var(--tint);border-radius:8px;position:absolute;top:50%;transform:translateY(-50%)}
+.ci u{width:9px;height:9px;transform:translate(-50%,-50%);background:#111}
+.sizes td{padding-block:6px}
+.pipeline{display:grid;grid-template-columns:43% auto;align-items:center;gap:6%}
+.grid64{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;font-variant-numeric:tabular-nums}
+.grid64 i{font-style:normal;display:grid;place-items:center;font-size:11px;line-height:1;aspect-ratio:1;background:#f3f4f4;color:#5f5f5f;border-radius:4px}
+.grid64 .on{background:#85ebc9;font-weight:650;color:#000}
+.steps b{display:block;font-size:15px;margin-bottom:1px}
+.steps p{font-size:14px}
+.steps p+p{margin-top:10px}
+.options{display:flex;gap:4px;background:#f5f5f5;border-radius:10px;padding:4px}
+.options button{flex:1;padding:5px 0;border-radius:6px;font-weight:570;font-size:14px}
+.options button[aria-pressed=true]{background:black;color:white}
+.options button:hover:not([aria-pressed=true]){background:#ddd}
+.snapshot{display:grid;grid-template-columns:1fr 1fr;background:var(--wash);border-radius:10px;margin-top:14px}
+.snapshot>div{padding:12px 20px}
+.snapshot span{font-size:13px;color:#575757;display:block}
+.snapshot b{font-size:23px;letter-spacing:-.04em;font-weight:600}
+/* Standalone artboard. No web controls or viewport-dependent columns. */
+.paperhead{border-bottom:1px solid #bcbcbc;padding-bottom:16px;gap:14px;font-size:14px}
+.paperhead .logo{font-size:20px}
+.paperhead .logo em{font-size:9px}
+.paperhead .logo svg{width:22px;height:22px}
+.paperhead>b{padding-left:14px;border-left:var(--edge)}
+.paperhead>span{margin-left:auto;font:610 13px Inter}
+.paper{width:496px;padding:24px 25px 21px;background:white;font-size:16px}
+.paper .hero{grid-template-columns:61% 39%;padding:15px 0 16px;grid-template-areas:"title art" "lead lead" "meta meta"}
+.paper h1{font-size:31px;letter-spacing:-.055em;margin:10px 0 0}
+.paper .hero .state{margin:0}
+.paper .heading{align-self:center;min-height:105px;display:flex;flex-direction:column;justify-content:center}
+.paper .eyebrow strong,.paper .eyebrow i,.paper .art span,.paper .lead br{display:none}
+.paper .lead{margin-top:12px;line-height:1.65}
+.paper .meta{margin-top:13px;justify-content:space-between;gap:3px}
+.paper .facts{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;background:var(--wash);border-top:2px solid #111}
+.paper .facts>div{padding:0 12px}
+.paper .facts strong{font-size:30px;margin-block:3px 2px}
+.paper .facts .kname,.paper .facts span{font-size:14px}
+.paper .block{padding:18px 0;border-bottom:var(--edge)}
+.paper .blockhead{margin-bottom:14px}
+.paper .blockhead small{font-size:13px}
+.paper .note,.paper .notes p,.paper .steps p{font-size:15.5px;line-height:1.68}
+.paper .caption,.paper .goal p,.paper .goal span,.paper .legend,.paper footer p{font-size:14px}
+.paper .goal>div:first-child,.paper .steps b{font-size:16px}
+.paper .goal{margin-top:14px}
+.paper .goal+.goal{margin-top:12px}
+.paper .dotkey,.paper .meta,.paper .rankrow,.paper .hbar small{font-size:13.5px}
+.paper .ranknum{font-size:12px}
+.paper .dots{gap:2px}
+.paper .steps{line-height:1.5}
+.paper table{font-size:15px}
+.paper td,.paper th{padding:8px 4px}
+.paper th{font-size:14px}
+.paper .sizes,.paper.tech .sweep{font-size:14px}
+.paper .sizes td,.paper.tech .sweep td{padding-block:5px}
+.paper .sizes th,.paper.tech .sweep th{font-size:13px}
+.paper .badge{font-size:13px}
+.paper footer{border:0;margin-top:0}
+.poster-mode{background:#f4f4f4}
+.poster-stage{margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:20px 0 56px;position:relative}
+.poster-stage img{display:block;width:min(100%,564px);height:auto;box-shadow:0 2px 20px #0001}
+.zoom{display:flex;align-items:center;justify-content:center;gap:6px;position:fixed;z-index:3;bottom:15px;left:50%;transform:translateX(-50%);border-radius:11px;background:white;padding:4px;box-shadow:0 2px 22px #0002;border:var(--edge)}
+.zoom button,.zoom a{display:flex;align-items:center;gap:5px;border-radius:7px;padding:8px 13px;font-size:13px;font-weight:550;white-space:nowrap}
+.zoom button[aria-pressed=true]{background:#eee}
+.zoom a{background:black;color:white}
+.poster-stage.fit{padding-top:12px}
+.poster-stage.fit img{width:auto;max-width:100%;max-height:calc(100dvh - var(--bar-height,66px) - 100px)}
+.tip{position:fixed;z-index:4;pointer-events:none;max-width:min(265px,92vw);background:white;box-shadow:0 2px 20px #0002;border:var(--edge);padding:9px 14px;font-size:13px;line-height:1.65;border-radius:10px}
+.dots i:hover,.sizes tbody tr:hover,.grid64 i:hover{outline:1px solid #111}
+.sizes tbody tr:hover,.sweep tbody tr:hover{background:var(--pale)}
+.inspect{padding:20px 0 24px;border-top:var(--edge);font-size:14px}
+.inspect .filter,.inspect .pager{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.inspect h3{font-size:17px;margin-right:auto}
+.inspect select,.pager button{border:var(--edge);background:white;border-radius:7px;padding:5px 9px}
+.inspect table{margin-top:20px}
+.pager{margin-top:12px;justify-content:flex-end}
+.pager small{font-size:13px;margin-right:auto}
+.pager button:disabled{color:#999;cursor:default}
+@media(max-width:1120px){
+ .top nav{gap:15px;margin:0}
+ .top{gap:10px;font-size:13px}
+ .top nav .ic{display:none}
+ .web .spark{width:19%}
+ .web .facts>div{padding-inline:6%}
+ .web .lead br{display:none}
+ .web .facts strong{font-size:28px}
+ .web .art span{bottom:-6px}
+ .web .sizes,.web .sweep{font-size:13px}
+ .web .sizes :is(td,th),.web .sweep :is(td,th){padding-inline:3px}
+ .web .sizes th{font-size:12px}
+ .web .rankrow{gap:2px}
+ .web .blockhead small{font-size:12px}
+ .web .grid64{gap:1px}
+}
+@media(max-width:925px){
+ .top{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:10px}
+ .top nav{grid-row:2;grid-column:1/-1;justify-content:space-between;height:46px;font-size:14px;gap:0}
+ .top nav .ic{display:inline}
+ .web .spread{grid-template-columns:100%;padding:0}
+ .web .spread>:first-child,.web .spread>:nth-child(2),.web>.block{padding:23px 0;border:0}
+ .web .spread>:nth-child(2),.web>.block{border-top:var(--edge)}
+ .web{max-width:740px}
+ .web .hero{grid-template-columns:69% 31%}
+ .web .facts .spark{display:none}
+ .web .lead{font-size:15px}
+ .web .blockhead small{font-size:13px}
+ .web .grid64{max-width:245px;gap:3px}
+ .web .facts strong{font-size:28px}
+ .web .facts span{font-size:12px}
+ .web .dots{gap:4px}
+ .web.issue .rankrow{gap:4px}
+}
+@media(max-width:650px){
+ .top,.web{width:calc(100% - 36px)}
+ .top .logo{font-size:20px;gap:3px}
+ .logo svg{width:22px;height:22px}
+ .top .logo em{font-size:9px;letter-spacing:.5px;padding:4px;margin-left:3px}
+ .top nav{font-size:clamp(12px,3.5vw,14px)}
+ .top nav .ic,.top .download span,.top .download .ic:last-child{display:none}
+ .modes a{padding:0 8px;height:29px;font-size:12px;gap:4px}
+ .actions{gap:6px}
+ .top button{width:35px;height:35px;padding:0;justify-content:center}
+ .web .hero{padding:18px 0 15px;grid-template-columns:63% 37%;grid-template-areas:"title art" "lead lead" "meta meta"}
+ .web .art span,.web .eyebrow i{display:none}
+ .web .eyebrow{gap:8px;font-size:0}
+ .web .eyebrow strong{font-size:12px;margin-right:-8px}
+ .web .heading{min-height:92px;display:flex;justify-content:center;flex-direction:column}
+ .web .state{font-size:11px;padding:4px 7px}
+ .web h1{font-size:clamp(22px,6.55vw,31px);margin:10px 0 0}
+ .web .lead{margin-top:12px}
+ .web .meta{margin-top:12px;font-size:12px;gap:10px}
+ .web .meta span{gap:4px}
+ .web .facts{grid-template-columns:1fr 1fr;row-gap:16px;padding:15px 0}
+ .web .facts>div:nth-child(3){border:0}
+ .web .facts strong{margin:4px 0 2px;font-size:27px}
+ .web .facts .kname{font-size:13px}
+ .web .blockhead{margin-bottom:15px;gap:8px}
+ .web h2{font-size:18px}
+ .web .num{font-size:12px}
+ .web .blockhead small{font-size:11px}
+ .web .dots{gap:2px}
+ .web .rankrow{gap:2px;grid-template-columns:37px repeat(10,1fr) 35px;font-size:12px}
+ .web .ranknum{font-size:11px}
+ .web .pathway{padding:13px 5%}
+ .web .legend,.web .caption,.web .dotkey{font-size:12px}
+ .web .dotkey span:before{width:7px;height:7px;margin-right:4px}
+ .web .hbar{font-size:13px;grid-template-columns:75px 1fr 42px 44px}
+ .web .hbar small{font-size:12px}
+ .web .steps,.web .steps p{font-size:13px;line-height:1.55}
+ .web .pipeline{gap:4%;grid-template-columns:46% auto}
+ .web .grid64{gap:2px}
+ .web .grid64 i{font-size:10px}
+ .web .snapshot b{font-size:20px}
+ .web .options button{font-size:12px}
+ .web .sizes tr>:nth-child(n+7),.web.tech .sweep tr>:nth-child(6),.web.tech .sweep tr>:nth-child(7){display:none}
+ .web table,.web .badge{font-size:12px}
+ .web th{font-size:11px}
+ .web tr>:is(td,th){padding:8px 2px}
+ .web .badge{min-width:0;padding:3px 4px}
+ .web .sign,.web .legend small{font-size:11px}
+ .web .inspect h3{width:100%}
+ .web .inspect :is(select,button){font-size:13px}
+ .poster-stage{padding-top:0}
+ .poster-stage img{box-shadow:none}
+}
+@media(max-width:380px){
+ .web,.top{width:calc(100% - 26px)}
+ .modes a .ic,.web .blockhead small,.top .logo em,.web .meta .ic,.web .sign>b:last-child{display:none}
+ .web .hero{grid-template-columns:66% 34%}
+ .web .meta{font-size:11px}
+ .web .facts strong{font-size:24px}
+ .web .dotkey,.web .sizes th,.web .sweep th{font-size:10.5px}
+ .web .sizes td,.web.tech .sweep td{font-size:11px}
+ .web .grid64 i{font-size:9px}
+}
+@media print{.bar,.zoom,.inspect,.tip{display:none!important}.web{width:100%}.web .block,table,tr,.facts,.hero{break-inside:avoid}.web,.paper{print-color-adjust:exact}}
+.web .scaleplot{cursor:crosshair}
+.tracker{max-width:560px;margin:5px auto 0;padding:0 0 3px}
+.tracker label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:13px;font-size:13px}
+.tracker input{margin:2px 0;width:100%;min-width:60px;height:20px;accent-color:var(--ink);cursor:ew-resize;grid-column:1/-1;grid-row:1}
+.tracker label{row-gap:1px}
+.tracker span{text-align:right;font-variant-numeric:tabular-nums}
+.sizes .selected{box-shadow:inset 3px 0 var(--ink);background:var(--pale)}
+@media(max-width:400px){.tracker label{font-size:12px;gap:3px}}
+.tracker input{appearance:none;cursor:pointer;background:transparent;--pct:100%}
+.tracker input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--tint) var(--pct),#eee var(--pct))}
+.tracker input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid var(--ink);background:white;box-shadow:0 1px 3px #0002;border-radius:50%;margin-top:-5px}
+.tracker input::-moz-range-track{height:4px;background:#eee}
+.tracker input::-moz-range-progress{height:4px;background:var(--tint)}
+.tracker input::-moz-range-thumb{border:2px solid var(--ink);background:white;width:12px;height:12px;border-radius:50%}
+</style></head>
+<body><article class="report lab paper" data-key="lab"><div class="paperhead"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M.6 34.5 16.9 4.7Q18 2.8 20 2.8h9.5L12.4 34.5Z" fill="#000"/><path d="m16 34.5 12-22.3 5.4 10-6.6 12.3Z" fill="#000"/><path d="m29.6 34.5 5.2-9.4 5 9.4Z" fill="#000"/></svg>Prism<em>Dense</em></div><b>实验报告</b><span>EXP–024</span></div><header class="hero"><div class="heading"><div class="eyebrow"><strong>EXP–024</strong><i></i>规模实验<span class="state">条件成立</span></div>
+    <h1>多大规模下，<br>检索又快又准？</h1></div><div class="art"><div class="glyph"><img alt="480 条计时的环形数据雕塑" src="../../assets/plume.webp"></div><span>计时样本 · 120 组切片</span></div>
+    <p class="lead">固定搜 8 个分区，20 档的 P95 都至少减半。仅 <b>8.5 万至 10 万</b> 的最后四档同时达到 99% 召回率。</p><div class="meta"><span><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>128 维向量</span><span><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>9,600 组配对</span><span><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>20 档规模</span></div></header><div class="facts"><div><div class="kname">两项都达标</div><strong>4<small>/ 20</small></strong><span>每档 480 次</span></div><div><div class="kname">最高降幅</div><strong>81.8<small>%</small></strong><span>规模 6.5 万条</span></div><div><div class="kname">首次达标</div><strong>8.5<small>万</small></strong><span>找回 4,752 条</span></div></div><section class="block "><div class="blockhead"><span class="num">01</span><h2>固定条件，只改变向量规模</h2><small>9,600 组配对</small></div><p class="note">每档先预热 24 次，再对同一批查询交替执行两种算法。全量前十名作为参照，检验分区检索能否在召回率不低于 99% 时把 P95 耗时减半。</p></section><section class="block "><div class="blockhead"><span class="num">02</span><h2>延迟降幅最高达 81.8%</h2><small>20 档规模</small></div><div class="legend"><span>实验前 · 全量</span><span>实验后 · 分区</span><small>延迟 / ms</small></div><svg class="chart scaleplot" viewBox="0 0 490 208" role="img" aria-label="20 档规模的 P95 延迟，灰线全量，彩线分区" xmlns="http://www.w3.org/2000/svg"><path d="M47.00 174.00 L467.00 174.00" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="178.00" text-anchor="end" font-size="13" font-weight="470" fill="#595959">0</text><path d="M47.00 123.67 L467.00 123.67" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="127.67" text-anchor="end" font-size="13" font-weight="470" fill="#595959">2</text><path d="M47.00 73.33 L467.00 73.33" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="77.33" text-anchor="end" font-size="13" font-weight="470" fill="#595959">4</text><path d="M47.00 23.00 L467.00 23.00" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="27.00" text-anchor="end" font-size="13" font-weight="470" fill="#595959">6</text><text x="47.00" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">0.5</text><text x="113.32" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">2</text><text x="201.74" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">4</text><text x="290.16" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">6</text><text x="378.58" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">8</text><text x="467.00" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">10 万</text><path d="M47.00 170.48L69.11 167.57L91.21 164.69L113.32 160.20L135.42 147.45L157.53 136.99L179.63 118.24L201.74 130.72L223.84 125.75L245.95 110.94L268.05 108.33L290.16 98.17L312.26 75.98L334.37 91.10L356.47 48.19L378.58 52.02L400.68 74.27L422.79 69.71L444.89 67.70L467.00 40.51" fill="none" stroke="#949494" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/><circle cx="47.00" cy="170.48" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="69.11" cy="167.57" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="91.21" cy="164.69" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="113.32" cy="160.20" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="135.42" cy="147.45" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="157.53" cy="136.99" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="179.63" cy="118.24" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="201.74" cy="130.72" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="223.84" cy="125.75" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="245.95" cy="110.94" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="268.05" cy="108.33" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="290.16" cy="98.17" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="312.26" cy="75.98" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="334.37" cy="91.10" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="356.47" cy="48.19" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="378.58" cy="52.02" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="400.68" cy="74.27" r="2.25" fill="#949494" stroke="white" stroke-width="1"/><circle cx="422.79" cy="69.71" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="444.89" cy="67.70" r="2.25" fill="#949494" stroke="white" stroke-width="0.4"/><circle cx="467.00" cy="40.51" r="4.8" fill="#949494" stroke="white" stroke-width="1"/><path d="M47.00 172.30L69.11 171.12L91.21 169.82L113.32 167.88L135.42 165.96L157.53 164.96L179.63 160.14L201.74 161.84L223.84 160.38L245.95 158.06L268.05 158.51L290.16 157.85L312.26 156.18L334.37 153.41L356.47 148.93L378.58 147.83L400.68 150.28L422.79 151.54L444.89 148.53L467.00 144.35V174H47Z" fill="var(--wash)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><path d="M47.00 172.30L69.11 171.12L91.21 169.82L113.32 167.88L135.42 165.96L157.53 164.96L179.63 160.14L201.74 161.84L223.84 160.38L245.95 158.06L268.05 158.51L290.16 157.85L312.26 156.18L334.37 153.41L356.47 148.93L378.58 147.83L400.68 150.28L422.79 151.54L444.89 148.53L467.00 144.35" fill="none" stroke="var(--ink)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" /><circle cx="47.00" cy="172.30" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="69.11" cy="171.12" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="91.21" cy="169.82" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="113.32" cy="167.88" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="135.42" cy="165.96" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="157.53" cy="164.96" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="179.63" cy="160.14" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="201.74" cy="161.84" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="223.84" cy="160.38" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="245.95" cy="158.06" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="268.05" cy="158.51" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="290.16" cy="157.85" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="312.26" cy="156.18" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="334.37" cy="153.41" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="356.47" cy="148.93" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="378.58" cy="147.83" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="400.68" cy="150.28" r="2.25" fill="var(--ink)" stroke="white" stroke-width="1"/><circle cx="422.79" cy="151.54" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="444.89" cy="148.53" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="467.00" cy="144.35" r="4.8" fill="var(--ink)" stroke="white" stroke-width="1"/><text x="457.00" y="31.51" text-anchor="end" font-size="15" font-weight="650" fill="#111">5.30</text><text x="457.00" y="135.35" text-anchor="end" font-size="15" font-weight="650" fill="#111">1.18</text></svg><p class="note">6.5 万条时降幅最大，召回率却只有 98.73%。速度收益最大的一档，未必适合上线。</p></section><section class="block "><div class="blockhead"><span class="num">03</span><h2>召回率在门槛附近波动</h2><small>前十名</small></div><svg class="chart scaleplot" viewBox="0 0 490 208" role="img" aria-label="20 档规模的前十名召回率" xmlns="http://www.w3.org/2000/svg"><path d="M47.00 174.00 L467.00 174.00" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="178.00" text-anchor="end" font-size="13" font-weight="470" fill="#595959">92%</text><path d="M47.00 136.25 L467.00 136.25" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="140.25" text-anchor="end" font-size="13" font-weight="470" fill="#595959">94%</text><path d="M47.00 98.50 L467.00 98.50" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="102.50" text-anchor="end" font-size="13" font-weight="470" fill="#595959">96%</text><path d="M47.00 60.75 L467.00 60.75" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="64.75" text-anchor="end" font-size="13" font-weight="470" fill="#595959">98%</text><path d="M47.00 23.00 L467.00 23.00" fill="none" stroke="#dedede" stroke-width="1" stroke-dasharray="3 4"/><text x="36.00" y="27.00" text-anchor="end" font-size="13" font-weight="470" fill="#595959">100%</text><text x="47.00" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">0.5</text><text x="113.32" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">2</text><text x="201.74" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">4</text><text x="290.16" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">6</text><text x="378.58" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">8</text><text x="467.00" y="198.00" text-anchor="middle" font-size="13" font-weight="470" fill="#595959">10 万</text><path d="M47.00 41.88 L467.00 41.88" fill="none" stroke="#101010" stroke-width="1.2" stroke-dasharray="5 5"/><text x="51.00" y="36.88" text-anchor="start" font-size="12" font-weight="600" fill="#111">目标 99%</text><path d="M47.00 141.76L69.11 102.04L91.21 85.52L113.32 72.55L135.42 66.26L157.53 65.08L179.63 61.54L201.74 57.21L223.84 54.46L245.95 54.85L268.05 50.53L290.16 49.35L312.26 46.99L334.37 45.81L356.47 45.41L378.58 43.84L400.68 41.88L422.79 39.91L444.89 40.70L467.00 41.09V174H47Z" fill="var(--wash)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><path d="M47.00 141.76L69.11 102.04L91.21 85.52L113.32 72.55L135.42 66.26L157.53 65.08L179.63 61.54L201.74 57.21L223.84 54.46L245.95 54.85L268.05 50.53L290.16 49.35L312.26 46.99L334.37 45.81L356.47 45.41L378.58 43.84L400.68 41.88L422.79 39.91L444.89 40.70L467.00 41.09" fill="none" stroke="var(--ink)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" /><circle cx="47.00" cy="141.76" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="69.11" cy="102.04" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="91.21" cy="85.52" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="113.32" cy="72.55" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="135.42" cy="66.26" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="157.53" cy="65.08" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="179.63" cy="61.54" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="201.74" cy="57.21" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="223.84" cy="54.46" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="245.95" cy="54.85" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="268.05" cy="50.53" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="290.16" cy="49.35" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="312.26" cy="46.99" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="334.37" cy="45.81" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="356.47" cy="45.41" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="378.58" cy="43.84" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="400.68" cy="41.88" r="4.8" fill="var(--ink)" stroke="white" stroke-width="1"/><circle cx="422.79" cy="39.91" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="444.89" cy="40.70" r="2.25" fill="var(--ink)" stroke="white" stroke-width="0.4"/><circle cx="467.00" cy="41.09" r="4.8" fill="var(--ink)" stroke="white" stroke-width="1"/><path d="M400.68 48.88 L400.68 73.00" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/><text x="400.68" y="93.00" text-anchor="middle" font-size="14" font-weight="600" fill="#111">8.5 万首次达标</text></svg><p class="note">5,000 条时有 194 次没找全。到 9 万条时，召回率为 99.10%，随后又回落到 99.04%。</p></section><section class="block "><div class="blockhead"><span class="num">04</span><h2>逐档核对</h2><small>每档 480 次查询</small></div><table class="sizes"><thead><tr><th>规模 / 万</th><th>前 / ms</th><th>后 / ms</th><th>降幅</th><th>召回率</th><th>漏检条数</th></tr></thead><tbody><tr><td>0.5</td><td>0.14</td><td>0.07</td><td>51.6%</td><td>93.71%</td><td>302</td></tr><tr><td>1</td><td>0.26</td><td>0.11</td><td>55.2%</td><td>95.81%</td><td>201</td></tr><tr><td>1.5</td><td>0.37</td><td>0.17</td><td>55.1%</td><td>96.69%</td><td>159</td></tr><tr><td>2</td><td>0.55</td><td>0.24</td><td>55.6%</td><td>97.38%</td><td>126</td></tr><tr><td>2.5</td><td>1.05</td><td>0.32</td><td>69.7%</td><td>97.71%</td><td>110</td></tr><tr><td>3</td><td>1.47</td><td>0.36</td><td>75.6%</td><td>97.77%</td><td>107</td></tr><tr><td>3.5</td><td>2.22</td><td>0.55</td><td>75.1%</td><td>97.96%</td><td>98</td></tr><tr><td>4</td><td>1.72</td><td>0.48</td><td>71.9%</td><td>98.19%</td><td>87</td></tr><tr><td>4.5</td><td>1.92</td><td>0.54</td><td>71.8%</td><td>98.33%</td><td>80</td></tr><tr><td>5</td><td>2.51</td><td>0.63</td><td>74.7%</td><td>98.31%</td><td>81</td></tr><tr><td>5.5</td><td>2.61</td><td>0.62</td><td>76.4%</td><td>98.54%</td><td>70</td></tr><tr><td>6</td><td>3.01</td><td>0.64</td><td>78.7%</td><td>98.60%</td><td>67</td></tr><tr><td>6.5</td><td>3.89</td><td>0.71</td><td>81.8%</td><td>98.73%</td><td>61</td></tr><tr><td>7</td><td>3.29</td><td>0.82</td><td>75.2%</td><td>98.79%</td><td>58</td></tr><tr><td>7.5</td><td>5.00</td><td>1.00</td><td>80.1%</td><td>98.81%</td><td>57</td></tr><tr><td>8</td><td>4.85</td><td>1.04</td><td>78.5%</td><td>98.90%</td><td>53</td></tr><tr class="highlight"><td>8.5</td><td>3.96</td><td>0.94</td><td>76.2%</td><td>99.00%</td><td>48</td></tr><tr class="highlight"><td>9</td><td>4.14</td><td>0.89</td><td>78.5%</td><td>99.10%</td><td>43</td></tr><tr class="highlight"><td>9.5</td><td>4.22</td><td>1.01</td><td>76.0%</td><td>99.06%</td><td>45</td></tr><tr class="highlight"><td>10</td><td>5.30</td><td>1.18</td><td>77.8%</td><td>99.04%</td><td>46</td></tr></tbody></table><div class="caption">前、后是 P95 耗时。底色为两项都达标的档位。</div></section><section class="block "><div class="blockhead"><span class="num">05</span><h2>P95 降幅的 95% 区间</h2><small>配对重抽样</small></div><div class="ci"><b>2 万</b><div><i style="left:17.525708768346746%;width:19.69901504240303%"></i><u style="left:26.62349943103319%"></u></div><span>52.0 – 59.9%</span></div><div class="ci"><b>4 万</b><div><i style="left:56.87252632664123%;width:18.90569832263484%"></i><u style="left:67.2574259340189%"></u></div><span>67.7 – 75.3%</span></div><div class="ci"><b>6 万</b><div><i style="left:70.93527726260817%;width:23.863185903688375%"></i><u style="left:84.25736115947551%"></u></div><span>73.4 – 82.9%</span></div><div class="ci"><b>8 万</b><div><i style="left:78.94663629363009%;width:10.8007195502503%"></i><u style="left:83.85411508726406%"></u></div><span>76.6 – 80.9%</span></div><div class="ci"><b>10 万</b><div><i style="left:76.34618479458044%;width:11.478572706661865%"></i><u style="left:81.96321041680875%"></u></div><span>75.5 – 80.1%</span></div><div class="caption">横轴为 45% 至 85%。黑点为观测降幅，色带为区间。</div><p class="note">10 万条时降幅在 75.5% 至 80.1% 之间。这里衡量的是本批查询内部的不确定性。</p></section><section class="block "><div class="blockhead"><span class="num">06</span><h2>上线前还要复测什么？</h2><small></small></div><p class="note">真实语料的聚类质量可能不同。用业务语料重建索引，在未参与训练的查询上多轮验证，并加入并发和网络开销。</p></section><footer><h3><svg class="ic" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> 数据与边界</h3><p>单线程内存检索，随机种子 2026。区间在每档内按查询成对重抽样，随机种子 247，取第 2.5 与 97.5 百分位。 本例使用合成向量和已知分区中心，仅测单线程内存检索。线上效果需以真实请求复测。</p>
+    <div class="sign"><b>Prism <span>/</span> Dense</b><span>NumPy 2.3.5　·　2026.12.19</span><b>EXP–024</b></div></footer></article></body></html>

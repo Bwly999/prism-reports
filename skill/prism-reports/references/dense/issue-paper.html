@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=496"><title>问题分析一图流 · Prism Dense</title>
+<style>@font-face{font-family:Inter;src:url(../../assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ui:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--line:#e4e4e4;--muted:#646464;--edge:1px solid var(--line);--ink:#3386ef;--pale:#e3f3ff;--tint:#aed9fb;--wash:#f2f9ff}
+*{box-sizing:border-box}
+body{font:400 15px/1.62 var(--ui);color:#111;background:#fff;margin:0;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,a,select,input{font:inherit;color:inherit}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+:focus-visible{outline:2px solid #4598f8;outline-offset:3px}
+[hidden]{display:none!important}
+b,strong{font-weight:650;color:#090909}
+h1,h2,h3,p{margin:0}
+.ic{vertical-align:middle;flex:none}
+.issue{--ink:#f67a34;--tint:#ffba86;--pale:#ffe8d4;--wash:#fff6eb}
+.lab{--ink:#eb6276;--pale:#ffe4ea;--wash:#fff5f7;--tint:#ffabb6}
+.compare{--ink:#8a6cf5;--tint:#d0c7fa;--pale:#eee9ff;--wash:#f7f5ff}
+.tech{--ink:#21ae8f;--tint:#97e2d2;--pale:#d8f8f0;--wash:#f0fcf7}
+.bar{background:#fffffff5;border-bottom:var(--edge);position:sticky;top:0;z-index:8;backdrop-filter:blur(14px)}
+.top,.web{width:min(1180px,92%);margin:auto}
+.top,.logo,.top nav,.top a,.top button,.modes,.actions,.paperhead,.sign,.meta,.meta span,.blockhead,.legend,.eyebrow{display:flex;align-items:center}
+.top{height:66px;justify-content:space-between;gap:20px;font-size:14px;white-space:nowrap;font-weight:530}
+.logo{font-size:23px;letter-spacing:-1.25px;font-weight:760;gap:5px;line-height:1;color:#000}
+.logo svg{width:26px;height:26px}
+.logo em{font-size:11px;font-weight:680;text-transform:uppercase;letter-spacing:1.25px;font-style:normal;border:1px solid #cecece;padding:5px 6px 4px;border-radius:5px;margin-left:4px}
+.top nav{height:100%;gap:clamp(16px,2.2vw,36px);margin-right:auto;margin-left:22px}
+nav a{gap:7px;color:#666;height:100%;position:relative}
+nav [aria-current],nav a:hover{color:#000}
+nav [aria-current]{font-weight:650}
+nav [aria-current]:after{position:absolute;bottom:-1px;left:0;right:0;height:3px;background:black;border-radius:6px;content:""}
+.actions{gap:12px;position:relative}
+.modes{border-radius:10px;background:#f2f2f2;padding:3px;font-size:13px;gap:1px}
+.modes a,.top button{height:31px;padding:0 12px;gap:6px;border-radius:7px;color:#676767}
+.modes [aria-current]{background:#fff;color:#111;box-shadow:0 1px 4px #0002}
+.top button{height:37px;border-radius:9px;background:#111;color:#fff;font-size:13px}
+.top button:hover{background:black}
+.menu{position:absolute;top:calc(100% + 10px);right:0;z-index:3;padding:6px;border:var(--edge);border-radius:13px;box-shadow:0 8px 36px #0001,0 3px 8px #0001;background:white;min-width:200px}
+.menu a{gap:10px;font-size:14px;padding:9px 10px;border-radius:8px;font-weight:510}
+.menu a:hover{background:#f2f2f2}
+.menu hr{border:none;border-top:var(--edge);margin:5px}
+.web{padding:0 0 40px}
+.together{white-space:nowrap}
+.hero{display:grid;position:relative;grid-template-columns:minmax(0,1fr) 35%;grid-template-areas:"title art" "lead art" "meta art";padding:28px 0 24px;align-content:center}
+.heading{grid-area:title;align-self:end;position:relative;z-index:1}
+.eyebrow{gap:12px;line-height:1;font-size:13px;color:#555;font-weight:550}
+.eyebrow i{height:12px;width:1px;background:#ccc}
+.eyebrow strong{font-weight:680;letter-spacing:.3px}
+.state,.badge{display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1.4;border-radius:6px;font-weight:580;padding:3px 8px;color:#151515;background:#e0f8ee}
+.state{border-radius:28px;gap:6px;padding:4px 10px;background:var(--pale)}
+.state:before{content:"";width:6px;height:6px;background:var(--ink);border-radius:50%}
+.warn{background:#ffeada}
+h1{font-size:clamp(31px,3.33vw,46px);letter-spacing:-.048em;font-weight:730;line-height:1.24;margin:13px 0 11px;color:black;text-wrap:balance;overflow-wrap:anywhere}
+.lead{grid-area:lead;color:#393939;font-size:16px;line-height:1.74;align-self:center;text-wrap:pretty}
+.meta{grid-area:meta;gap:19px;margin-top:18px;color:#656565;font-size:13px;align-self:start;flex-wrap:wrap;row-gap:4px}
+.meta span{gap:6px}
+.art{position:relative;grid-area:art;align-self:stretch;display:grid;place-items:center;isolation:isolate}
+.art:before{content:"";position:absolute;inset:-16px 0 -14px -15%;z-index:-1;background:radial-gradient(#aaa9 .7px,transparent 1px) center/13px 13px;mask-image:radial-gradient(ellipse,#111 18%,transparent 75%)}
+.glyph{position:absolute;inset:0;display:grid;place-items:center}
+.glyph img,.glyph .chart{position:absolute;object-fit:contain;width:100%;height:100%;filter:drop-shadow(0 14px 13px #0001)}
+.art span{position:absolute;bottom:1%;right:0;font:540 10.5px/1.4 var(--ui);white-space:nowrap;padding:3px 7px;letter-spacing:.1px;background:#ffffffdb;color:#555}
+.art span:before{content:"";width:7px;height:7px;display:inline-block;background:var(--ink);border-radius:1px;margin:0 6px 0 0}
+.issue .glyph img,.lab .glyph img,.tech .glyph .chart{height:120%}
+.art:after{content:"+";position:absolute;top:7%;left:7%;color:#979797;font:400 17px/1 Inter}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #d7d7d7;background:linear-gradient(105deg,var(--wash),#fff 76%);padding:16px 0}
+.facts>div{padding:0 7.8%;position:relative;font-size:14px}
+.facts>div+div{border-left:1px solid #0002}
+.kname{font-weight:550}
+.facts strong{display:block;letter-spacing:-.055em;font-size:clamp(28px,2.64vw,38px);font-weight:615;line-height:1.16;margin:6px 0 4px}
+.facts strong small{font-size:.51em;letter-spacing:-.015em;margin-left:4px;font-weight:560}
+.facts span,.caption,.goal p,.sign,.blockhead small,footer p,.legend{font-size:13px;color:var(--muted)}
+.chart{display:block;width:100%;height:auto;overflow:visible;font-family:var(--ui)}
+.spark{width:25%;position:absolute;right:7%;bottom:15%;max-width:78px}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding-block:24px}
+.spread.leftwide{grid-template-columns:minmax(0,1.19fr) minmax(0,1fr)}
+.spread>:first-child{padding-right:clamp(22px,2.9vw,46px)}
+.spread>:nth-child(2){border-left:var(--edge);padding-left:clamp(22px,2.9vw,46px)}
+.web>.block{padding:28px 0}
+.web>.spread+.spread,.web>.block,.web>.block+.spread,.stack .block+.block{border-top:var(--edge)}
+.stack .block+.block{margin-top:24px;padding-top:24px}
+.blockhead{gap:10px;line-height:1.35;margin-bottom:18px}
+.num{font:620 13px/1.05 Inter;letter-spacing:.04em;background:var(--pale);color:#151515;padding:6px 7px;border-radius:6px}
+h2{font-size:21px;font-weight:670;letter-spacing:-.032em;color:#000}
+.blockhead small{margin-left:auto;white-space:nowrap}
+.block p,.steps{color:#3a3a3a;line-height:1.77;text-wrap:pretty}
+.pathway{display:flex;align-items:center;justify-content:space-between;padding:15px 6%;margin-top:18px;background:var(--wash);border-radius:10px;font-size:13px;color:#555}
+.pathway b{display:block;font-size:19px;font-weight:640;letter-spacing:-.03em;margin-top:2px}
+.goal+.goal{margin-top:14px}
+.goal>div:first-child{display:flex;justify-content:space-between;font-size:14px;font-weight:550}
+.goal span{font-size:13px}
+.goal p{font-size:13px;color:#5d5d5d}
+.slots,.meter{position:relative;display:flex;gap:3px;align-items:center;height:9px;margin:9px 0 6px}
+.meter{border-radius:3px;background:#eee}
+.meter b{position:absolute;height:17px;background:#171717;width:2px}
+.meter i,.slots i{background:var(--ink);border-radius:2px;height:100%}
+.slots i{flex:1;height:11px}
+.slots i:nth-last-child(-n+2){background:#ddd}
+table{width:100%;font-size:14px;border-collapse:collapse;line-height:1.5;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:9px 6px;border-bottom:1px solid #ececec}
+th{padding-top:1px;font-size:13px;font-weight:470;color:#575757}
+tr>:first-child{text-align:left;padding-left:9px}
+tr>:last-child{padding-right:9px}
+td{font-weight:465}
+td b{font-weight:635}
+.highlight{background:var(--wash)}
+td .badge{font-size:12px;min-width:65px;padding:3px 6px}
+.sweep .badge{min-width:auto}
+.note{font-size:14px;margin-top:14px}
+.caption{margin-top:11px;line-height:1.65}
+.legend{gap:15px;margin-bottom:10px;color:#4a4a4a}
+.legend small{font-size:inherit;margin-left:auto}
+.legend span:before{content:"";width:15px;border-top:2px dashed #999;display:inline-block;vertical-align:middle;margin-right:7px}
+.legend span+span:before{border-top:3px solid var(--ink)}
+.block>.chart{max-width:560px;margin-inline:auto}
+.notes>div+div{border-top:var(--edge);margin-top:12px;padding-top:12px}
+.notes p{font-size:14px;margin-top:3px}
+footer{border-top:1px solid #ccc;padding-top:20px;margin-top:5px}
+footer h3{display:flex;gap:7px;align-items:center;font-size:14px;margin-bottom:5px}
+.sign{justify-content:space-between;gap:12px;margin-top:22px}
+.sign b span{color:#bbb;margin-inline:3px}
+.dots{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;margin-top:2px}
+.dots i{aspect-ratio:1;background:#e8e8e8;border-radius:18%}
+.dots .hit9,.dotkey span:nth-child(2):before{background:#ff9b58}
+.dots :is(.hit5,.hit8),.dotkey span:nth-child(3):before{background:#111}
+.dotkey{display:flex;align-items:center;justify-content:space-between;margin-top:13px;font-size:13px;color:#4b4b4b}
+.dotkey span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;background:#e4e4e4;border-radius:2px}
+.rankrow{display:grid;grid-template-columns:44px repeat(10,1fr) 44px;align-items:center;gap:4px;font-size:13px;text-align:center;margin-top:5px;font-variant-numeric:tabular-nums}
+.rankrow>:first-child{text-align:left}
+.rankrow>:last-child{text-align:right}
+.rankrow div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0;border-radius:6px;gap:3px;line-height:1.25}
+.kept{background:#edf1f1}
+.lost{background:#ffe5ce}
+.ranknum{font-size:12px;color:#676767}
+.hbar,.ci{display:grid;align-items:center;grid-template-columns:85px 1fr 54px 51px;font-size:14px;gap:8px;line-height:2.6}
+.hbar i{height:12px;border-radius:4px;background:#faf6f2}
+.hbar i b{display:block;height:100%;background:#ffab70;border-radius:4px}
+.hbar strong,.hbar small{text-align:right;font-variant-numeric:tabular-nums}
+.hbar small{font-size:13px;color:#606060}
+.ci{grid-template-columns:47px 1fr 115px;line-height:2.35}
+.ci>div{background:#f3f3f3;position:relative;height:1px}
+.ci>span{text-align:right;font-variant-numeric:tabular-nums}
+.ci i,.ci u{height:10px;background:var(--tint);border-radius:8px;position:absolute;top:50%;transform:translateY(-50%)}
+.ci u{width:9px;height:9px;transform:translate(-50%,-50%);background:#111}
+.sizes td{padding-block:6px}
+.pipeline{display:grid;grid-template-columns:43% auto;align-items:center;gap:6%}
+.grid64{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;font-variant-numeric:tabular-nums}
+.grid64 i{font-style:normal;display:grid;place-items:center;font-size:11px;line-height:1;aspect-ratio:1;background:#f3f4f4;color:#5f5f5f;border-radius:4px}
+.grid64 .on{background:#85ebc9;font-weight:650;color:#000}
+.steps b{display:block;font-size:15px;margin-bottom:1px}
+.steps p{font-size:14px}
+.steps p+p{margin-top:10px}
+.options{display:flex;gap:4px;background:#f5f5f5;border-radius:10px;padding:4px}
+.options button{flex:1;padding:5px 0;border-radius:6px;font-weight:570;font-size:14px}
+.options button[aria-pressed=true]{background:black;color:white}
+.options button:hover:not([aria-pressed=true]){background:#ddd}
+.snapshot{display:grid;grid-template-columns:1fr 1fr;background:var(--wash);border-radius:10px;margin-top:14px}
+.snapshot>div{padding:12px 20px}
+.snapshot span{font-size:13px;color:#575757;display:block}
+.snapshot b{font-size:23px;letter-spacing:-.04em;font-weight:600}
+/* Standalone artboard. No web controls or viewport-dependent columns. */
+.paperhead{border-bottom:1px solid #bcbcbc;padding-bottom:16px;gap:14px;font-size:14px}
+.paperhead .logo{font-size:20px}
+.paperhead .logo em{font-size:9px}
+.paperhead .logo svg{width:22px;height:22px}
+.paperhead>b{padding-left:14px;border-left:var(--edge)}
+.paperhead>span{margin-left:auto;font:610 13px Inter}
+.paper{width:496px;padding:24px 25px 21px;background:white;font-size:16px}
+.paper .hero{grid-template-columns:61% 39%;padding:15px 0 16px;grid-template-areas:"title art" "lead lead" "meta meta"}
+.paper h1{font-size:31px;letter-spacing:-.055em;margin:10px 0 0}
+.paper .hero .state{margin:0}
+.paper .heading{align-self:center;min-height:105px;display:flex;flex-direction:column;justify-content:center}
+.paper .eyebrow strong,.paper .eyebrow i,.paper .art span,.paper .lead br{display:none}
+.paper .lead{margin-top:12px;line-height:1.65}
+.paper .meta{margin-top:13px;justify-content:space-between;gap:3px}
+.paper .facts{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;background:var(--wash);border-top:2px solid #111}
+.paper .facts>div{padding:0 12px}
+.paper .facts strong{font-size:30px;margin-block:3px 2px}
+.paper .facts .kname,.paper .facts span{font-size:14px}
+.paper .block{padding:18px 0;border-bottom:var(--edge)}
+.paper .blockhead{margin-bottom:14px}
+.paper .blockhead small{font-size:13px}
+.paper .note,.paper .notes p,.paper .steps p{font-size:15.5px;line-height:1.68}
+.paper .caption,.paper .goal p,.paper .goal span,.paper .legend,.paper footer p{font-size:14px}
+.paper .goal>div:first-child,.paper .steps b{font-size:16px}
+.paper .goal{margin-top:14px}
+.paper .goal+.goal{margin-top:12px}
+.paper .dotkey,.paper .meta,.paper .rankrow,.paper .hbar small{font-size:13.5px}
+.paper .ranknum{font-size:12px}
+.paper .dots{gap:2px}
+.paper .steps{line-height:1.5}
+.paper table{font-size:15px}
+.paper td,.paper th{padding:8px 4px}
+.paper th{font-size:14px}
+.paper .sizes,.paper.tech .sweep{font-size:14px}
+.paper .sizes td,.paper.tech .sweep td{padding-block:5px}
+.paper .sizes th,.paper.tech .sweep th{font-size:13px}
+.paper .badge{font-size:13px}
+.paper footer{border:0;margin-top:0}
+.poster-mode{background:#f4f4f4}
+.poster-stage{margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:20px 0 56px;position:relative}
+.poster-stage img{display:block;width:min(100%,564px);height:auto;box-shadow:0 2px 20px #0001}
+.zoom{display:flex;align-items:center;justify-content:center;gap:6px;position:fixed;z-index:3;bottom:15px;left:50%;transform:translateX(-50%);border-radius:11px;background:white;padding:4px;box-shadow:0 2px 22px #0002;border:var(--edge)}
+.zoom button,.zoom a{display:flex;align-items:center;gap:5px;border-radius:7px;padding:8px 13px;font-size:13px;font-weight:550;white-space:nowrap}
+.zoom button[aria-pressed=true]{background:#eee}
+.zoom a{background:black;color:white}
+.poster-stage.fit{padding-top:12px}
+.poster-stage.fit img{width:auto;max-width:100%;max-height:calc(100dvh - var(--bar-height,66px) - 100px)}
+.tip{position:fixed;z-index:4;pointer-events:none;max-width:min(265px,92vw);background:white;box-shadow:0 2px 20px #0002;border:var(--edge);padding:9px 14px;font-size:13px;line-height:1.65;border-radius:10px}
+.dots i:hover,.sizes tbody tr:hover,.grid64 i:hover{outline:1px solid #111}
+.sizes tbody tr:hover,.sweep tbody tr:hover{background:var(--pale)}
+.inspect{padding:20px 0 24px;border-top:var(--edge);font-size:14px}
+.inspect .filter,.inspect .pager{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.inspect h3{font-size:17px;margin-right:auto}
+.inspect select,.pager button{border:var(--edge);background:white;border-radius:7px;padding:5px 9px}
+.inspect table{margin-top:20px}
+.pager{margin-top:12px;justify-content:flex-end}
+.pager small{font-size:13px;margin-right:auto}
+.pager button:disabled{color:#999;cursor:default}
+@media(max-width:1120px){
+ .top nav{gap:15px;margin:0}
+ .top{gap:10px;font-size:13px}
+ .top nav .ic{display:none}
+ .web .spark{width:19%}
+ .web .facts>div{padding-inline:6%}
+ .web .lead br{display:none}
+ .web .facts strong{font-size:28px}
+ .web .art span{bottom:-6px}
+ .web .sizes,.web .sweep{font-size:13px}
+ .web .sizes :is(td,th),.web .sweep :is(td,th){padding-inline:3px}
+ .web .sizes th{font-size:12px}
+ .web .rankrow{gap:2px}
+ .web .blockhead small{font-size:12px}
+ .web .grid64{gap:1px}
+}
+@media(max-width:925px){
+ .top{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:10px}
+ .top nav{grid-row:2;grid-column:1/-1;justify-content:space-between;height:46px;font-size:14px;gap:0}
+ .top nav .ic{display:inline}
+ .web .spread{grid-template-columns:100%;padding:0}
+ .web .spread>:first-child,.web .spread>:nth-child(2),.web>.block{padding:23px 0;border:0}
+ .web .spread>:nth-child(2),.web>.block{border-top:var(--edge)}
+ .web{max-width:740px}
+ .web .hero{grid-template-columns:69% 31%}
+ .web .facts .spark{display:none}
+ .web .lead{font-size:15px}
+ .web .blockhead small{font-size:13px}
+ .web .grid64{max-width:245px;gap:3px}
+ .web .facts strong{font-size:28px}
+ .web .facts span{font-size:12px}
+ .web .dots{gap:4px}
+ .web.issue .rankrow{gap:4px}
+}
+@media(max-width:650px){
+ .top,.web{width:calc(100% - 36px)}
+ .top .logo{font-size:20px;gap:3px}
+ .logo svg{width:22px;height:22px}
+ .top .logo em{font-size:9px;letter-spacing:.5px;padding:4px;margin-left:3px}
+ .top nav{font-size:clamp(12px,3.5vw,14px)}
+ .top nav .ic,.top .download span,.top .download .ic:last-child{display:none}
+ .modes a{padding:0 8px;height:29px;font-size:12px;gap:4px}
+ .actions{gap:6px}
+ .top button{width:35px;height:35px;padding:0;justify-content:center}
+ .web .hero{padding:18px 0 15px;grid-template-columns:63% 37%;grid-template-areas:"title art" "lead lead" "meta meta"}
+ .web .art span,.web .eyebrow i{display:none}
+ .web .eyebrow{gap:8px;font-size:0}
+ .web .eyebrow strong{font-size:12px;margin-right:-8px}
+ .web .heading{min-height:92px;display:flex;justify-content:center;flex-direction:column}
+ .web .state{font-size:11px;padding:4px 7px}
+ .web h1{font-size:clamp(22px,6.55vw,31px);margin:10px 0 0}
+ .web .lead{margin-top:12px}
+ .web .meta{margin-top:12px;font-size:12px;gap:10px}
+ .web .meta span{gap:4px}
+ .web .facts{grid-template-columns:1fr 1fr;row-gap:16px;padding:15px 0}
+ .web .facts>div:nth-child(3){border:0}
+ .web .facts strong{margin:4px 0 2px;font-size:27px}
+ .web .facts .kname{font-size:13px}
+ .web .blockhead{margin-bottom:15px;gap:8px}
+ .web h2{font-size:18px}
+ .web .num{font-size:12px}
+ .web .blockhead small{font-size:11px}
+ .web .dots{gap:2px}
+ .web .rankrow{gap:2px;grid-template-columns:37px repeat(10,1fr) 35px;font-size:12px}
+ .web .ranknum{font-size:11px}
+ .web .pathway{padding:13px 5%}
+ .web .legend,.web .caption,.web .dotkey{font-size:12px}
+ .web .dotkey span:before{width:7px;height:7px;margin-right:4px}
+ .web .hbar{font-size:13px;grid-template-columns:75px 1fr 42px 44px}
+ .web .hbar small{font-size:12px}
+ .web .steps,.web .steps p{font-size:13px;line-height:1.55}
+ .web .pipeline{gap:4%;grid-template-columns:46% auto}
+ .web .grid64{gap:2px}
+ .web .grid64 i{font-size:10px}
+ .web .snapshot b{font-size:20px}
+ .web .options button{font-size:12px}
+ .web .sizes tr>:nth-child(n+7),.web.tech .sweep tr>:nth-child(6),.web.tech .sweep tr>:nth-child(7){display:none}
+ .web table,.web .badge{font-size:12px}
+ .web th{font-size:11px}
+ .web tr>:is(td,th){padding:8px 2px}
+ .web .badge{min-width:0;padding:3px 4px}
+ .web .sign,.web .legend small{font-size:11px}
+ .web .inspect h3{width:100%}
+ .web .inspect :is(select,button){font-size:13px}
+ .poster-stage{padding-top:0}
+ .poster-stage img{box-shadow:none}
+}
+@media(max-width:380px){
+ .web,.top{width:calc(100% - 26px)}
+ .modes a .ic,.web .blockhead small,.top .logo em,.web .meta .ic,.web .sign>b:last-child{display:none}
+ .web .hero{grid-template-columns:66% 34%}
+ .web .meta{font-size:11px}
+ .web .facts strong{font-size:24px}
+ .web .dotkey,.web .sizes th,.web .sweep th{font-size:10.5px}
+ .web .sizes td,.web.tech .sweep td{font-size:11px}
+ .web .grid64 i{font-size:9px}
+}
+@media print{.bar,.zoom,.inspect,.tip{display:none!important}.web{width:100%}.web .block,table,tr,.facts,.hero{break-inside:avoid}.web,.paper{print-color-adjust:exact}}
+.web .scaleplot{cursor:crosshair}
+.tracker{max-width:560px;margin:5px auto 0;padding:0 0 3px}
+.tracker label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:13px;font-size:13px}
+.tracker input{margin:2px 0;width:100%;min-width:60px;height:20px;accent-color:var(--ink);cursor:ew-resize;grid-column:1/-1;grid-row:1}
+.tracker label{row-gap:1px}
+.tracker span{text-align:right;font-variant-numeric:tabular-nums}
+.sizes .selected{box-shadow:inset 3px 0 var(--ink);background:var(--pale)}
+@media(max-width:400px){.tracker label{font-size:12px;gap:3px}}
+.tracker input{appearance:none;cursor:pointer;background:transparent;--pct:100%}
+.tracker input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--tint) var(--pct),#eee var(--pct))}
+.tracker input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid var(--ink);background:white;box-shadow:0 1px 3px #0002;border-radius:50%;margin-top:-5px}
+.tracker input::-moz-range-track{height:4px;background:#eee}
+.tracker input::-moz-range-progress{height:4px;background:var(--tint)}
+.tracker input::-moz-range-thumb{border:2px solid var(--ink);background:white;width:12px;height:12px;border-radius:50%}
+</style></head>
+<body><article class="report issue paper" data-key="issue"><div class="paperhead"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M.6 34.5 16.9 4.7Q18 2.8 20 2.8h9.5L12.4 34.5Z" fill="#000"/><path d="m16 34.5 12-22.3 5.4 10-6.6 12.3Z" fill="#000"/><path d="m29.6 34.5 5.2-9.4 5 9.4Z" fill="#000"/></svg>Prism<em>Dense</em></div><b>问题分析</b><span>RCA–008</span></div><header class="hero"><div class="heading"><div class="eyebrow"><strong>RCA–008</strong><i></i>漏检分析<span class="state">原因已定位</span></div>
+    <h1>召回率 99.04%，<br>为何还会漏检？</h1></div><div class="art"><div class="glyph"><img alt="查询 003 选中的 8 个分区" src="../../assets/matrix.webp"></div><span>#003 · 选中 8 / 64 个分区</span></div>
+    <p class="lead">每次取前十名。4,800 个目标中漏了 46 个，分散在 40 次查询里。平均 <b>每 12 次查询就有 1 次</b> 没找全。</p><div class="meta"><span><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>每次取前 10 条</span><span><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>480 次查询</span><span><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>搜索 8 个分区</span></div></header><div class="facts"><div><div class="kname">受影响比例</div><strong>8.33<small>%</small></strong><span>40 / 480 次</span></div><div><div class="kname">漏掉一条</div><strong>37<small>次</small></strong><span>共漏 37 条</span></div><div><div class="kname">漏掉多条</div><strong>3<small>次</small></strong><span>共漏 9 条</span></div></div><section class="block "><div class="blockhead"><span class="num">01</span><h2>漏检分布</h2><small>每行 40 次</small></div><div class="dots" role="img" aria-label="按查询号排列，每格一次查询，440 次全部命中，40 次出现漏检"><i class="hit10" title="#001 · 命中 10/10"></i><i class="hit10" title="#002 · 命中 10/10"></i><i class="hit5" title="#003 · 命中 5/10"></i><i class="hit10" title="#004 · 命中 10/10"></i><i class="hit10" title="#005 · 命中 10/10"></i><i class="hit10" title="#006 · 命中 10/10"></i><i class="hit10" title="#007 · 命中 10/10"></i><i class="hit10" title="#008 · 命中 10/10"></i><i class="hit10" title="#009 · 命中 10/10"></i><i class="hit10" title="#010 · 命中 10/10"></i><i class="hit10" title="#011 · 命中 10/10"></i><i class="hit10" title="#012 · 命中 10/10"></i><i class="hit10" title="#013 · 命中 10/10"></i><i class="hit10" title="#014 · 命中 10/10"></i><i class="hit10" title="#015 · 命中 10/10"></i><i class="hit10" title="#016 · 命中 10/10"></i><i class="hit10" title="#017 · 命中 10/10"></i><i class="hit10" title="#018 · 命中 10/10"></i><i class="hit10" title="#019 · 命中 10/10"></i><i class="hit9" title="#020 · 命中 9/10"></i><i class="hit10" title="#021 · 命中 10/10"></i><i class="hit10" title="#022 · 命中 10/10"></i><i class="hit10" title="#023 · 命中 10/10"></i><i class="hit10" title="#024 · 命中 10/10"></i><i class="hit10" title="#025 · 命中 10/10"></i><i class="hit10" title="#026 · 命中 10/10"></i><i class="hit10" title="#027 · 命中 10/10"></i><i class="hit10" title="#028 · 命中 10/10"></i><i class="hit10" title="#029 · 命中 10/10"></i><i class="hit9" title="#030 · 命中 9/10"></i><i class="hit9" title="#031 · 命中 9/10"></i><i class="hit10" title="#032 · 命中 10/10"></i><i class="hit10" title="#033 · 命中 10/10"></i><i class="hit10" title="#034 · 命中 10/10"></i><i class="hit9" title="#035 · 命中 9/10"></i><i class="hit10" title="#036 · 命中 10/10"></i><i class="hit10" title="#037 · 命中 10/10"></i><i class="hit10" title="#038 · 命中 10/10"></i><i class="hit10" title="#039 · 命中 10/10"></i><i class="hit10" title="#040 · 命中 10/10"></i><i class="hit10" title="#041 · 命中 10/10"></i><i class="hit10" title="#042 · 命中 10/10"></i><i class="hit10" title="#043 · 命中 10/10"></i><i class="hit10" title="#044 · 命中 10/10"></i><i class="hit10" title="#045 · 命中 10/10"></i><i class="hit10" title="#046 · 命中 10/10"></i><i class="hit10" title="#047 · 命中 10/10"></i><i class="hit10" title="#048 · 命中 10/10"></i><i class="hit10" title="#049 · 命中 10/10"></i><i class="hit10" title="#050 · 命中 10/10"></i><i class="hit10" title="#051 · 命中 10/10"></i><i class="hit10" title="#052 · 命中 10/10"></i><i class="hit10" title="#053 · 命中 10/10"></i><i class="hit10" title="#054 · 命中 10/10"></i><i class="hit10" title="#055 · 命中 10/10"></i><i class="hit10" title="#056 · 命中 10/10"></i><i class="hit10" title="#057 · 命中 10/10"></i><i class="hit9" title="#058 · 命中 9/10"></i><i class="hit10" title="#059 · 命中 10/10"></i><i class="hit10" title="#060 · 命中 10/10"></i><i class="hit10" title="#061 · 命中 10/10"></i><i class="hit10" title="#062 · 命中 10/10"></i><i class="hit10" title="#063 · 命中 10/10"></i><i class="hit10" title="#064 · 命中 10/10"></i><i class="hit10" title="#065 · 命中 10/10"></i><i class="hit10" title="#066 · 命中 10/10"></i><i class="hit10" title="#067 · 命中 10/10"></i><i class="hit10" title="#068 · 命中 10/10"></i><i class="hit10" title="#069 · 命中 10/10"></i><i class="hit10" title="#070 · 命中 10/10"></i><i class="hit10" title="#071 · 命中 10/10"></i><i class="hit10" title="#072 · 命中 10/10"></i><i class="hit10" title="#073 · 命中 10/10"></i><i class="hit9" title="#074 · 命中 9/10"></i><i class="hit9" title="#075 · 命中 9/10"></i><i class="hit8" title="#076 · 命中 8/10"></i><i class="hit10" title="#077 · 命中 10/10"></i><i class="hit10" title="#078 · 命中 10/10"></i><i class="hit10" title="#079 · 命中 10/10"></i><i class="hit9" title="#080 · 命中 9/10"></i><i class="hit10" title="#081 · 命中 10/10"></i><i class="hit10" title="#082 · 命中 10/10"></i><i class="hit10" title="#083 · 命中 10/10"></i><i class="hit10" title="#084 · 命中 10/10"></i><i class="hit10" title="#085 · 命中 10/10"></i><i class="hit10" title="#086 · 命中 10/10"></i><i class="hit10" title="#087 · 命中 10/10"></i><i class="hit10" title="#088 · 命中 10/10"></i><i class="hit10" title="#089 · 命中 10/10"></i><i class="hit10" title="#090 · 命中 10/10"></i><i class="hit10" title="#091 · 命中 10/10"></i><i class="hit10" title="#092 · 命中 10/10"></i><i class="hit10" title="#093 · 命中 10/10"></i><i class="hit10" title="#094 · 命中 10/10"></i><i class="hit10" title="#095 · 命中 10/10"></i><i class="hit10" title="#096 · 命中 10/10"></i><i class="hit10" title="#097 · 命中 10/10"></i><i class="hit10" title="#098 · 命中 10/10"></i><i class="hit10" title="#099 · 命中 10/10"></i><i class="hit10" title="#100 · 命中 10/10"></i><i class="hit10" title="#101 · 命中 10/10"></i><i class="hit10" title="#102 · 命中 10/10"></i><i class="hit10" title="#103 · 命中 10/10"></i><i class="hit10" title="#104 · 命中 10/10"></i><i class="hit10" title="#105 · 命中 10/10"></i><i class="hit10" title="#106 · 命中 10/10"></i><i class="hit10" title="#107 · 命中 10/10"></i><i class="hit10" title="#108 · 命中 10/10"></i><i class="hit10" title="#109 · 命中 10/10"></i><i class="hit10" title="#110 · 命中 10/10"></i><i class="hit10" title="#111 · 命中 10/10"></i><i class="hit10" title="#112 · 命中 10/10"></i><i class="hit10" title="#113 · 命中 10/10"></i><i class="hit10" title="#114 · 命中 10/10"></i><i class="hit10" title="#115 · 命中 10/10"></i><i class="hit10" title="#116 · 命中 10/10"></i><i class="hit10" title="#117 · 命中 10/10"></i><i class="hit10" title="#118 · 命中 10/10"></i><i class="hit9" title="#119 · 命中 9/10"></i><i class="hit10" title="#120 · 命中 10/10"></i><i class="hit10" title="#121 · 命中 10/10"></i><i class="hit10" title="#122 · 命中 10/10"></i><i class="hit10" title="#123 · 命中 10/10"></i><i class="hit10" title="#124 · 命中 10/10"></i><i class="hit10" title="#125 · 命中 10/10"></i><i class="hit10" title="#126 · 命中 10/10"></i><i class="hit10" title="#127 · 命中 10/10"></i><i class="hit9" title="#128 · 命中 9/10"></i><i class="hit10" title="#129 · 命中 10/10"></i><i class="hit10" title="#130 · 命中 10/10"></i><i class="hit10" title="#131 · 命中 10/10"></i><i class="hit10" title="#132 · 命中 10/10"></i><i class="hit10" title="#133 · 命中 10/10"></i><i class="hit10" title="#134 · 命中 10/10"></i><i class="hit10" title="#135 · 命中 10/10"></i><i class="hit10" title="#136 · 命中 10/10"></i><i class="hit10" title="#137 · 命中 10/10"></i><i class="hit10" title="#138 · 命中 10/10"></i><i class="hit10" title="#139 · 命中 10/10"></i><i class="hit10" title="#140 · 命中 10/10"></i><i class="hit10" title="#141 · 命中 10/10"></i><i class="hit10" title="#142 · 命中 10/10"></i><i class="hit10" title="#143 · 命中 10/10"></i><i class="hit10" title="#144 · 命中 10/10"></i><i class="hit10" title="#145 · 命中 10/10"></i><i class="hit10" title="#146 · 命中 10/10"></i><i class="hit10" title="#147 · 命中 10/10"></i><i class="hit10" title="#148 · 命中 10/10"></i><i class="hit10" title="#149 · 命中 10/10"></i><i class="hit10" title="#150 · 命中 10/10"></i><i class="hit10" title="#151 · 命中 10/10"></i><i class="hit10" title="#152 · 命中 10/10"></i><i class="hit10" title="#153 · 命中 10/10"></i><i class="hit10" title="#154 · 命中 10/10"></i><i class="hit10" title="#155 · 命中 10/10"></i><i class="hit10" title="#156 · 命中 10/10"></i><i class="hit10" title="#157 · 命中 10/10"></i><i class="hit10" title="#158 · 命中 10/10"></i><i class="hit10" title="#159 · 命中 10/10"></i><i class="hit10" title="#160 · 命中 10/10"></i><i class="hit10" title="#161 · 命中 10/10"></i><i class="hit10" title="#162 · 命中 10/10"></i><i class="hit10" title="#163 · 命中 10/10"></i><i class="hit10" title="#164 · 命中 10/10"></i><i class="hit10" title="#165 · 命中 10/10"></i><i class="hit10" title="#166 · 命中 10/10"></i><i class="hit10" title="#167 · 命中 10/10"></i><i class="hit10" title="#168 · 命中 10/10"></i><i class="hit10" title="#169 · 命中 10/10"></i><i class="hit10" title="#170 · 命中 10/10"></i><i class="hit10" title="#171 · 命中 10/10"></i><i class="hit9" title="#172 · 命中 9/10"></i><i class="hit10" title="#173 · 命中 10/10"></i><i class="hit10" title="#174 · 命中 10/10"></i><i class="hit10" title="#175 · 命中 10/10"></i><i class="hit10" title="#176 · 命中 10/10"></i><i class="hit10" title="#177 · 命中 10/10"></i><i class="hit10" title="#178 · 命中 10/10"></i><i class="hit9" title="#179 · 命中 9/10"></i><i class="hit10" title="#180 · 命中 10/10"></i><i class="hit10" title="#181 · 命中 10/10"></i><i class="hit9" title="#182 · 命中 9/10"></i><i class="hit10" title="#183 · 命中 10/10"></i><i class="hit10" title="#184 · 命中 10/10"></i><i class="hit9" title="#185 · 命中 9/10"></i><i class="hit10" title="#186 · 命中 10/10"></i><i class="hit10" title="#187 · 命中 10/10"></i><i class="hit9" title="#188 · 命中 9/10"></i><i class="hit10" title="#189 · 命中 10/10"></i><i class="hit10" title="#190 · 命中 10/10"></i><i class="hit10" title="#191 · 命中 10/10"></i><i class="hit10" title="#192 · 命中 10/10"></i><i class="hit10" title="#193 · 命中 10/10"></i><i class="hit10" title="#194 · 命中 10/10"></i><i class="hit10" title="#195 · 命中 10/10"></i><i class="hit10" title="#196 · 命中 10/10"></i><i class="hit10" title="#197 · 命中 10/10"></i><i class="hit10" title="#198 · 命中 10/10"></i><i class="hit10" title="#199 · 命中 10/10"></i><i class="hit10" title="#200 · 命中 10/10"></i><i class="hit10" title="#201 · 命中 10/10"></i><i class="hit10" title="#202 · 命中 10/10"></i><i class="hit10" title="#203 · 命中 10/10"></i><i class="hit10" title="#204 · 命中 10/10"></i><i class="hit10" title="#205 · 命中 10/10"></i><i class="hit10" title="#206 · 命中 10/10"></i><i class="hit10" title="#207 · 命中 10/10"></i><i class="hit10" title="#208 · 命中 10/10"></i><i class="hit9" title="#209 · 命中 9/10"></i><i class="hit10" title="#210 · 命中 10/10"></i><i class="hit10" title="#211 · 命中 10/10"></i><i class="hit10" title="#212 · 命中 10/10"></i><i class="hit10" title="#213 · 命中 10/10"></i><i class="hit10" title="#214 · 命中 10/10"></i><i class="hit10" title="#215 · 命中 10/10"></i><i class="hit10" title="#216 · 命中 10/10"></i><i class="hit10" title="#217 · 命中 10/10"></i><i class="hit10" title="#218 · 命中 10/10"></i><i class="hit10" title="#219 · 命中 10/10"></i><i class="hit10" title="#220 · 命中 10/10"></i><i class="hit10" title="#221 · 命中 10/10"></i><i class="hit9" title="#222 · 命中 9/10"></i><i class="hit10" title="#223 · 命中 10/10"></i><i class="hit10" title="#224 · 命中 10/10"></i><i class="hit10" title="#225 · 命中 10/10"></i><i class="hit10" title="#226 · 命中 10/10"></i><i class="hit10" title="#227 · 命中 10/10"></i><i class="hit10" title="#228 · 命中 10/10"></i><i class="hit10" title="#229 · 命中 10/10"></i><i class="hit9" title="#230 · 命中 9/10"></i><i class="hit10" title="#231 · 命中 10/10"></i><i class="hit9" title="#232 · 命中 9/10"></i><i class="hit10" title="#233 · 命中 10/10"></i><i class="hit10" title="#234 · 命中 10/10"></i><i class="hit10" title="#235 · 命中 10/10"></i><i class="hit10" title="#236 · 命中 10/10"></i><i class="hit10" title="#237 · 命中 10/10"></i><i class="hit10" title="#238 · 命中 10/10"></i><i class="hit10" title="#239 · 命中 10/10"></i><i class="hit10" title="#240 · 命中 10/10"></i><i class="hit10" title="#241 · 命中 10/10"></i><i class="hit10" title="#242 · 命中 10/10"></i><i class="hit9" title="#243 · 命中 9/10"></i><i class="hit10" title="#244 · 命中 10/10"></i><i class="hit10" title="#245 · 命中 10/10"></i><i class="hit10" title="#246 · 命中 10/10"></i><i class="hit10" title="#247 · 命中 10/10"></i><i class="hit10" title="#248 · 命中 10/10"></i><i class="hit9" title="#249 · 命中 9/10"></i><i class="hit10" title="#250 · 命中 10/10"></i><i class="hit10" title="#251 · 命中 10/10"></i><i class="hit10" title="#252 · 命中 10/10"></i><i class="hit10" title="#253 · 命中 10/10"></i><i class="hit10" title="#254 · 命中 10/10"></i><i class="hit10" title="#255 · 命中 10/10"></i><i class="hit10" title="#256 · 命中 10/10"></i><i class="hit10" title="#257 · 命中 10/10"></i><i class="hit10" title="#258 · 命中 10/10"></i><i class="hit10" title="#259 · 命中 10/10"></i><i class="hit10" title="#260 · 命中 10/10"></i><i class="hit10" title="#261 · 命中 10/10"></i><i class="hit10" title="#262 · 命中 10/10"></i><i class="hit10" title="#263 · 命中 10/10"></i><i class="hit10" title="#264 · 命中 10/10"></i><i class="hit10" title="#265 · 命中 10/10"></i><i class="hit10" title="#266 · 命中 10/10"></i><i class="hit10" title="#267 · 命中 10/10"></i><i class="hit10" title="#268 · 命中 10/10"></i><i class="hit10" title="#269 · 命中 10/10"></i><i class="hit10" title="#270 · 命中 10/10"></i><i class="hit10" title="#271 · 命中 10/10"></i><i class="hit10" title="#272 · 命中 10/10"></i><i class="hit10" title="#273 · 命中 10/10"></i><i class="hit10" title="#274 · 命中 10/10"></i><i class="hit10" title="#275 · 命中 10/10"></i><i class="hit10" title="#276 · 命中 10/10"></i><i class="hit9" title="#277 · 命中 9/10"></i><i class="hit10" title="#278 · 命中 10/10"></i><i class="hit10" title="#279 · 命中 10/10"></i><i class="hit10" title="#280 · 命中 10/10"></i><i class="hit10" title="#281 · 命中 10/10"></i><i class="hit10" title="#282 · 命中 10/10"></i><i class="hit9" title="#283 · 命中 9/10"></i><i class="hit10" title="#284 · 命中 10/10"></i><i class="hit10" title="#285 · 命中 10/10"></i><i class="hit10" title="#286 · 命中 10/10"></i><i class="hit10" title="#287 · 命中 10/10"></i><i class="hit10" title="#288 · 命中 10/10"></i><i class="hit10" title="#289 · 命中 10/10"></i><i class="hit10" title="#290 · 命中 10/10"></i><i class="hit10" title="#291 · 命中 10/10"></i><i class="hit10" title="#292 · 命中 10/10"></i><i class="hit10" title="#293 · 命中 10/10"></i><i class="hit9" title="#294 · 命中 9/10"></i><i class="hit10" title="#295 · 命中 10/10"></i><i class="hit10" title="#296 · 命中 10/10"></i><i class="hit10" title="#297 · 命中 10/10"></i><i class="hit10" title="#298 · 命中 10/10"></i><i class="hit10" title="#299 · 命中 10/10"></i><i class="hit10" title="#300 · 命中 10/10"></i><i class="hit10" title="#301 · 命中 10/10"></i><i class="hit10" title="#302 · 命中 10/10"></i><i class="hit10" title="#303 · 命中 10/10"></i><i class="hit10" title="#304 · 命中 10/10"></i><i class="hit10" title="#305 · 命中 10/10"></i><i class="hit10" title="#306 · 命中 10/10"></i><i class="hit10" title="#307 · 命中 10/10"></i><i class="hit10" title="#308 · 命中 10/10"></i><i class="hit10" title="#309 · 命中 10/10"></i><i class="hit10" title="#310 · 命中 10/10"></i><i class="hit10" title="#311 · 命中 10/10"></i><i class="hit10" title="#312 · 命中 10/10"></i><i class="hit10" title="#313 · 命中 10/10"></i><i class="hit10" title="#314 · 命中 10/10"></i><i class="hit10" title="#315 · 命中 10/10"></i><i class="hit10" title="#316 · 命中 10/10"></i><i class="hit9" title="#317 · 命中 9/10"></i><i class="hit9" title="#318 · 命中 9/10"></i><i class="hit10" title="#319 · 命中 10/10"></i><i class="hit9" title="#320 · 命中 9/10"></i><i class="hit9" title="#321 · 命中 9/10"></i><i class="hit10" title="#322 · 命中 10/10"></i><i class="hit10" title="#323 · 命中 10/10"></i><i class="hit10" title="#324 · 命中 10/10"></i><i class="hit10" title="#325 · 命中 10/10"></i><i class="hit10" title="#326 · 命中 10/10"></i><i class="hit10" title="#327 · 命中 10/10"></i><i class="hit10" title="#328 · 命中 10/10"></i><i class="hit10" title="#329 · 命中 10/10"></i><i class="hit10" title="#330 · 命中 10/10"></i><i class="hit10" title="#331 · 命中 10/10"></i><i class="hit10" title="#332 · 命中 10/10"></i><i class="hit10" title="#333 · 命中 10/10"></i><i class="hit10" title="#334 · 命中 10/10"></i><i class="hit10" title="#335 · 命中 10/10"></i><i class="hit10" title="#336 · 命中 10/10"></i><i class="hit10" title="#337 · 命中 10/10"></i><i class="hit10" title="#338 · 命中 10/10"></i><i class="hit10" title="#339 · 命中 10/10"></i><i class="hit9" title="#340 · 命中 9/10"></i><i class="hit10" title="#341 · 命中 10/10"></i><i class="hit10" title="#342 · 命中 10/10"></i><i class="hit10" title="#343 · 命中 10/10"></i><i class="hit10" title="#344 · 命中 10/10"></i><i class="hit10" title="#345 · 命中 10/10"></i><i class="hit10" title="#346 · 命中 10/10"></i><i class="hit10" title="#347 · 命中 10/10"></i><i class="hit10" title="#348 · 命中 10/10"></i><i class="hit10" title="#349 · 命中 10/10"></i><i class="hit10" title="#350 · 命中 10/10"></i><i class="hit9" title="#351 · 命中 9/10"></i><i class="hit10" title="#352 · 命中 10/10"></i><i class="hit10" title="#353 · 命中 10/10"></i><i class="hit10" title="#354 · 命中 10/10"></i><i class="hit10" title="#355 · 命中 10/10"></i><i class="hit9" title="#356 · 命中 9/10"></i><i class="hit10" title="#357 · 命中 10/10"></i><i class="hit10" title="#358 · 命中 10/10"></i><i class="hit10" title="#359 · 命中 10/10"></i><i class="hit9" title="#360 · 命中 9/10"></i><i class="hit10" title="#361 · 命中 10/10"></i><i class="hit10" title="#362 · 命中 10/10"></i><i class="hit10" title="#363 · 命中 10/10"></i><i class="hit8" title="#364 · 命中 8/10"></i><i class="hit10" title="#365 · 命中 10/10"></i><i class="hit10" title="#366 · 命中 10/10"></i><i class="hit10" title="#367 · 命中 10/10"></i><i class="hit10" title="#368 · 命中 10/10"></i><i class="hit10" title="#369 · 命中 10/10"></i><i class="hit10" title="#370 · 命中 10/10"></i><i class="hit10" title="#371 · 命中 10/10"></i><i class="hit10" title="#372 · 命中 10/10"></i><i class="hit10" title="#373 · 命中 10/10"></i><i class="hit10" title="#374 · 命中 10/10"></i><i class="hit10" title="#375 · 命中 10/10"></i><i class="hit10" title="#376 · 命中 10/10"></i><i class="hit10" title="#377 · 命中 10/10"></i><i class="hit10" title="#378 · 命中 10/10"></i><i class="hit9" title="#379 · 命中 9/10"></i><i class="hit10" title="#380 · 命中 10/10"></i><i class="hit10" title="#381 · 命中 10/10"></i><i class="hit10" title="#382 · 命中 10/10"></i><i class="hit10" title="#383 · 命中 10/10"></i><i class="hit10" title="#384 · 命中 10/10"></i><i class="hit10" title="#385 · 命中 10/10"></i><i class="hit10" title="#386 · 命中 10/10"></i><i class="hit10" title="#387 · 命中 10/10"></i><i class="hit10" title="#388 · 命中 10/10"></i><i class="hit10" title="#389 · 命中 10/10"></i><i class="hit10" title="#390 · 命中 10/10"></i><i class="hit10" title="#391 · 命中 10/10"></i><i class="hit10" title="#392 · 命中 10/10"></i><i class="hit10" title="#393 · 命中 10/10"></i><i class="hit10" title="#394 · 命中 10/10"></i><i class="hit10" title="#395 · 命中 10/10"></i><i class="hit10" title="#396 · 命中 10/10"></i><i class="hit10" title="#397 · 命中 10/10"></i><i class="hit10" title="#398 · 命中 10/10"></i><i class="hit10" title="#399 · 命中 10/10"></i><i class="hit10" title="#400 · 命中 10/10"></i><i class="hit10" title="#401 · 命中 10/10"></i><i class="hit10" title="#402 · 命中 10/10"></i><i class="hit10" title="#403 · 命中 10/10"></i><i class="hit10" title="#404 · 命中 10/10"></i><i class="hit10" title="#405 · 命中 10/10"></i><i class="hit10" title="#406 · 命中 10/10"></i><i class="hit10" title="#407 · 命中 10/10"></i><i class="hit9" title="#408 · 命中 9/10"></i><i class="hit10" title="#409 · 命中 10/10"></i><i class="hit10" title="#410 · 命中 10/10"></i><i class="hit10" title="#411 · 命中 10/10"></i><i class="hit10" title="#412 · 命中 10/10"></i><i class="hit10" title="#413 · 命中 10/10"></i><i class="hit10" title="#414 · 命中 10/10"></i><i class="hit10" title="#415 · 命中 10/10"></i><i class="hit10" title="#416 · 命中 10/10"></i><i class="hit10" title="#417 · 命中 10/10"></i><i class="hit10" title="#418 · 命中 10/10"></i><i class="hit10" title="#419 · 命中 10/10"></i><i class="hit10" title="#420 · 命中 10/10"></i><i class="hit10" title="#421 · 命中 10/10"></i><i class="hit9" title="#422 · 命中 9/10"></i><i class="hit10" title="#423 · 命中 10/10"></i><i class="hit10" title="#424 · 命中 10/10"></i><i class="hit10" title="#425 · 命中 10/10"></i><i class="hit10" title="#426 · 命中 10/10"></i><i class="hit10" title="#427 · 命中 10/10"></i><i class="hit10" title="#428 · 命中 10/10"></i><i class="hit10" title="#429 · 命中 10/10"></i><i class="hit10" title="#430 · 命中 10/10"></i><i class="hit10" title="#431 · 命中 10/10"></i><i class="hit10" title="#432 · 命中 10/10"></i><i class="hit10" title="#433 · 命中 10/10"></i><i class="hit10" title="#434 · 命中 10/10"></i><i class="hit10" title="#435 · 命中 10/10"></i><i class="hit10" title="#436 · 命中 10/10"></i><i class="hit10" title="#437 · 命中 10/10"></i><i class="hit10" title="#438 · 命中 10/10"></i><i class="hit10" title="#439 · 命中 10/10"></i><i class="hit10" title="#440 · 命中 10/10"></i><i class="hit10" title="#441 · 命中 10/10"></i><i class="hit10" title="#442 · 命中 10/10"></i><i class="hit10" title="#443 · 命中 10/10"></i><i class="hit10" title="#444 · 命中 10/10"></i><i class="hit10" title="#445 · 命中 10/10"></i><i class="hit10" title="#446 · 命中 10/10"></i><i class="hit10" title="#447 · 命中 10/10"></i><i class="hit10" title="#448 · 命中 10/10"></i><i class="hit10" title="#449 · 命中 10/10"></i><i class="hit10" title="#450 · 命中 10/10"></i><i class="hit10" title="#451 · 命中 10/10"></i><i class="hit10" title="#452 · 命中 10/10"></i><i class="hit10" title="#453 · 命中 10/10"></i><i class="hit10" title="#454 · 命中 10/10"></i><i class="hit10" title="#455 · 命中 10/10"></i><i class="hit10" title="#456 · 命中 10/10"></i><i class="hit10" title="#457 · 命中 10/10"></i><i class="hit10" title="#458 · 命中 10/10"></i><i class="hit10" title="#459 · 命中 10/10"></i><i class="hit10" title="#460 · 命中 10/10"></i><i class="hit10" title="#461 · 命中 10/10"></i><i class="hit9" title="#462 · 命中 9/10"></i><i class="hit10" title="#463 · 命中 10/10"></i><i class="hit10" title="#464 · 命中 10/10"></i><i class="hit10" title="#465 · 命中 10/10"></i><i class="hit10" title="#466 · 命中 10/10"></i><i class="hit10" title="#467 · 命中 10/10"></i><i class="hit10" title="#468 · 命中 10/10"></i><i class="hit10" title="#469 · 命中 10/10"></i><i class="hit9" title="#470 · 命中 9/10"></i><i class="hit10" title="#471 · 命中 10/10"></i><i class="hit10" title="#472 · 命中 10/10"></i><i class="hit10" title="#473 · 命中 10/10"></i><i class="hit10" title="#474 · 命中 10/10"></i><i class="hit10" title="#475 · 命中 10/10"></i><i class="hit10" title="#476 · 命中 10/10"></i><i class="hit10" title="#477 · 命中 10/10"></i><i class="hit10" title="#478 · 命中 10/10"></i><i class="hit10" title="#479 · 命中 10/10"></i><i class="hit10" title="#480 · 命中 10/10"></i></div><div class="dotkey"><span>全中 440 次</span><span>漏 1 条 37 次</span><span>漏多条 3 次</span></div><div class="caption">按查询编号从左往右排列，每格一次查询。</div></section><section class="block "><div class="blockhead"><span class="num">02</span><h2>最差的一次，只找回一半</h2><small>查询 #003</small></div><svg class="chart " viewBox="0 0 464 166" role="img" aria-label="查询 003 的前十名中，有五个结果在分区选择时被排除。" xmlns="http://www.w3.org/2000/svg"><path d="M24 47 C24 104 84 69 84 130" stroke="#b9c4c5" opacity=".74" fill="none" stroke-width="9"/><text x="24.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">01</text><text x="24.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">1</text><path d="M70 47 C70 104 100 69 100 130" stroke="#b9c4c5" opacity=".74" fill="none" stroke-width="9"/><text x="70.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">02</text><text x="70.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">1</text><path d="M116 47 C116 104 116 69 116 130" stroke="#b9c4c5" opacity=".74" fill="none" stroke-width="9"/><text x="116.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">03</text><text x="116.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">2</text><path d="M162 47 C162 104 317 69 317 130" stroke="#ffa365" opacity=".74" fill="none" stroke-width="9"/><text x="162.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">04</text><text x="162.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">15</text><path d="M208 47 C208 104 132 69 132 130" stroke="#b9c4c5" opacity=".74" fill="none" stroke-width="9"/><text x="208.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">05</text><text x="208.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">1</text><path d="M254 47 C254 104 148 69 148 130" stroke="#b9c4c5" opacity=".74" fill="none" stroke-width="9"/><text x="254.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">06</text><text x="254.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">5</text><path d="M300 47 C300 104 333 69 333 130" stroke="#ffa365" opacity=".74" fill="none" stroke-width="9"/><text x="300.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">07</text><text x="300.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">14</text><path d="M346 47 C346 104 349 69 349 130" stroke="#ffa365" opacity=".74" fill="none" stroke-width="9"/><text x="346.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">08</text><text x="346.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">30</text><path d="M392 47 C392 104 365 69 365 130" stroke="#ffa365" opacity=".74" fill="none" stroke-width="9"/><text x="392.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">09</text><text x="392.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">12</text><path d="M438 47 C438 104 381 69 381 130" stroke="#ffa365" opacity=".74" fill="none" stroke-width="9"/><text x="438.00" y="15.00" text-anchor="middle" font-size="12" font-weight="470" fill="#595959">10</text><text x="438.00" y="38.00" text-anchor="middle" font-size="16" font-weight="640" fill="#111">9</text><rect x="39" y="126" rx="7" width="154" height="34" fill="#ecf2f2"/><text x="116.00" y="148.00" text-anchor="middle" font-size="15" font-weight="650" fill="#111">保留 5 条</text><rect x="272" y="126" rx="7" width="154" height="34" fill="#ffe6cf"/><text x="349.00" y="148.00" text-anchor="middle" font-size="15" font-weight="650" fill="#111">排除 5 条</text></svg><div class="caption">上排为全量检索的名次，下排为结果所属分区的排名。</div><p class="note">只搜前 8 个分区，第 4 名的分区排在第 15，打分前就被排除了。要找全这次的结果，至少要搜 <b>30 个分区</b>。</p></section><section class="block "><div class="blockhead"><span class="num">03</span><h2>另外两次也要搜 30 个分区吗？</h2><small></small></div><div class="rankgrid"><div class="rankrow ranknum"><span>查询</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>命中</span></div><div class="rankrow" data-q="3"><b>#003</b><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>2</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>15</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>5</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>14</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>30</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>12</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>9</b></div><strong>5/10</strong></div><div class="rankrow" data-q="76"><b>#076</b><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>12</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>12</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><strong>8/10</strong></div><div class="rankrow" data-q="364"><b>#364</b><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>2</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>9</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="lost"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><b>22</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><div class="kept"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>1</b></div><strong>8/10</strong></div></div><p class="note">格内是分区排名。#076 最远排到第 12，#364 排到第 22。是否值得多搜，要看整批请求的收益。</p></section><section class="block "><div class="blockhead"><span class="num">04</span><h2>漏掉的 46 条在哪里？</h2><small>分区排名</small></div><div class="hbar"><span>第 9–12 名</span><i><b style="width:100.0%"></b></i><strong>16 条</strong><small>34.8%</small></div><div class="hbar"><span>第 13–16 名</span><i><b style="width:56.25%"></b></i><strong>9 条</strong><small>19.6%</small></div><div class="hbar"><span>第 17–24 名</span><i><b style="width:75.0%"></b></i><strong>12 条</strong><small>26.1%</small></div><div class="hbar"><span>第 25–32 名</span><i><b style="width:31.25%"></b></i><strong>5 条</strong><small>10.9%</small></div><div class="hbar"><span>第 33–64 名</span><i><b style="width:25.0%"></b></i><strong>4 条</strong><small>8.7%</small></div><p class="note">全部落在搜索范围之外。搜到第 16 个分区，就能找回前两组的 <b>25 条</b>。</p></section><section class="block "><div class="blockhead"><span class="num">05</span><h2>多搜几个分区的代价</h2><small>10 万条向量</small></div><table class="sweep"><thead><tr><th>分区数</th><th>漏检 / 条</th><th>影响 / 次</th><th>召回率</th><th>P95 / ms</th></tr></thead><tbody><tr class="highlight"><td><b>8</b></td><td>46</td><td>40</td><td>99.04%</td><td>1.147</td></tr><tr class="highlight"><td><b>12</b></td><td>30</td><td>28</td><td>99.38%</td><td>1.599</td></tr><tr class="highlight"><td><b>16</b></td><td>21</td><td>21</td><td>99.56%</td><td>1.988</td></tr><tr><td><b>24</b></td><td>9</td><td>9</td><td>99.81%</td><td>2.653</td></tr><tr><td><b>32</b></td><td>4</td><td>4</td><td>99.92%</td><td>3.860</td></tr><tr><td><b>48</b></td><td>0</td><td>0</td><td>100.00%</td><td>5.758</td></tr></tbody></table><div class="caption">独立复测 480 次查询。底色为 P95 不超过 2 ms 的档位。</div></section><section class="block "><div class="blockhead"><span class="num">06</span><h2>优先试 12 个分区</h2><small></small></div><div class="notes "><div><b>有 2 ms 延迟上限</b><p>先用真实请求复测 12 个分区。再加到 16 个可多找回 9 条，但时间余量从 0.401 ms 缩至 0.012 ms。</p></div><div><b>结果必须完整</b><p>48 个分区只在本批样本中找全，无法保证未来查询。必须精确时仍走全量检索。</p></div></div></section><footer><h3><svg class="ic" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> 数据与边界</h3><p>先以全量检索前十名为参照，再逐条核对其分区排名。根因判断只适用于本次按中心筛选、分区内精确打分的实现。 本例使用合成向量和已知分区中心，仅测单线程内存检索。线上效果需以真实请求复测。</p>
+    <div class="sign"><b>Prism <span>/</span> Dense</b><span>NumPy 2.3.5　·　2026.12.19</span><b>RCA–008</b></div></footer></article></body></html>

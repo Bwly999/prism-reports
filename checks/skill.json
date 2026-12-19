@@ -1,0 +1,71 @@
+{
+  "files": 122,
+  "sha256": "209ef8509b682d4dbae35efd79489809d04360bebfa0e8db85e791d270a80355",
+  "zip_bytes": 10085741,
+  "local_install": {
+    "offline": true,
+    "repeat": true,
+    "global_in_temp_home": true,
+    "preserves_edits": true
+  },
+  "route_examples": [
+    [
+      "pr --evidence groups --mobile scan --relation pairs",
+      "dense/pr.html",
+      "pr-poster.html",
+      "journal"
+    ],
+    [
+      "issue --evidence trace --mobile review --relation flow",
+      "dense/issue.html",
+      "dense/issue-paper.html",
+      "press"
+    ],
+    [
+      "tech --evidence constraints --relation layers",
+      "dense/tech.html",
+      "dense/tech-paper.html",
+      "glass"
+    ],
+    [
+      "cost --evidence mixed --relation contributions",
+      "dense/compare.html",
+      "dense/compare-paper.html",
+      "grid"
+    ],
+    [
+      "bundle",
+      "bundle.html",
+      "bundle-poster.html",
+      "silver"
+    ],
+    [
+      "weekly --style ink",
+      "weekly.html",
+      "weekly-poster.html",
+      "ink"
+    ],
+    [
+      "compare --web classic --poster dense",
+      "compare.html",
+      "dense/compare-paper.html",
+      "grid"
+    ],
+    [
+      "lab --evidence exceptions --web classic --mobile scan",
+      "lab.html",
+      "lab-poster.html",
+      "press"
+    ]
+  ],
+  "evidence_combinations": 198,
+  "chart_relations": 16,
+  "rendered": {
+    "html": 56,
+    "posters": 22,
+    "responsive_and_poster_views": 90,
+    "matching_embedded_views": 90,
+    "standalone_svg": 32,
+    "errors": []
+  }
+}

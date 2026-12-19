@@ -1,7 +1,7 @@
 [![Prism 中文报告设计系统 · 交互网页、一图流与 AI 写作指令](docs/cover.webp)](https://bwly999.github.io/prism-reports/)
 
 <p align="center">
-  <strong><a href="https://bwly999.github.io/prism-reports/">经典版 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/dense/">高密版 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/sections/">设计组件 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/charts/">图表库 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">报告长图</a>　 ·　 <a href="#复用模板">复用指南</a>
+  <strong><a href="https://bwly999.github.io/prism-reports/">经典版 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/dense/">高密版 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/sections/">设计组件 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/charts/">图表库 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">报告长图</a>　 ·　 <strong><a href="#安装-prism-skill">安装 Skill ↓</a></strong>　 ·　 <a href="#复用模板">复用指南</a>
 </p>
 
 Prism 是一个中文报告设计参考库，收录 **11 套经典报告**、**5 套高密报告**、**18 个设计组件** 和 **16 幅图表**。可以从整篇报告看叙事节奏，也可以单独挑一张首屏、一组指标或一幅图。
@@ -9,6 +9,8 @@ Prism 是一个中文报告设计参考库，收录 **11 套经典报告**、**5
 **常用报告**　[PR 报告](https://bwly999.github.io/prism-reports/#pr)　·　[问题分析](https://bwly999.github.io/prism-reports/#issue)　·　[实验报告](https://bwly999.github.io/prism-reports/#lab)　·　[前后对比](https://bwly999.github.io/prism-reports/#compare)　·　[技术分析](https://bwly999.github.io/prism-reports/#tech)
 
 **手机长图**　[PR 的背景、目标和效果](https://bwly999.github.io/prism-reports/#pr/poster)　·　[漏检的影响、复现和修复代价](https://bwly999.github.io/prism-reports/#issue/poster)
+
+**交给 AI 选版**　[安装 Prism Skill](#安装-prism-skill)　·　[下载离线包 ↓](https://bwly999.github.io/prism-reports/Prism-skill.zip)　·　[查看选版规则](skill/prism-reports/SKILL.md)
 
 ## Prism Dense · 高密版
 
@@ -283,10 +285,50 @@ Prism 是一个中文报告设计参考库，收录 **11 套经典报告**、**5
 
 [体验网页 ↗](https://bwly999.github.io/prism-reports/#cache)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#cache/poster)
 
+## 安装 Prism Skill
+
+把原始材料、读者和用途交给 AI。它会分别判断网页和一图流需要保留多少证据，再挑选风格、组件和图表。只需要一种交付形式时，直接说明即可。
+
+**在任意项目里安装到 Codex**，进入目标项目后执行
+
+```sh
+npx skills add Bwly999/prism-reports --skill prism-reports -a codex -y
+```
+
+换用其他支持 Agent Skills 的工具时，去掉 `-a codex -y`，按提示选择。需要跨项目使用时加 `-g`。
+
+**已经克隆本仓库**，在仓库根目录直接执行
+
+```sh
+npx skill add
+```
+
+这是仓库自带的安装命令，无需先运行 `npm install`。默认写入当前项目的 `.agents/skills/prism-reports/`。在仓库根目录运行 `npx skill add --global` 可安装到 `~/.agents/skills/prism-reports/`，已有不同内容时会保留原文件并退出。仓库外请用上面的复数 `skills`，npm 公共包 `skill` 不支持 `add` 子命令。
+
+**离线安装**可[下载完整 ZIP](https://bwly999.github.io/prism-reports/Prism-skill.zip)，解压后将整个 `prism-reports` 目录放到 `.agents/skills/` 下。保留其中的 `references/`、`assets/` 和 `scripts/`，再开启新会话。
+
+### 试一份真实报告
+
+```text
+用 $prism-reports 根据附件里的 PR、基准数据和失败样本写报告。
+网页给研发评审，说明能否合并，保留各档耗时和退化样本。
+再做一张发群的手机长图，让大家一眼看清背景、目标、实际效果和代价。
+```
+
+| 材料与阅读任务 | 网页 | 手机一图流 |
+| --- | --- | --- |
+| PR 只有一项前后值，附回读校验 | 经典版，突出改动与验收 | 经典版，保留前值、后值和结论 |
+| PR 有多档实验，群里只需知道是否达标 | 高密版，按档位复核差异 | 经典版，突出关键收益与退化例外 |
+| 问题复盘，手机上也要能核对证据链 | 高密版，从总体进入异常样本 | 高密版，列出分母、复现证据与处置代价 |
+
+[选版规则](skill/prism-reports/SKILL.md)覆盖 11 个经典场景和 5 个高密场景。[视觉选型表](skill/prism-reports/references/visuals.md)收录 6 种风格、18 个网页组件、6 份长图组合和 16 组横竖图表。AI 只需读取与材料有关的参考。演示数据不得写进真实报告。
+
+[安装与渲染测试](checks/skill.json)　·　[在线包校验](checks/pages.json)　·　[单文件 HTML 导出脚本](skill/prism-reports/scripts/standalone.py)
+
 ## 复用模板
 
 1. **选一份材料相近的报告。** 打开案例，选好指标、样本或实验档位。点「复用模板」，下载网页版式或一图流版式，复制对应的指令。
-2. **让 AI 读你的原始材料。** 把 HTML、指令和自己的数据一起交给 AI。网页本身不调用模型。也可以下载 [Prism Skill](https://bwly999.github.io/prism-reports/Prism-skill.zip)，解压后使用内含的 22 份 HTML 和 11 份指令，或查看 [写作与验收规则](skill/prism-reports/SKILL.md)。
+2. **让 AI 读你的原始材料。** 把 HTML、指令和自己的数据一起交给 AI。网页本身不调用模型。已[安装 Skill](#安装-prism-skill) 时，可直接让 AI 按材料选版。
 3. **核对后再分享。** 检查样本范围、单位、前后值和图中结论。点击「一图流」可切换阅读和全图模式，也可下载 PNG。「导出报告」还可保存 CSV 或离线交互网页。
 
 > 只分享一份报告时，选「复用模板」里的只读 HTML 或单张 PNG。交互 HTML 会包含整个案例库和当前选项。线上链接定位到模板及视图，重新打开后使用示例默认参数。
@@ -315,7 +357,7 @@ python build.py
 ```
 
 - 用 `#library` 浏览网页，用 `#library/poster` 浏览长图。单篇直达链接使用 `#pr`、`#pr/poster` 等锚点。
-- 以下完整检查需要 NumPy、Pillow、Playwright、系统 Chromium 和中文字体。刷新缩略图与封面还需要 ImageMagick。
+- 完整检查和打包需要 Python 3.9+、NumPy、Pillow、Playwright、系统 Chromium、中文字体和 ImageMagick。安装测试还需要 Node.js 与 npm。
 
 ```sh
 python audit.py
@@ -327,11 +369,12 @@ python sections/render.py
 python charts/render.py
 python dense/render.py
 python package.py
+python test_skill.py
 ```
 
 `data/benchmark.py` 会覆盖实验计时，`data/cases.py` 会重建案例数据。复现实验时请使用单独副本，计时会随负载变化。更新数据后同步复核文字结论、图表和测试预期。
 
-发布目录为 [gh-pages 分支](https://github.com/Bwly999/prism-reports/tree/gh-pages) 的根目录。运行 `python publish.py --push` 可依次构建、审核数据、运行测试、打包并推送到发布分支。只有发布分支更新才会触发 GitHub Pages 自动构建，单独推送 `main` 不会发布。[部署记录](https://github.com/Bwly999/prism-reports/actions) 可查看发布进度。上线后运行 `python check_pages.py`，核对公网 HTML 摘要与全部入口。
+发布目录为 [gh-pages 分支](https://github.com/Bwly999/prism-reports/tree/gh-pages) 的根目录。运行 `python publish.py --push` 可依次构建、审核数据、运行测试、打包并推送到发布分支。只有发布分支更新才会触发 GitHub Pages 自动构建，单独推送 `main` 不会发布。[部署记录](https://github.com/Bwly999/prism-reports/actions) 可查看发布进度。上线后运行 `python check_pages.py`，核对公网 HTML 摘要与全部入口。推送 `main` 后，可运行 `python test_skill.py --remote`，在临时目录分别测试两种安装方式，逐文件核对安装内容。
 
 </details>
 

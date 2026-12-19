@@ -77,3 +77,8 @@ body[data-page="library"] :is(#components,#charts):hover{text-decoration:underli
  .libraryPage{padding-top:24px}
  .filters{margin-block:16px}
 }
+.libraryTools{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin-top:42px;border-top:1px solid #e7e7e7;padding-top:21px;font-size:14px}
+.libraryTools a{font-weight:550;text-decoration:none}
+.libraryTools a:hover,.libraryTools a:focus-visible{text-decoration:underline}
+.libraryTools a:first-child{margin-right:auto}
+@media(max-width:500px){.libraryTools{font-size:12px;gap:12px;margin-top:30px;padding-top:16px}}

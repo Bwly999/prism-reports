@@ -37,6 +37,8 @@ with sync_playwright() as p:
   return f.value.path()
  result['views']=[]
  check(page.locator('.book').count()==11,'library is the home page')
+ check(page.locator('.libraryTools [download]').get_attribute('href')=='https://bwly999.github.io/prism-reports/Prism-skill.zip', 'skill download')
+ check(page.locator('.libraryTools a').nth(1).get_attribute('href')=='https://github.com/Bwly999/prism-reports#安装-prism-skill', 'skill guide')
  check(not page.is_visible('#back') and page.is_visible('#repo'),'no previous report on first visit')
  page.evaluate("Promise.all([...document.images].map(x=>x.decode()))")
  page.screenshot(path=str(dest/'library.png'),full_page=True)

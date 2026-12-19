@@ -29,6 +29,7 @@ const libraryKeys=[...everyday,...more]
 function route(key){
  return key+(mode==='paper'?'/poster':'')
 }
+const skillGuide='https://github.com/Bwly999/prism-reports#安装-prism-skill'
 function catalog(){
  const keys=libraryKeys.filter(k=>group==='全部'||styles[k][1]===group)
  const filters=['全部','项目沟通','评测研究','问题诊断','工程决策']
@@ -37,6 +38,11 @@ function catalog(){
  <div class="seg">${[['web','Monitor','网页'],['paper','Image','一图流']].map(([k,i,t])=>`<button data-op="display" data-v="${k}" aria-pressed="${mode===k}">${I(i,16)}${t}</button>`).join('')}</div></div>
  <div class="filters">${filters.map(g=>`<button data-op="filter" data-v="${g}" aria-pressed="${group===g}">${g}</button>`).join('')}</div>
  ${group==='全部'?shelf(everyday,'常用报告','primaryShelf')+shelf(more,'更多场景','otherShelf'):shelf(keys)}
+ <footer class="libraryTools">
+ <a href="https://bwly999.github.io/prism-reports/dense/">高密版案例 ↗</a>
+ <a href="${skillGuide}">安装 Prism Skill ↗</a>
+ <a href="https://bwly999.github.io/prism-reports/Prism-skill.zip" download>下载 Skill 包 ↓</a>
+ </footer>
  </div>`
 }
 function shelf(keys,title='',style=''){

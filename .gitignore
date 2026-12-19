@@ -9,8 +9,9 @@ __pycache__/
 !/checks/charts.json
 !/checks/dense.json
 !/checks/dense-live.json
+!/checks/skill.json
 !/checks/test.log
 !/checks/data-audit.log
-/skill/prism-reports/references/*
-!/skill/prism-reports/references/.gitkeep
 .DS_Store
+/.agents/skills/prism-reports/
+/node_modules/

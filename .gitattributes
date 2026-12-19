@@ -1,0 +1,3 @@
+skill/prism-reports/references/**/*.html linguist-generated=true
+skill/prism-reports/references/charts/*.svg linguist-generated=true
+skill/prism-reports/assets/* linguist-generated=true

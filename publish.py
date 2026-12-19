@@ -46,6 +46,11 @@ def publish():
         assert Path(name).name == name
         assert hashlib.sha256((ROOT / 'build/dense' / name).read_bytes()).hexdigest() == digest
         files['dense/' + name] = 'build/dense/' + name
+    skill = json.loads((ROOT / 'checks/skill.json').read_text())
+    views = skill['rendered']
+    assert not views['errors'] and views['standalone_svg'] == 32
+    assert views['matching_embedded_views'] == views['responsive_and_poster_views'] == 90
+    assert skill['sha256'] == hashlib.sha256((ROOT / FILES['Prism-skill.zip']).read_bytes()).hexdigest()
     git('fetch', 'origin', 'refs/heads/gh-pages')
     with tempfile.TemporaryDirectory(dir=ROOT / 'checks') as tmp:
         site = Path(tmp) / 'site'
@@ -71,7 +76,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--push', action='store_true', help='Update origin/gh-pages after tests')
     args = parser.parse_args()
-    for script in ('build.py', 'audit.py', 'test.py', 'sections/render.py', 'charts/render.py', 'dense/render.py', 'package.py'):
+    for script in ('build.py', 'audit.py', 'test.py', 'sections/render.py', 'charts/render.py', 'dense/render.py', 'package.py', 'test_skill.py'):
         subprocess.run([sys.executable, script], cwd=ROOT, check=True)
     if args.push:
         publish()

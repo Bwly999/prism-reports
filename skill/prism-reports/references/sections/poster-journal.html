@@ -1,0 +1,332 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>实验手记 · 一图流 · Prism</title><style>@font-face{font-family:Inter;src:url(../../assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--sans:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{font-family:var(--sans);color:#000;background:white}
+.sheet{container:phone / inline-size;isolation:isolate}
+.module{height:46cqw;position:relative;overflow:hidden;font:400 1.8cqw/1.55 var(--sans);background:white;isolation:isolate;padding:5cqw 6cqw;text-align:left;letter-spacing:0}
+.module h1,.module h2,.module strong{font-weight:640;line-height:1.14;letter-spacing:-.045em}
+.module h1{font-size:6cqw}
+.module h2{font-size:3.45cqw}
+.module strong{display:block;font-size:7cqw;font-variant-numeric:lining-nums}
+.module small{margin-left:.25em;font-size:.44em;letter-spacing:-.03em;font-weight:480}
+.module .ic{width:1.2em;height:1.2em;flex:none;vertical-align:middle}
+.module svg:not(.ic){display:block;width:100%;overflow:visible}
+.module i{font-style:normal}
+.module b{font-weight:620}
+.module .over{display:flex;align-items:center;justify-content:space-between;font:600 1.42cqw/1.5 var(--sans);letter-spacing:.085em}
+.module .foot{font-size:1.56cqw;color:#565656}
+.module+.module{border-top:1px solid #0002}
+.silver .eyebrow,.silver .signature{display:flex;align-items:center;gap:1cqw}
+.silver .eyebrow{font:610 1.3cqw var(--sans);letter-spacing:.14em}
+.silver .eyebrow svg{width:2.3cqw;height:2.3cqw}
+.silver .signature{position:absolute;bottom:4cqw;left:6cqw;font-size:1.46cqw;font-weight:530}
+.silver .signature i{width:1px;height:1em;background:#bbb}
+.silver.hero{background:radial-gradient(ellipse at 72% 86%,#e8e9eb,transparent 53%),#fff}
+.metal,.optic{position:absolute;z-index:-1}
+.metal img,.optic img{display:block;position:relative;width:100%;height:100%;object-fit:contain}
+.metal{width:57%;height:104%;right:0;top:-4%;filter:grayscale(1)}
+.metal:before,.optic:before{content:'';position:absolute;bottom:4%;left:28%;width:43%;height:6%;background:radial-gradient(ellipse,#0003,transparent 69%);filter:blur(.46cqw)}
+.silver h1{font-size:6.6cqw;line-height:1.12;margin:4.3cqw 0 2.4cqw;letter-spacing:-.06em}
+.silver.hero p{font-size:2.03cqw;color:#555;letter-spacing:-.012em}
+.silver.hero b{color:black}
+.silver .columns{display:grid;grid-template-columns:repeat(3,1fr);margin:4.4cqw 0 3.4cqw}
+.columns>div{padding-right:3.6cqw}
+.columns>div+div{border-left:1px solid #ddd;padding-left:3.5cqw;padding-right:2cqw}
+.columns>div:last-child{padding-right:0}
+.columns span{font-weight:520}
+.columns strong{font-size:6.2cqw;margin:1.5cqw 0 .5cqw;font-weight:570;letter-spacing:-.067em}
+.columns small{font-size:2.2cqw}
+.columns p{font-size:1.6cqw;color:#555}
+.columns .spark{margin-top:2.6cqw;max-width:21cqw}
+.silver-result{display:flex;align-items:center;justify-content:space-between;margin-bottom:5cqw}
+.silver-result p{margin-top:1cqw;color:#666}
+.silver-result strong{font-size:7.5cqw;display:flex;align-items:center;font-weight:560;letter-spacing:-.07em}
+.silver-result .ic{stroke-width:1.5;width:.9em}
+.rail{display:grid;grid-template-columns:10cqw 1fr 12cqw;align-items:center;gap:2cqw;margin:2.4cqw 0;font-weight:500}
+.rail>div{background:#f3f3f3;border-radius:9cqw}
+.rail i{display:block;background:linear-gradient(#888,#c8c8c8 55%,#aaa);height:2.65cqw;border-radius:9cqw}
+.rail+.rail i{background:#000}
+.rail b{text-align:right;font-size:2.68cqw;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.rail small{font-size:.64em}
+.ruler{margin:0 14cqw 3cqw 12cqw;display:flex;justify-content:space-between;background:repeating-linear-gradient(90deg,#aaa 0 1px,transparent 1px calc(100% / 60)) left top/100% .68cqw no-repeat;font-size:1.4cqw;color:#555;padding-top:1.2cqw;line-height:1}
+.ruler span{width:0;display:flex;justify-content:center}
+
+.glass{background:radial-gradient(ellipse at 85% 10%,#cefbff,transparent 53%),radial-gradient(ellipse at 83% 93%,#cec4ff,transparent 60%),linear-gradient(110deg,#f6faff,#d6edff 60%,#ece4ff)}
+.optic{width:57%;height:100%;right:0;top:-1.5%}
+.optic:before{bottom:1%;left:22%;width:56%;background:radial-gradient(ellipse,#837cec77,transparent 68%)}
+.glass-label{display:inline-flex;align-items:center;gap:.6em;font-weight:540;font-size:1.65cqw;padding:.6em 1em;border:1px solid #fff;background:#ffffff85;border-radius:8em}
+.glass.hero h1{font-size:12cqw;font-weight:550;letter-spacing:-.085em;margin:3cqw 0 1cqw}
+.glass.hero h1 small{font-size:.38em;margin-left:.3em}
+.glass.hero p{margin-top:1.6cqw;line-height:1.65}
+.glass .orb{position:absolute;z-index:-1;height:41cqw;width:41cqw;right:12cqw;top:-2cqw;background:radial-gradient(circle at 62% 71%,#ccacff 10%,#b1d4ff 38%,#ffffff87 62%,#b0e9ff 70%,#fff 73%);border-radius:50%;box-shadow:0 1cqw 3cqw #84b1f335,inset -.6cqw -.5cqw 1cqw #fff8,inset .7cqw 1cqw 1cqw #fff8}
+.glass.metrics{padding-top:5.5cqw}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;margin-top:4.5cqw}
+.tiles>div,.glass-chart{background:linear-gradient(146deg,#ffffffe6,#ffffff61);border:1px solid white;border-radius:2.3cqw;box-shadow:0 1cqw 2cqw #9caceb24,inset 0 0 1cqw #fff6;backdrop-filter:blur(1.6cqw)}
+.tiles>div{padding:2.6cqw}
+.tiles .ic{display:block;background:#fffd;border-radius:50%;padding:1cqw;width:4.6cqw;height:4.6cqw;stroke-width:1.55}
+.tiles span{display:block;margin-top:2.2cqw;font-size:1.7cqw}
+.tiles strong{font-size:5.1cqw;margin:.8cqw 0 1.4cqw;font-weight:560;letter-spacing:-.06em}
+.tiles p{font-size:1.6cqw}
+.glass.compare{display:grid;grid-template-columns:2.15fr 1fr;gap:4cqw;align-items:center;padding:4cqw}
+.glass-chart{padding:3cqw 2.6cqw;position:relative}
+.glass-chart h2{font-size:2.75cqw}
+.glass-chart h2 span{font-size:1.4cqw;font-weight:460;padding-left:1cqw}
+.curvek{position:absolute;right:2.8cqw;top:3.7cqw;font-size:1.44cqw;display:flex;gap:1.6cqw}
+.curvek span:before{content:"";display:inline-block;width:2cqw;vertical-align:middle;border-top:.2cqw dashed black;margin-right:.6cqw}
+.curvek span+span:before{border-top-style:solid;background:#7bcaff;height:.5cqw}
+.curve{margin-top:2.8cqw}
+.glass-diff{padding-right:1.6cqw}
+.glass-diff strong{font-size:7.4cqw;margin:.7cqw 0 .6cqw;font-weight:550;letter-spacing:-.075em}
+.glass-diff small{font-size:.58em;letter-spacing:-.06em}
+.glass-diff hr{border:none;border-top:1px solid #0003;margin:2.7cqw 0}
+.glass-diff p:last-child{font-size:1.66cqw;line-height:1.75}
+
+.journal{background:#fffdf7;padding:4.5cqw 5.6cqw}
+.journal .over{border-bottom:.22cqw solid black;padding-bottom:1.3cqw}
+.journal h1,.journal h2,.journal b,.journal figcaption{font-family:var(--serif);font-weight:700}
+.journal .abstract{display:grid;grid-template-columns:1fr 1.28fr;gap:4cqw;align-items:center;margin-top:4cqw}
+.abstract b,.journal h2 i{background:#ffd2bf;padding:.23em .6em;color:black;font:610 1.5cqw/1.5 var(--sans)}
+.journal h1{font-size:5cqw;line-height:1.23;letter-spacing:-.03em;margin:1.75cqw 0}
+.journal p{font-family:var(--serif);font-size:1.84cqw;line-height:1.8;text-align:justify}
+.journal figcaption{border-top:1px solid #999;margin-top:1.2cqw;padding-top:1cqw;font-size:1.52cqw;font-weight:500}
+.journal h2{display:flex;align-items:center;gap:1.6cqw;letter-spacing:0;font-size:3.05cqw;margin-bottom:3.3cqw}
+.journal table{border-collapse:collapse;width:100%;font-size:1.98cqw;font-variant-numeric:tabular-nums;border-block:.2cqw solid black;text-align:right}
+.journal th,.journal td{padding:.88cqw 1.25cqw;border-bottom:1px solid #0002}
+.journal th:first-child{text-align:left}
+.journal th{font-weight:480}
+.journal thead th{font-size:1.72cqw;border-bottom:1px solid black;font-weight:580}
+.journal td:nth-child(3){font-weight:610;background:#ffece1}
+.journal.metrics p{font-size:1.57cqw;margin-top:1.7cqw}
+.whiskers{display:grid;grid-template-columns:2.1fr 1fr;align-items:center;border-top:.2cqw solid black;padding-top:4cqw;gap:4cqw}
+.whiskers b{display:block;font:610 3.4cqw/1.34 var(--sans);letter-spacing:-.04em;margin-bottom:1.5cqw}
+.whiskers p{font-size:1.85cqw}
+
+.press{background:#f7fcf9;padding:5.4cqw 5.8cqw}
+.press.hero,.press.metrics{display:grid;grid-template-columns:1.12fr 1fr;gap:4cqw;align-items:center}
+.press .tag{font-weight:610;font-size:1.8cqw;display:flex;gap:1cqw;align-items:center}
+.tag i,.press figcaption span:before{content:'';display:inline-block;border-radius:100%;background:#ff8869;width:1.1cqw;height:1.1cqw}
+.press h1{font-size:5.4cqw;line-height:1.24;letter-spacing:-.057em;margin:2.7cqw 0}
+.press h1 em{font-style:normal;background:linear-gradient(transparent 65%,#ffcfb9 65%,#ffcfb9 93%,transparent 93%);font-weight:670}
+.press p{font-size:2cqw;line-height:1.65}
+.press.hero p{max-width:36cqw}
+.press figcaption{display:flex;align-items:center;font-size:1.48cqw;font-weight:500;gap:2.6cqw;margin-top:1.3cqw}
+.press figcaption span:before{margin-right:.7cqw;background:#aed4ce;vertical-align:1%}
+.press figcaption span+span:before{background:#ff8869}
+.press.hero figure{width:38cqw;justify-self:end}
+.press.metrics{grid-template-columns:.76fr 1.24fr}
+.press.metrics strong{font-size:12cqw;margin:1.6cqw 0}
+.press.metrics small{font-size:.35em}
+.groups{border-left:1px solid #b8cfcc;padding-left:4cqw}
+.groups h2{font-size:2.85cqw;margin:0 0 2.5cqw}
+.groups>div{display:grid;grid-template-columns:6cqw 1fr 6cqw;gap:1cqw;align-items:center;border-top:1px solid #bad4cf;padding:2cqw 0;font-variant-numeric:tabular-nums}
+.groups>div b:last-child{text-align:right}
+.groups span{display:grid;grid-template-columns:repeat(19,1fr);gap:.38cqw}
+.groups i{display:block;background:#ff9672;aspect-ratio:1;border-radius:.22cqw}
+.groups p{font-size:1.6cqw;color:#555;margin-top:1cqw}
+.story-head{display:flex;justify-content:space-between;align-items:center}
+.story-head h2{font-size:3.7cqw;line-height:1.22}
+.story-head strong{font-size:9.3cqw;letter-spacing:-.075em}
+.story-head small{font-size:.49em}
+.press.compare{padding-block:4.5cqw}.press.compare figure{margin:2cqw 0}
+.press.compare p{font-size:1.83cqw}
+.grid{background:#ffdf40;padding:4.5cqw 5.2cqw}
+.grid .over,.grid .base{display:flex;justify-content:space-between;font:720 1.7cqw/1.1 var(--sans);align-items:center;letter-spacing:-.035em}
+.grid .base{border-top:.24cqw solid black;position:absolute;bottom:3.7cqw;left:5.2cqw;right:5.2cqw;padding-top:1.6cqw}
+.grid .base b{font-weight:730;font-size:2.3cqw}
+.grid.hero .rays{width:32cqw;position:absolute;right:3.9cqw;top:5.1cqw}
+.grid .headline{margin-top:4cqw}
+.grid h1{font-size:17.8cqw;font-weight:770;letter-spacing:-.102em;line-height:.9}
+.grid h1 small{font-size:.73em;font-weight:770;letter-spacing:-.085em;margin-left:.07em}
+.grid .headline b{display:block;font-size:4cqw;margin-top:1.1cqw;letter-spacing:-.055em;font-weight:760}
+.grid.metrics{background:white;padding:0;display:grid;grid-template-columns:32% auto}
+.index-head{background:#ffdf40;display:flex;flex-direction:column;justify-content:space-between;padding:4cqw;font-size:14cqw;font-weight:790;line-height:.88;letter-spacing:-.085em}
+.index-head em{font-style:normal;font-size:6cqw;line-height:1.06;font-weight:780;letter-spacing:-.05em}
+.indexes{padding:2cqw 4.5cqw}
+.indexes>div{height:14cqw;display:flex;align-items:center;gap:3cqw}
+.indexes>div+div{border-top:.2cqw solid black}
+.indexes span{font:670 1.73cqw var(--sans);align-self:flex-start;margin-top:4.5cqw}
+.indexes b{letter-spacing:-.04em;font-size:2.34cqw;line-height:1.1}
+.indexes b small{display:block;font-size:1.38cqw;letter-spacing:0;margin:.5cqw 0 0}
+.indexes strong{margin-left:auto;font-weight:740;font-size:6.4cqw;letter-spacing:-.073em}
+.indexes strong small{font-size:.35em;font-weight:690}
+.swiss-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3.6cqw}
+.swiss-top h2{font-size:4.4cqw;font-weight:780;line-height:1.04}
+.swiss-top strong{font-size:11cqw;line-height:.94;font-weight:770;letter-spacing:-.092em}
+.swiss-top small{font-size:.78em;margin:0;font-weight:730}
+.swiss-bar{height:6.8cqw;display:flex;gap:1.5cqw;align-items:center;margin-bottom:1.3cqw;font-size:3.8cqw;position:relative}
+.swiss-bar b{font-weight:740;letter-spacing:-.06em}
+.swiss-bar>div{background:black;height:100%;width:100%}
+.improved b{position:absolute;right:1.75cqw;color:#ffdf40}
+
+.ink{background:#fff9ef;font-family:var(--serif);padding:5.5cqw 6.2cqw}
+.ink .mountains{position:absolute;inset:0;z-index:-1}
+.ink .edition{display:flex;align-items:center;gap:1.8cqw;font:500 1.6cqw var(--serif);letter-spacing:.1em}
+.ink .edition i{border:.16cqw solid;border-radius:13%;padding:.28cqw;letter-spacing:.05em;font-size:1.4cqw;font-weight:650;line-height:1.2;background:#ffb196}
+.ink h1{font-size:5.7cqw;margin:5.1cqw 0 2.3cqw;letter-spacing:.06em;font-weight:600}
+.ink p{font-size:1.86cqw;line-height:1.95;font-weight:470}
+.ink.metrics,.ink.compare{display:flex;gap:7cqw;align-items:center}
+.ink.metrics figure{width:35cqw}
+.ink svg text{font-family:var(--serif);font-weight:650}
+.chop{font-size:1.55cqw;letter-spacing:.12em;margin-bottom:2.9cqw;display:flex;align-items:center;gap:1.4cqw}
+.chop:before{content:'';width:4cqw;border-bottom:.18cqw solid #fd835e}
+.ink h2{font-size:3.2cqw;font-weight:550;letter-spacing:.03em}
+.ink strong{font-size:7.3cqw;font-weight:560;margin:1cqw 0 2cqw}
+.ink small{font-size:.36em}
+.ink.compare{gap:3cqw}
+.ink.compare h2{font-size:4cqw;line-height:1.38;margin:0 0 2cqw}
+.ink.compare p{font-size:1.68cqw}
+.disks{width:50cqw;margin-left:auto;display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.disks figure+figure{position:relative}
+.disks figcaption{margin-top:1.2cqw;font-size:1.65cqw}
+.disks figcaption b{display:block;font:550 2.2cqw/1.6 var(--sans);letter-spacing:-.04em}
+.credit{display:flex;justify-content:space-between;align-items:center;padding:4.2cqw 6cqw;background:#fff;color:#555;font:500 2.6cqw var(--sans);border-top:1px solid #0001}
+
+/* The compact compositions also form the three chapters of each mobile poster. */
+@container phone (max-width:640px){
+.module{height:auto;padding:7cqw;font-size:3.6cqw}
+.module h2{font-size:5.5cqw}
+.module .foot{font-size:3.2cqw;line-height:1.65}
+.silver.hero{height:75cqw;padding:8cqw 6cqw}
+.silver .eyebrow{font-size:2.6cqw;gap:1.8cqw}
+.silver .eyebrow svg{width:4cqw;height:4cqw}
+.metal{width:58%;height:70%;right:-7%;top:10%}
+.silver h1{font-size:8.3cqw;margin:8cqw 0 4.8cqw}
+.silver.hero p{font-size:3.45cqw}
+.silver .signature{bottom:7cqw;font-size:3.1cqw;gap:2.5cqw}
+.silver .columns{display:block;margin:3.7cqw 0 2.4cqw}
+.columns>div,.columns>div+div{padding:3cqw 0;border:0;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:baseline;border-top:1px solid #ddd}
+.columns span{font-size:3.4cqw}
+.columns strong{margin:0;font-size:6.3cqw}
+.columns small{font-size:.43em}
+.columns p{font-size:3cqw;grid-column:1/3;color:#333}
+.columns .spark{grid-column:3;grid-row:1/3;align-self:center;max-width:100%;margin:0}
+.silver-result{margin:0 0 6cqw}
+.silver-result strong{font-size:10cqw}
+.silver-result p{font-size:3cqw}
+.rail{grid-template-columns:17cqw auto 20cqw;gap:2cqw;margin:4cqw 0}
+.rail i{height:4cqw}
+.rail b{font-size:4.6cqw}
+.ruler{margin:0 22cqw 5cqw 19cqw;font-size:2.93cqw;padding-top:2.2cqw;background-size:100% 1.1cqw}
+.glass.hero{height:76cqw}
+.optic{width:52%;right:-2%;top:7%;height:59%}
+.glass-label{font-size:3.1cqw}
+.glass.hero h1{font-size:14.6cqw;margin:6cqw 0 4cqw}
+.glass.hero h2{font-size:5.9cqw}
+.glass.hero p{margin-top:3cqw}
+.glass.metrics{padding-top:7cqw}
+.tiles{grid-template-columns:1fr;gap:2.2cqw;margin-top:4.5cqw}
+.tiles>div{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:3cqw;align-items:center;padding:2.6cqw 4cqw;border-radius:4cqw}
+.tiles span,.tiles p,.tiles strong{margin:0}
+.tiles .ic{width:8cqw;height:8cqw;grid-row:1/3;padding:1.7cqw}
+.tiles span{font-size:3.6cqw;font-weight:580}
+.tiles p{font-size:3.08cqw;grid-column:2}
+.tiles strong{font-size:6.7cqw;grid-column:3;grid-row:1/3}
+.glass .orb{height:74cqw;width:74cqw;right:-10cqw}
+.glass.compare{display:block;padding:6cqw}
+.glass-chart{padding:4cqw 3cqw;border-radius:4cqw}
+.glass-chart h2{font-size:4.5cqw}
+.glass-chart h2 span{font-size:3cqw}
+.curvek{top:5.45cqw;font-size:2.9cqw;right:4cqw;gap:2.8cqw}
+.curvek span:before{width:4cqw;border-width:1px}
+.curve{margin-top:4cqw}
+.curve text{font-size:23px}
+.glass-diff{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:4cqw 1cqw 0}
+.glass-diff strong{grid-column:2;grid-row:1/3;text-align:right;font-size:10cqw}
+.glass-diff p{font-weight:530}
+.glass-diff p:last-child{grid-column:span 2;font-size:3.1cqw;font-weight:400;margin-top:2cqw}
+.glass-diff hr{display:none}
+.journal .over{font-size:2.8cqw;padding-bottom:2.6cqw}
+.journal .abstract{display:block;margin-top:5cqw}
+.abstract b{display:none}
+.journal h1{font-size:7.25cqw;margin-bottom:3cqw}
+.journal h1 br{display:none}
+.journal p{font-size:3.75cqw}
+.abstract figure{margin:5cqw auto 0;width:81cqw}
+.journal figcaption{font-size:3.04cqw;margin-top:2cqw;padding-top:2cqw}
+.journal h2{gap:2.4cqw;font-size:5.2cqw;margin-bottom:5cqw}
+.journal h2 i{font-size:3.1cqw}
+.journal table{font-size:3.34cqw;letter-spacing:-.035em}
+.journal th,.journal td{padding:2.35cqw 1.2cqw;white-space:nowrap}
+.journal thead th{font-size:3.1cqw}
+.journal.metrics p{font-size:3.25cqw;margin-top:3cqw}
+.whiskers{display:block;padding-top:5cqw}
+.whiskers svg text{font-size:25px}
+.abstract svg text{font-size:20px}
+.whiskers b{margin:4cqw 0 2cqw;font-size:6.6cqw}
+.whiskers p{font-size:3.6cqw}
+
+.press.hero,.press.metrics{display:block}
+.press .tag{font-size:3.2cqw;gap:2cqw}
+.press .tag i,.press figcaption span:before{width:2cqw;height:2cqw}
+.press.hero h1{font-size:8.8cqw;margin:3.5cqw 0}
+.press.hero h1 br{display:block}
+.press p{font-size:3.6cqw}
+.press.hero p{max-width:85cqw}.press.hero p br{display:none}
+.press.hero figure{width:63cqw;margin:5cqw auto 0}
+.press figcaption{font-size:3.1cqw;gap:5cqw;margin-top:2.8cqw}
+.press figcaption span:before{margin-right:1.3cqw}
+.press.metrics>div:first-child{display:grid;grid-template-columns:1fr 1.6fr;align-items:center}
+.press.metrics strong{font-size:12cqw;grid-row:2;line-height:1}
+.press.metrics>div:first-child p{grid-column:2;grid-row:1/3}
+.groups{border:0;padding:0;margin-top:4cqw}
+.groups h2{font-size:4.7cqw;margin-bottom:4cqw}
+.groups>div{font-size:3.2cqw;grid-template-columns:11cqw 1fr 10cqw;gap:3cqw;padding:3.1cqw 0}
+.groups span{gap:.7cqw}
+.groups p{font-size:3.1cqw}
+.story-head h2{font-size:4.35cqw}
+.story-head strong{font-size:10cqw}
+.press.compare figure{margin:5cqw 0 3cqw}
+.press.compare p{font-size:3.4cqw}
+.grid{padding:6cqw}
+.grid.hero{height:77cqw}
+.grid .over,.grid .base{font-size:3.2cqw}
+.grid.hero .rays{width:38cqw;top:24cqw;right:4.7cqw}
+.grid .headline{margin-top:13cqw}
+.grid h1{font-size:18cqw}
+.grid .headline b{font-size:6.2cqw;margin-top:4cqw}
+.grid .base{bottom:6cqw;left:6cqw;right:6cqw;padding-top:3cqw}
+.grid .base b{font-size:4cqw}
+.grid.metrics{padding:0;display:block}
+.index-head{font-size:10cqw;padding:4cqw 6cqw;flex-direction:row;align-items:center}
+.index-head em{font-size:5cqw}
+.index-head br{display:none}
+.indexes{padding:2cqw 6cqw}
+.indexes>div{height:16.8cqw;gap:5cqw}
+.indexes span{font-size:3cqw;margin-top:4.8cqw}
+.indexes b{font-size:4.1cqw}
+.indexes b small{font-size:2.9cqw}
+.indexes strong{font-size:9cqw}
+.grid.compare{height:68cqw}
+.swiss-top{margin-bottom:7cqw}
+.swiss-top h2{font-size:6.6cqw}
+.swiss-top strong{font-size:14cqw}
+.swiss-bar{height:10cqw;margin-bottom:2cqw;font-size:5.4cqw;gap:3cqw}
+.ink.hero{height:78cqw;padding:7cqw}
+.ink .edition{font-size:3.1cqw;gap:3cqw}
+.ink .edition i{font-size:2.9cqw;padding:.7cqw}
+.ink .mountains{inset:auto 0 0;width:100%}
+.ink h1{font-size:8cqw;margin:5cqw 0 3cqw}
+.ink p{font-size:3.4cqw;line-height:1.7}
+.ink.metrics{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4cqw}
+.ink.metrics figure{width:36cqw;position:absolute;right:4.5cqw;top:9cqw}
+.chop{font-size:3cqw;gap:2cqw}
+.ink h2{font-size:5.1cqw}
+.ink strong{font-size:10cqw;margin:2cqw 0 5cqw}
+.ink.compare{display:block}
+.ink.compare h2{font-size:5.6cqw}
+.ink.compare h2 br{display:none}
+.ink.compare p{font-size:3.42cqw}
+.ink.compare p br{display:none}
+.disks{margin:4cqw auto 0;width:78cqw}
+.disks figcaption{font-size:3.2cqw}
+.disks figcaption b{font-size:4.5cqw}
+}
+body{max-width:450px;margin:auto}</style><body><main class="sheet"><section class="module journal hero" aria-label="报告首屏"><div class="over"><span>EXPERIMENTAL NOTES</span><span>VOL. 01　 /　检索系统</span></div>
+    <div class="abstract"><div><b>研究简报　—　01</b><h1>向量检索的<br>速度与代价</h1>
+    <p>对照全量扫描，分区检索的 P95 延迟降低 77.8%，前十召回率下降 0.96 个百分点。</p></div>
+    <figure><svg class="" viewBox="0 0 531 275" role="img" aria-label="20 档数据规模下的 P95 毫秒值。10 万条时全量为 5.30，分区为 1.18。"><path d="M56 237H474" fill="none" stroke="#aaa" stroke-width="0.8" /><text x="40" y="243" font-size="16" text-anchor="end">0</text><path d="M56 163H474" fill="none" stroke="#aaa" stroke-width="0.8" /><text x="40" y="169" font-size="16" text-anchor="end">2</text><path d="M56 89H474" fill="none" stroke="#aaa" stroke-width="0.8" /><text x="40" y="95" font-size="16" text-anchor="end">4</text><path d="M56 15H474" fill="none" stroke="#aaa" stroke-width="0.8" /><text x="40" y="21" font-size="16" text-anchor="end">6</text><text x="56.0" y="263" font-size="16" text-anchor="middle">0.5</text><text x="165.0" y="263" font-size="16" text-anchor="middle">3</text><text x="252.20000000000002" y="263" font-size="16" text-anchor="middle">5</text><text x="339.40000000000003" y="263" font-size="16" text-anchor="middle">7</text><text x="470.2" y="263" font-size="16" text-anchor="middle">10 万</text><path d="M56.00 231.83L77.80 227.55L99.60 223.31L121.40 216.71L143.20 197.97L165.00 182.59L186.80 155.02L208.60 173.37L230.40 166.06L252.20 144.28L274.00 140.45L295.80 125.52L317.60 92.89L339.40 115.13L361.20 52.04L383.00 57.66L404.80 90.38L426.60 83.67L448.40 80.72L470.20 40.74" fill="none" stroke="#000" stroke-width="2.4" /><circle cx="56.00" cy="231.83" r="3.4" fill="#000"/><circle cx="77.80" cy="227.55" r="3.4" fill="#000"/><circle cx="99.60" cy="223.31" r="3.4" fill="#000"/><circle cx="121.40" cy="216.71" r="3.4" fill="#000"/><circle cx="143.20" cy="197.97" r="3.4" fill="#000"/><circle cx="165.00" cy="182.59" r="3.4" fill="#000"/><circle cx="186.80" cy="155.02" r="3.4" fill="#000"/><circle cx="208.60" cy="173.37" r="3.4" fill="#000"/><circle cx="230.40" cy="166.06" r="3.4" fill="#000"/><circle cx="252.20" cy="144.28" r="3.4" fill="#000"/><circle cx="274.00" cy="140.45" r="3.4" fill="#000"/><circle cx="295.80" cy="125.52" r="3.4" fill="#000"/><circle cx="317.60" cy="92.89" r="3.4" fill="#000"/><circle cx="339.40" cy="115.13" r="3.4" fill="#000"/><circle cx="361.20" cy="52.04" r="3.4" fill="#000"/><circle cx="383.00" cy="57.66" r="3.4" fill="#000"/><circle cx="404.80" cy="90.38" r="3.4" fill="#000"/><circle cx="426.60" cy="83.67" r="3.4" fill="#000"/><circle cx="448.40" cy="80.72" r="3.4" fill="#000"/><circle cx="470.20" cy="40.74" r="3.4" fill="#000"/><text x="484" y="46.74090000000001" font-size="16" text-anchor="start">全量</text><path d="M56.00 234.50L77.80 232.77L99.60 230.86L121.40 228.00L143.20 225.18L165.00 223.72L186.80 216.62L208.60 219.12L230.40 216.98L252.20 213.57L274.00 214.23L295.80 213.26L317.60 210.80L339.40 206.74L361.20 200.14L383.00 198.52L404.80 202.12L426.60 203.98L448.40 199.55L470.20 193.40" fill="none" stroke="#da644b" stroke-width="2.4" /><circle cx="56.00" cy="234.50" r="3.4" fill="#da644b"/><circle cx="77.80" cy="232.77" r="3.4" fill="#da644b"/><circle cx="99.60" cy="230.86" r="3.4" fill="#da644b"/><circle cx="121.40" cy="228.00" r="3.4" fill="#da644b"/><circle cx="143.20" cy="225.18" r="3.4" fill="#da644b"/><circle cx="165.00" cy="223.72" r="3.4" fill="#da644b"/><circle cx="186.80" cy="216.62" r="3.4" fill="#da644b"/><circle cx="208.60" cy="219.12" r="3.4" fill="#da644b"/><circle cx="230.40" cy="216.98" r="3.4" fill="#da644b"/><circle cx="252.20" cy="213.57" r="3.4" fill="#da644b"/><circle cx="274.00" cy="214.23" r="3.4" fill="#da644b"/><circle cx="295.80" cy="213.26" r="3.4" fill="#da644b"/><circle cx="317.60" cy="210.80" r="3.4" fill="#da644b"/><circle cx="339.40" cy="206.74" r="3.4" fill="#da644b"/><circle cx="361.20" cy="200.14" r="3.4" fill="#da644b"/><circle cx="383.00" cy="198.52" r="3.4" fill="#da644b"/><circle cx="404.80" cy="202.12" r="3.4" fill="#da644b"/><circle cx="426.60" cy="203.98" r="3.4" fill="#da644b"/><circle cx="448.40" cy="199.55" r="3.4" fill="#da644b"/><circle cx="470.20" cy="193.40" r="3.4" fill="#da644b"/><text x="484" y="199.40179" font-size="16" text-anchor="start">分区</text></svg><figcaption>图 1　数据规模与 P95 延迟（ms）</figcaption></figure></div></section><section class="module journal metrics" aria-label="核心指标"><h2><i>表 1</i>检索性能与精度</h2>
+    <table><thead><tr><th>指标</th><th>全量检索</th><th>分区检索</th><th>变化</th></tr></thead><tbody><tr><th>P95 延迟 / ms</th><td>5.30</td><td>1.18</td><td>−77.8%</td></tr><tr><th>吞吐量 / QPS</th><td>244</td><td>1,186</td><td>×4.86</td></tr><tr><th>前十召回率</th><td>100%</td><td>99.04%</td><td>−0.96 pp</td></tr><tr><th>平均候选数</th><td>100,000</td><td>12,507</td><td>−87.5%</td></tr></tbody></table>
+    <p>注　每组 480 次查询。pp 表示百分点。</p></section><section class="module journal compare" aria-label="前后对比"><h2><i>图 2</i>耗时中位数的变化</h2><div class="whiskers">
+    <figure><svg class="" viewBox="0 0 720 203" role="img" aria-label="中位耗时由 3.84 毫秒降至 0.75 毫秒。箱体为四分位距，须线为 P10 至 P90。"><path d="M110 10V162" fill="none" stroke="#ddd" stroke-width="1" /><text x="110" y="190" font-size="18" text-anchor="middle">0</text><path d="M204 10V162" fill="none" stroke="#ddd" stroke-width="1" /><text x="204" y="190" font-size="18" text-anchor="middle">1</text><path d="M298 10V162" fill="none" stroke="#ddd" stroke-width="1" /><text x="298" y="190" font-size="18" text-anchor="middle">2</text><path d="M392 10V162" fill="none" stroke="#ddd" stroke-width="1" /><text x="392" y="190" font-size="18" text-anchor="middle">3</text><path d="M486 10V162" fill="none" stroke="#ddd" stroke-width="1" /><text x="486" y="190" font-size="18" text-anchor="middle">4</text><path d="M580 10V162" fill="none" stroke="#ddd" stroke-width="1" /><text x="580" y="190" font-size="18" text-anchor="middle">5</text><path d="M674 10V162" fill="none" stroke="#ddd" stroke-width="1" /><text x="674" y="190" font-size="18" text-anchor="middle">6</text><text x="88" y="56" font-size="20" text-anchor="end">全量</text><path d="M432.655329 49H560.9828694M432.655329 37v24M560.9828694 37v24" fill="none" stroke="#333" stroke-width="1.6" /><rect x="448.7567065" y="31" width="55.17083250000002" height="36" fill="#eee" stroke="#000" stroke-width="1.6"/><path d="M471.36697300000003 31v36" fill="none" stroke="#000" stroke-width="3" /><text x="580.9828694" y="56" font-size="21" text-anchor="start">3.84</text><text x="88" y="127" font-size="20" text-anchor="end">分区</text><path d="M171.5124626 120H206.4024708M171.5124626 108v24M206.4024708 108v24" fill="none" stroke="#333" stroke-width="1.6" /><rect x="175.29265850000002" y="102" width="15.286820499999976" height="36" fill="#ffbd9d" stroke="#000" stroke-width="1.6"/><path d="M180.612471 102v36" fill="none" stroke="#000" stroke-width="3" /><text x="226.4024708" y="127" font-size="21" text-anchor="start">0.75</text></svg><figcaption>耗时 / ms　·　箱内竖线和右侧数字均表示中位数</figcaption></figure>
+    <div><b>3.84 → 0.75</b><p>分区检索的耗时更加集中。箱体覆盖中间 50% 的观测，须线两端分别为 P10 和 P90。</p></div></div></section><footer class="credit">PRISM　/　向量检索实验<span>合成向量 · 单线程 CPU 实测</span></footer></main></body></html>

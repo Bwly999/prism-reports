@@ -36,7 +36,7 @@ $('#reuse').setAttribute('aria-label','复用模板')
 function reuse(){
  let ins=instructions[current.key]
  modal.innerHTML=`<div class="dialogHead">${glyph(current.icon)}<div><small>PRISM　/　TEMPLATE</small><h2>复用${current.title}模板</h2></div><button data-op="close" aria-label="关闭">${I('X',20)}</button></div>
- <p>下载网页或一图流的 HTML 版式，和下方指令、自己的材料一起发给 AI。两种版式都可以独立使用。</p>
+ <p>下载网页或一图流版式，连同指令和材料交给 AI。也可<a href="${skillGuide}" target="_blank" rel="noopener">安装 Prism Skill</a>，由 AI 根据内容选版。</p>
  <div class="needs">${ins.slice(0,3).map((v,i)=>`<div><b>${idx(i+1)}</b>${v}</div>`).join('')}</div>
  <label for="promptText">可编辑的 AI 指令</label><textarea spellcheck="false" id="promptText">${esc(makePrompt())}</textarea>
  <div class="dialogFoot">${button('reference','FileCode2','网页版式','','outline')}${button('paperRef','FileImage','一图流版式','','outline')}${button('copy','Copy','复制指令','','primary')}</div>`
