@@ -710,6 +710,11 @@ body[data-page="library"] :is(#components,#charts):hover{text-decoration:underli
  .libraryPage{padding-top:24px}
  .filters{margin-block:16px}
 }
+.libraryTools{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin-top:42px;border-top:1px solid #e7e7e7;padding-top:21px;font-size:14px}
+.libraryTools a{font-weight:550;text-decoration:none}
+.libraryTools a:hover,.libraryTools a:focus-visible{text-decoration:underline}
+.libraryTools a:first-child{margin-right:auto}
+@media(max-width:500px){.libraryTools{font-size:12px;gap:12px;margin-top:30px;padding-top:16px}}
 :root{--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--butter:#fff199}
 #reader:has(.folio){background:white}
 .folio,.folio+footer{width:min(86%,1180px);margin-inline:auto}
@@ -1411,6 +1416,7 @@ const libraryKeys=[...everyday,...more]
 function route(key){
  return key+(mode==='paper'?'/poster':'')
 }
+const skillGuide='https://github.com/Bwly999/prism-reports#安装-prism-skill'
 function catalog(){
  const keys=libraryKeys.filter(k=>group==='全部'||styles[k][1]===group)
  const filters=['全部','项目沟通','评测研究','问题诊断','工程决策']
@@ -1419,6 +1425,11 @@ function catalog(){
  <div class="seg">${[['web','Monitor','网页'],['paper','Image','一图流']].map(([k,i,t])=>`<button data-op="display" data-v="${k}" aria-pressed="${mode===k}">${I(i,16)}${t}</button>`).join('')}</div></div>
  <div class="filters">${filters.map(g=>`<button data-op="filter" data-v="${g}" aria-pressed="${group===g}">${g}</button>`).join('')}</div>
  ${group==='全部'?shelf(everyday,'常用报告','primaryShelf')+shelf(more,'更多场景','otherShelf'):shelf(keys)}
+ <footer class="libraryTools">
+ <a href="https://bwly999.github.io/prism-reports/dense/">高密版案例 ↗</a>
+ <a href="${skillGuide}">安装 Prism Skill ↗</a>
+ <a href="https://bwly999.github.io/prism-reports/Prism-skill.zip" download>下载 Skill 包 ↓</a>
+ </footer>
  </div>`
 }
 function shelf(keys,title='',style=''){
@@ -1869,7 +1880,7 @@ $('#reuse').setAttribute('aria-label','复用模板')
 function reuse(){
  let ins=instructions[current.key]
  modal.innerHTML=`<div class="dialogHead">${glyph(current.icon)}<div><small>PRISM　/　TEMPLATE</small><h2>复用${current.title}模板</h2></div><button data-op="close" aria-label="关闭">${I('X',20)}</button></div>
- <p>下载网页或一图流的 HTML 版式，和下方指令、自己的材料一起发给 AI。两种版式都可以独立使用。</p>
+ <p>下载网页或一图流版式，连同指令和材料交给 AI。也可<a href="${skillGuide}" target="_blank" rel="noopener">安装 Prism Skill</a>，由 AI 根据内容选版。</p>
  <div class="needs">${ins.slice(0,3).map((v,i)=>`<div><b>${idx(i+1)}</b>${v}</div>`).join('')}</div>
  <label for="promptText">可编辑的 AI 指令</label><textarea spellcheck="false" id="promptText">${esc(makePrompt())}</textarea>
  <div class="dialogFoot">${button('reference','FileCode2','网页版式','','outline')}${button('paperRef','FileImage','一图流版式','','outline')}${button('copy','Copy','复制指令','','primary')}</div>`
