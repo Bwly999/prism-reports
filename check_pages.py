@@ -34,6 +34,7 @@ def verify(browser, width, height):
     assert digest == hashlib.sha256((ROOT / "build/index.html").read_bytes()).hexdigest(), 'Local build and public page differ'
     assert page.url == SITE + '#library'
     assert page.locator('#components').get_attribute('href') == SITE + 'sections/'
+    assert page.locator('#charts').get_attribute('href') == SITE + 'charts/'
     keys = page.eval_on_selector_all('.book', 'cards=>cards.map(c=>c.dataset.v)')
     assert len(set(keys)) == len(keys) == 11
     readme = (ROOT / 'README.md').read_text()
@@ -83,6 +84,7 @@ def verify_sections(browser):
     response = gallery.goto(base)
     assert response.ok
     assert hashlib.sha256(response.body()).hexdigest() == expected['sha256']['index.html']
+    assert gallery.locator(f'header a[href="{SITE}charts/"]').count() == 1
     with urlopen(gallery.locator('#kit').get_attribute('href'), timeout=60) as response:
         package = response.read()
     assert hashlib.sha256(package).hexdigest() == expected['sha256']['Prism-sections.zip']
@@ -108,10 +110,68 @@ def verify_sections(browser):
     gallery.close()
     return {'views': 24, 'verified_files': sorted(downloads), 'sha256': expected['sha256']}
 
+def verify_charts(browser):
+    from concurrent.futures import ThreadPoolExecutor
+    from time import sleep
+    base = SITE + 'charts/'
+    readme = (ROOT / 'README.md').read_text()
+    expected = json.loads((ROOT / 'checks/charts.json').read_text())['sha256']
+    kit = 'Prism-Charts.zip'
+
+    def download(name):
+        for attempt in range(3):
+            try:
+                with urlopen(base + name, timeout=65) as response:
+                    data = response.read()
+                assert hashlib.sha256(data).hexdigest() == expected[name], name
+                return data if name == kit else name
+            except (OSError, AssertionError):
+                if attempt == 2:
+                    raise
+                sleep(2 ** attempt)
+
+    package = download(kit)
+    with ZipFile(BytesIO(package)) as archive:
+        assert archive.testzip() is None
+        for name, digest in expected.items():
+            if name != kit:
+                assert hashlib.sha256(archive.read('Prism-Charts/' + name)).hexdigest() == digest, name
+    with ThreadPoolExecutor(max_workers=5) as workers:
+        files = list(workers.map(download, [name for name in expected if name != kit]))
+    print('Charts downloads verified', len(files) + 1, flush=True)
+    errors = []
+    views = 0
+    for width in [1440, 390]:
+        gallery = browser.new_page(viewport={'width': width, 'height': 950})
+        gallery.on('pageerror', lambda error: errors.append(str(error)))
+        response = gallery.goto(base, timeout=60000)
+        assert response.ok and hashlib.sha256(response.body()).hexdigest() == expected['index.html']
+        assert gallery.locator('.kit').get_attribute('href') == kit
+        keys = gallery.locator('#grid a').evaluate_all('els=>els.map(a=>a.hash.slice(1))')
+        assert len(set(keys)) == len(keys) == 16
+        for key in keys:
+            url = base + '#' + key
+            assert url in readme
+            gallery.goto(url)
+            gallery.locator(f'#links a[href="{key}.html"]').wait_for()
+            file = key + ('-mobile' if width == 390 else '')
+            assert gallery.locator('#visual').get_attribute('src') == file + '.svg'
+            assert gallery.locator('#visual').evaluate('async e=>{await e.decode();return e.naturalWidth>0}')
+            assert gallery.locator('#expand').get_attribute('href') == file + '.png'
+            assert gallery.evaluate('document.documentElement.scrollWidth <= innerWidth'), url
+            views += 1
+        gallery.close()
+        print('Charts verified at', width, flush=True)
+    assert not errors, errors
+    return {'views': views, 'verified_files': len(files) + 1, 'archive_content_checks': len(files),
+            'kit_bytes': len(package), 'sha256': {name: expected[name] for name in ('index.html', kit)}}
+
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
         report = {str(w): verify(browser, w, h) for w, h in [(1440, 970), (390, 844)]}
+        report['charts'] = verify_charts(browser)
         report['sections'] = verify_sections(browser)
         browser.close()
     assert report['1440'] == report['390']

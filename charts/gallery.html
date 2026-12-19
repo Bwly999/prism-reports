@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prism 图表设计库，提供 16 幅中文图表的响应式 HTML、SVG 与 PNG，涵盖技术原理、数据艺术、趋势、统计与对比。">
+<title>图表设计库 · Prism</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M2 36L20 3h11L14 36zm16 0L31 12l8 24z'/%3E%3C/svg%3E">
+<style>@@font@@
+@@style@@</style>
+</head>
+<body>
+<header><div class="bar wide">
+<a href="#" class="brand" aria-label="Prism 图表库">@@brand@@</a>
+<nav aria-label="设计库">
+<a href="https://bwly999.github.io/prism-reports/">案例库</a>
+<a href="https://bwly999.github.io/prism-reports/sections/">设计组件</a>
+<a class="on" href="#all" aria-current="page">图表库</a>
+</nav>
+<a class="kit" aria-label="下载图表合集" href="Prism-Charts.zip" download>下载合集</a>
+</div></header>
+<main>
+<section id="library">
+<div class="hero">
+<div class="wide">
+<div class="mast">
+<div class="stamp"><span id="scores" aria-hidden="true"></span>PRISM CHARTS</div>
+<h1>图表设计库</h1>
+<p>5 个系列，16 幅作品。<br>从技术原理到数据艺术。</p>
+<div class="hero-controls">
+<button id="prev" aria-label="上一幅精选"></button>
+<button id="next" aria-label="下一幅精选"></button>
+<a id="featureTitle" aria-live="polite"></a>
+</div>
+</div>
+<a id="feature" href="#plume" aria-label="查看精选作品"><img alt="" src="fan.webp"></a>
+</div>
+</div>
+<div class="wide">
+<div class="tabs"><nav id="filters" aria-label="作品分类"></nav><div id="density" aria-label="网格排列">
+<button data-size="2" aria-label="双列大图"><i></i></button>
+<button data-size="3" aria-label="三列小图"><i></i></button>
+</div></div>
+<div id="grid"></div>
+</div>
+</section>
+<article class="wide" id="viewer" hidden>
+<div class="rail"><a id="back" href="#all">全部作品</a>
+<div class="paging"><a id="older" aria-label="上一幅图表"></a><span id="order"></span><a id="newer" aria-label="下一幅图表"></a></div></div>
+<div class="case">
+<a class="paper" id="expand" target="_blank" rel="noopener" title="在新标签页查看原图"><img alt="" id="visual"></a>
+<aside>
+<div class="info"><span id="num"></span><span id="type"></span></div>
+<h1 id="title"></h1><p id="copy"></p>
+<div class="device"><button data-edition="desktop">桌面</button><button data-edition="mobile">手机</button></div>
+<div id="links"></div>
+<p id="origin"></p>
+</aside></div>
+<div id="series"></div>
+</article>
+</main>
+<footer class="wide"><span>Prism　/　Charts</span><a href="https://github.com/Bwly999/prism-reports/tree/main/charts">图表与数据说明 ↗</a></footer>
+<script>const {works,categories,icons}=@@info@@
+@@code@@</script>
+</body>
+</html>

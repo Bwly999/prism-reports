@@ -6,6 +6,7 @@ __pycache__/
 !/checks/validation.json
 !/checks/pages.json
 !/checks/sections.json
+!/checks/charts.json
 !/checks/test.log
 !/checks/data-audit.log
 /skill/prism-reports/references/*

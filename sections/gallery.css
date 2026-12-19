@@ -93,4 +93,5 @@ a:focus-visible,button:focus-visible{outline:3px solid #777;outline-offset:4px}
  .captionText{font-size:13px;text-align:left}
 }
 @media(max-width:380px){.go{padding:7px 5px}.brand{font-size:18px}.action{font-size:11px;padding:9px}.action .ic{display:none}}
+@media(max-width:440px){.mast .action{font-size:0;gap:0;padding:9px}.mast .action .ic{display:block}.mast .go{padding:7px 5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,6 +1,6 @@
 {
   "1440": {
-    "sha256": "0f27f8bcda4cc668cf03579f9e3b60c834660acb0febb2bd70f77c0adda1dfba",
+    "sha256": "5957c36f80b176906c80a285c70c73ca39e4c6283391cac49dc12dcac491dfdb",
     "reports": {
       "weekly": {
         "title": "工作台研发周报 · Prism",
@@ -82,7 +82,7 @@
     }
   },
   "390": {
-    "sha256": "0f27f8bcda4cc668cf03579f9e3b60c834660acb0febb2bd70f77c0adda1dfba",
+    "sha256": "5957c36f80b176906c80a285c70c73ca39e4c6283391cac49dc12dcac491dfdb",
     "reports": {
       "weekly": {
         "title": "工作台研发周报 · Prism",
@@ -163,6 +163,16 @@
       }
     }
   },
+  "charts": {
+    "views": 32,
+    "verified_files": 101,
+    "archive_content_checks": 100,
+    "kit_bytes": 28366515,
+    "sha256": {
+      "index.html": "88b940496a3d52d1d52f2bafa351e5b6b26afd8e09c7cf326b79502c1bc837d2",
+      "Prism-Charts.zip": "a1bf600b5d8b67ed501436431c9fa36a34ea6fd48dfa103a91cb70705f2bab24"
+    }
+  },
   "sections": {
     "views": 24,
     "verified_files": [
@@ -198,12 +208,12 @@
       "poster-silver.png"
     ],
     "sha256": {
-      "index.html": "53f38e930a2cc6c555b17f6ac37befc4e169e5265282d334c583dd1866dc7bfc",
-      "Prism-sections.zip": "a4940d96877344246e4b75e16f7660d532390c25cee3c20fe91cece4fdbf549b"
+      "index.html": "ce967e1344f3ec356e9ec54a2a752bcf2fb06c7d0b95a72cb51c3c0a23874b52",
+      "Prism-sections.zip": "276632a18b02ed871ab7a57ef7e7f71d6bc103af968e0056dcdb4ea9a2187fd7"
     }
   },
   "kit": {
-    "bytes": 9353150,
-    "sha256": "ad34cfaf58da5c9c61ba0196be0c7cd917ff0519e48e5cda746f821d8bcbf529"
+    "bytes": 9354178,
+    "sha256": "6f79fa028683956683e7c990f202d5c398eb8209f58115a63d1a3671338fc992"
   }
 }

@@ -1,10 +1,44 @@
 [![Prism 中文报告设计系统 · 交互网页、一图流与 AI 写作指令](docs/cover.webp)](https://bwly999.github.io/prism-reports/)
 
 <p align="center">
-  <strong><a href="https://bwly999.github.io/prism-reports/">完整报告 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/sections/">设计组件 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">报告长图</a>　 ·　 <a href="#复用模板">复用指南</a>
+  <strong><a href="https://bwly999.github.io/prism-reports/">完整报告 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/sections/">设计组件 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/charts/">图表库 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">报告长图</a>　 ·　 <a href="#复用模板">复用指南</a>
 </p>
 
-Prism 是一个中文报告设计参考库。浏览 **11 套完整报告**，或从 **18 个独立组件** 中挑一张首屏、一组指标和一张对比图。每套设计都可以查看手机版式和一图流。
+Prism 是一个中文报告设计参考库，收录 **11 套完整报告**、**18 个设计组件** 和 **16 幅图表**。可以从整篇报告看叙事节奏，也可以单独挑一张首屏、一组指标或一幅图。
+
+## 图表设计库
+
+[浏览全部 16 幅 ↗](https://bwly999.github.io/prism-reports/charts/)　 ·　 [下载 HTML、SVG 和 PNG ↓](https://bwly999.github.io/prism-reports/charts/Prism-Charts.zip)　 ·　 [读图与数据来源](charts/README.md)
+
+同一批向量检索实验，既能用来解释一个分区为什么被选中，也能用来雕刻 120 片叶子。每幅图都为横版网页和竖版长图分别排版。点击预览可切换系列，点击作品名可直接查看大图。
+
+[![径向点阵、三维数据雕塑、分位数曲面、参数化丝线与粒子密度场](docs/charts-art.webp)](https://bwly999.github.io/prism-reports/charts/#art)
+
+| 系列 | 作品直达 |
+| --- | --- |
+| [技术原理](https://bwly999.github.io/prism-reports/charts/#tech) | [光学模组分解图](https://bwly999.github.io/prism-reports/charts/#optical) · [只搜索八个分区](https://bwly999.github.io/prism-reports/charts/#matrix) · [一次读取，三层路径](https://bwly999.github.io/prism-reports/charts/#stack) · [十个近邻的分流](https://bwly999.github.io/prism-reports/charts/#routing) |
+| [数据艺术](https://bwly999.github.io/prism-reports/charts/#art) | [风的切片](https://bwly999.github.io/prism-reports/charts/#plume) · [召回率的另一面](https://bwly999.github.io/prism-reports/charts/#orbit) · [延迟地貌](https://bwly999.github.io/prism-reports/charts/#terrain) · [微粒潮汐](https://bwly999.github.io/prism-reports/charts/#tide) · [时间的织纹](https://bwly999.github.io/prism-reports/charts/#silk) |
+| [趋势变化](https://bwly999.github.io/prism-reports/charts/#trend) | [发布后的十八分钟](https://bwly999.github.io/prism-reports/charts/#pulse) · [第一次达到 99%](https://bwly999.github.io/prism-reports/charts/#detail) |
+| [实验统计](https://bwly999.github.io/prism-reports/charts/#stats) | [查询耗时集中在哪里？](https://bwly999.github.io/prism-reports/charts/#violin) · [降幅有多稳定？](https://bwly999.github.io/prism-reports/charts/#interval) |
+| [前后对比](https://bwly999.github.io/prism-reports/charts/#compare) | [策略差距与容量](https://bwly999.github.io/prism-reports/charts/#dumbbell) · [热点移动，排名反转](https://bwly999.github.io/prism-reports/charts/#slope) · [每月能省多少钱？](https://bwly999.github.io/prism-reports/charts/#waterfall) |
+
+<details>
+<summary>展开四幅技术原理图</summary>
+
+[![三维爆炸图、分区阵列、等轴测架构与检索路径](docs/charts-tech.webp)](https://bwly999.github.io/prism-reports/charts/#tech)
+
+</details>
+
+<details>
+<summary>展开趋势、实验统计与前后对比的七幅图</summary>
+
+[![事件标注面积图与局部放大](docs/charts-trend.webp)](https://bwly999.github.io/prism-reports/charts/#trend)
+
+[![小提琴图、蜂群点与置信区间](docs/charts-stats.webp)](https://bwly999.github.io/prism-reports/charts/#stats)
+
+[![哑铃图、斜率图与费用瀑布图](docs/charts-compare.webp)](https://bwly999.github.io/prism-reports/charts/#compare)
+
+</details>
 
 ## 设计组件
 
@@ -206,7 +240,7 @@ Prism 是一个中文报告设计参考库。浏览 **11 套完整报告**，或
 ## 数据与验证
 
 - 向量检索使用合成数据的本地计时，共 [9,600 对原始观测](data/raw.csv)。[摘要评测、缓存回放和压缩实验](data/cases.py) 使用自编或合成材料。周报与故障是模拟记录，账单采用假设单价。
-- [验证记录](验证记录.md) · [布局与导出测试](checks/validation.json) · [线上链接检查](checks/pages.json) · [组件说明](sections/README.md) · [组件测试](checks/sections.json)
+- [验证记录](验证记录.md) · [布局与导出测试](checks/validation.json) · [线上链接检查](checks/pages.json) · [组件说明](sections/README.md) · [组件测试](checks/sections.json) · [图表测试和文件校验值](checks/charts.json)
 
 <details>
 <summary><strong>在本地构建和更新案例库</strong></summary>
@@ -227,6 +261,7 @@ python docs/cover.py
 python build.py
 python test.py
 python sections/render.py
+python charts/render.py
 python package.py
 ```
 
