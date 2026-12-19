@@ -1,6 +1,6 @@
 {
   "1440": {
-    "sha256": "13f72a5f9fab395506362869913f0fb8df090a3506f22403a6f7e32dd2bf3bfe",
+    "sha256": "8f0dad0dbb34b2ccd6ade6c02189b2824157d940badd3b61501994964df3402f",
     "reports": {
       "pr": {
         "title": "向量检索性能优化 · Prism",
@@ -82,7 +82,7 @@
     }
   },
   "390": {
-    "sha256": "13f72a5f9fab395506362869913f0fb8df090a3506f22403a6f7e32dd2bf3bfe",
+    "sha256": "8f0dad0dbb34b2ccd6ade6c02189b2824157d940badd3b61501994964df3402f",
     "reports": {
       "pr": {
         "title": "向量检索性能优化 · Prism",
@@ -213,7 +213,8 @@
     }
   },
   "kit": {
-    "bytes": 9486105,
-    "sha256": "53d7ad3ffc160cedbd7567b94fe2b6d8e3ee89002e14de641c6b3f0a73d218f6"
+    "files": 122,
+    "bytes": 10085741,
+    "sha256": "209ef8509b682d4dbae35efd79489809d04360bebfa0e8db85e791d270a80355"
   }
 }

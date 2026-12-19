@@ -10,6 +10,7 @@ __pycache__/
 !/checks/dense.json
 !/checks/dense-live.json
 !/checks/skill.json
+!/checks/skill-live.json
 !/checks/test.log
 !/checks/data-audit.log
 .DS_Store

@@ -303,7 +303,18 @@ npx skills add Bwly999/prism-reports --skill prism-reports -a codex -y
 npx skill add
 ```
 
-这是仓库自带的安装命令，无需先运行 `npm install`。默认写入当前项目的 `.agents/skills/prism-reports/`。在仓库根目录运行 `npx skill add --global` 可安装到 `~/.agents/skills/prism-reports/`，已有不同内容时会保留原文件并退出。仓库外请用上面的复数 `skills`，npm 公共包 `skill` 不支持 `add` 子命令。
+这是仓库自带的安装命令，无需先运行 `npm install`。默认写入当前项目的 `.agents/skills/prism-reports/`。在仓库根目录运行 `npx skill add --global` 可安装到 `~/.agents/skills/prism-reports/`，已有不同内容时会保留原文件并退出。
+
+<details>
+<summary>不克隆仓库，直接使用同一个单数 <code>skill</code> 命令</summary>
+
+npm 的公共包 `skill` 不支持 `add` 子命令。在其他项目里使用单数命令时，显式指定安装器来自本仓库。
+
+```sh
+npx --package=github:Bwly999/prism-reports skill add
+```
+
+</details>
 
 **离线安装**可[下载完整 ZIP](https://bwly999.github.io/prism-reports/Prism-skill.zip)，解压后将整个 `prism-reports` 目录放到 `.agents/skills/` 下。保留其中的 `references/`、`assets/` 和 `scripts/`，再开启新会话。
 
@@ -323,7 +334,7 @@ npx skill add
 
 [选版规则](skill/prism-reports/SKILL.md)覆盖 11 个经典场景和 5 个高密场景。[视觉选型表](skill/prism-reports/references/visuals.md)收录 6 种风格、18 个网页组件、6 份长图组合和 16 组横竖图表。AI 只需读取与材料有关的参考。演示数据不得写进真实报告。
 
-[安装与渲染测试](checks/skill.json)　·　[在线包校验](checks/pages.json)　·　[单文件 HTML 导出脚本](skill/prism-reports/scripts/standalone.py)
+[GitHub 安装实测](checks/skill-live.json)　·　[选版与渲染测试](checks/skill.json)　·　[在线包校验](checks/pages.json)　·　[单文件 HTML 导出脚本](skill/prism-reports/scripts/standalone.py)
 
 ## 复用模板
 
@@ -374,7 +385,7 @@ python test_skill.py
 
 `data/benchmark.py` 会覆盖实验计时，`data/cases.py` 会重建案例数据。复现实验时请使用单独副本，计时会随负载变化。更新数据后同步复核文字结论、图表和测试预期。
 
-发布目录为 [gh-pages 分支](https://github.com/Bwly999/prism-reports/tree/gh-pages) 的根目录。运行 `python publish.py --push` 可依次构建、审核数据、运行测试、打包并推送到发布分支。只有发布分支更新才会触发 GitHub Pages 自动构建，单独推送 `main` 不会发布。[部署记录](https://github.com/Bwly999/prism-reports/actions) 可查看发布进度。上线后运行 `python check_pages.py`，核对公网 HTML 摘要与全部入口。推送 `main` 后，可运行 `python test_skill.py --remote`，在临时目录分别测试两种安装方式，逐文件核对安装内容。
+发布目录为 [gh-pages 分支](https://github.com/Bwly999/prism-reports/tree/gh-pages) 的根目录。运行 `python publish.py --push` 可依次构建、审核数据、运行测试、打包并推送到发布分支。只有发布分支更新才会触发 GitHub Pages 自动构建，单独推送 `main` 不会发布。[部署记录](https://github.com/Bwly999/prism-reports/actions) 可查看发布进度。上线后运行 `python check_pages.py`，核对公网 HTML 摘要与全部入口。推送 `main` 后，可运行 `python test_skill.py --remote`，在临时目录分别测试三种安装方式，逐文件核对安装内容。
 
 </details>
 

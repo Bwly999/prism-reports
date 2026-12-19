@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/Bwly999/prism-reports",
+  "skill_tree": "b5ab15b347e9994c11f6fa01d6561e4cb1a185ae",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "installs": [
+    {
+      "cwd": "checkout",
+      "command": "npx skill add",
+      "identical_files": 122
+    },
+    {
+      "cwd": "standalone",
+      "command": "npx --package=github:Bwly999/prism-reports skill add",
+      "identical_files": 122
+    },
+    {
+      "cwd": "project",
+      "command": "npx skills add Bwly999/prism-reports --skill prism-reports -a codex -y",
+      "identical_files": 122
+    }
+  ]
+}

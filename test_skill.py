@@ -184,17 +184,30 @@ def remote_installs():
     with TemporaryDirectory() as tmp:
         checkout = Path(tmp) / "checkout"
         app = Path(tmp) / "project"
-        app.mkdir()
-        (app / "package.json").write_text('{"private": true}')
+        standalone = Path(tmp) / "standalone"
+        for project in (app, standalone):
+            project.mkdir()
+            (project / "package.json").write_text('{"private": true}')
         env = {**os.environ, "DISABLE_TELEMETRY":"1", "NO_COLOR":"1", "npm_config_yes":"true"}
         subprocess.run(["git", "clone", "--depth", "1", f"https://github.com/{repo}.git", str(checkout)], check=True)
+        report = {
+            "repository": "https://github.com/" + repo,
+            "skill_tree": subprocess.check_output(["git", "rev-parse", "HEAD:skill/prism-reports"], cwd=checkout, text=True).strip(),
+            "node": subprocess.check_output(["node", "-v"], text=True).strip(),
+            "npm": subprocess.check_output(["npm", "-v"], text=True).strip(),
+            "installs": []
+        }
+        compare_tree(checkout / "skill/prism-reports", originals)
         for project, command in [
             (checkout, ["npx", "skill", "add"]),
+            (standalone, ["npx", f"--package=github:{repo}", "skill", "add"]),
             (app, ["npx", "skills", "add", repo, "--skill", "prism-reports", "-a", "codex", "-y"]),
         ]:
             subprocess.run(command, cwd=project, env=env, check=True)
             compare_tree(project / ".agents/skills/prism-reports", originals)
+            report["installs"].append({"cwd": project.name, "command": " ".join(command), "identical_files": len(originals)})
             print(" ".join(command), len(originals), "files verified", flush=True)
+        (ROOT / "checks/skill-live.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__=="__main__":
