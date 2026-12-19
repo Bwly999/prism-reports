@@ -3,9 +3,21 @@ pr
 issue
 compare
 tech
+weekly
+brief
+cost
+outage
+cache
+bundle
 preview lab
 preview pr
 preview issue
 preview compare
 preview tech
+preview weekly
+preview brief
+preview cost
+preview outage
+preview cache
+preview bundle
 failures []

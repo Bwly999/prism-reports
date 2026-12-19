@@ -3,3 +3,5 @@
 Top 10 hits {5: 1, 8: 2, 9: 37, 10: 440}
 Impacted queries 40 Missing results 46
 Verified all ten sweep counts and three traces
+Verified project counts, 30 incident minutes, 12 extraction samples and 3 Gzip round trips
+Verified 36 cache hit counts on 3 workloads with 12,000 requests each and 4 capacities

@@ -73,29 +73,29 @@ tile=mat('Cell',(.78,.92,1),.26,.2,.15)
 def pin(x,y,z,rad,m):
  B.ops.mesh.primitive_cylinder_add(vertices=40,radius=rad,depth=.006,location=(x,y,z))
  apply(B.context.object,m)
-slab('Foundation',4.88,4.55,.39,-1.12,.245,silver,.075)
-slab('Line',4.91,4.58,.385,-.999,.054,chrome,.024)
-slab('Base',4.89,4.56,.39,-.916,.115,white,.046)
-for i in range(8):
- for j in range(8):
-  slab('Index',.463,.432,.051,-.836,.083,chrome if (i+j)%5 else silver,.024,(i-3.5)*.52,(j-3.5)*.495)
-slab('Glass',4.87,4.54,.36,-.435,.175,glass,.065)
-slab('Lens',4.86,4.53,.39,-.03,.26,water,.064)
-for i in range(8):
- for j in range(8):
-  slab('Bin',.468,.445,.047,.145,.104,ice if (i*8+j) in (56,40,58,22,10,21,45,34) else tile,.022,(i-3.5)*.522,(j-3.5)*.5)
-slab('Glow',4.82,4.49,.38,.26,.136,glass,.04)
-slab('Socket',4.61,4.28,.37,.868,.115,chrome,.035)
-slab('Wafer',4.89,4.56,.395,.992,.174,silver,.07)
-slab('Lid',4.885,4.555,.395,1.095,.119,white,.044)
-for x in (-2.083,2.083):
- for y in (-1.913,1.913):
-  pin(x,y,1.156,.066,chrome);pin(x,y,1.159,.040,steel)
-for i in range(23):
- slab('Ridges',.019,.124 if i%5 else .2,.007,1.157,.006,steel,0,1.76-.051*i,-1.842)
-for i in range(3):
- pts=[[(.6,34.5),(17.5,3),(29.5,3),(12.4,34.5)],[(16,34.5),(28,12.2),(33.4,22.2),(26.8,34.5)],[(29.6,34.5),(34.8,25.1),(39.8,34.5)]][i]
- mesh('Prism', [((u-20)*.035,(20-v)*.035,1.158) for u,v in pts], [tuple(range(len(pts)-1,-1,-1))], ink)
-scene.render.filepath=str(Path('checks/chip.png' if test else 'assets/chip.png').absolute())
-B.ops.render.render(write_still=True)
-
+if __name__=='__main__':
+ slab('Foundation',4.88,4.55,.39,-1.12,.245,silver,.075)
+ slab('Line',4.91,4.58,.385,-.999,.054,chrome,.024)
+ slab('Base',4.89,4.56,.39,-.916,.115,white,.046)
+ for i in range(8):
+  for j in range(8):
+   slab('Index',.463,.432,.051,-.836,.083,chrome if (i+j)%5 else silver,.024,(i-3.5)*.52,(j-3.5)*.495)
+ slab('Glass',4.87,4.54,.36,-.435,.175,glass,.065)
+ slab('Lens',4.86,4.53,.39,-.03,.26,water,.064)
+ for i in range(8):
+  for j in range(8):
+   slab('Bin',.468,.445,.047,.145,.104,ice if (i*8+j) in (56,40,58,22,10,21,45,34) else tile,.022,(i-3.5)*.522,(j-3.5)*.5)
+ slab('Glow',4.82,4.49,.38,.26,.136,glass,.04)
+ slab('Socket',4.61,4.28,.37,.868,.115,chrome,.035)
+ slab('Wafer',4.89,4.56,.395,.992,.174,silver,.07)
+ slab('Lid',4.885,4.555,.395,1.095,.119,white,.044)
+ for x in (-2.083,2.083):
+  for y in (-1.913,1.913):
+   pin(x,y,1.156,.066,chrome);pin(x,y,1.159,.040,steel)
+ for i in range(23):
+  slab('Ridges',.019,.124 if i%5 else .2,.007,1.157,.006,steel,0,1.76-.051*i,-1.842)
+ for i in range(3):
+  pts=[[(.6,34.5),(17.5,3),(29.5,3),(12.4,34.5)],[(16,34.5),(28,12.2),(33.4,22.2),(26.8,34.5)],[(29.6,34.5),(34.8,25.1),(39.8,34.5)]][i]
+  mesh('Prism', [((u-20)*.035,(20-v)*.035,1.158) for u,v in pts], [tuple(range(len(pts)-1,-1,-1))], ink)
+ scene.render.filepath=str(Path('checks/chip.png' if test else 'assets/chip.png').absolute())
+ B.ops.render.render(write_still=True)

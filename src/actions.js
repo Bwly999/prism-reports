@@ -1,4 +1,5 @@
-const instructions={
+libraryHeader()
+const instructions={...extraHints,
  lab:['实验假设与通过标准','基线、实验配置、样本量与测量方法','原始观测、反例和适用边界','用浅色点阵曲面、成对读数与趋势图组织证据。展示每条曲线的单位、数据来源和例外情况。'],
  pr:['背景与原方案的具体瓶颈','这次改动的目标和验收标准','相同条件下的前后效果与代价','限于背景、目标和效果三节。首屏用一句话交代改动和收益，配一张与主题有关的白底材质插图。关键指标并列展示前值、后值和变化。一图流改用一行一个指标，让读者在手机上直接核对目标，不需要代码差异或评审流程。'],
  issue:['异常现象、统计分母与影响范围','一条可复现记录及候选原因','根因证据、干预结果和后续措施','用黑色和浅杏色标出受影响样本。区分样本数与事件数，解释一个具体案例，再给出处置建议。一图流保留范围、原因、干预验证与代价，去掉控件，写明参数值。'],
@@ -12,7 +13,7 @@ ${t.desc}
 先核实三类资料
 ${ins.slice(0,3).map((v,i)=>idx(i+1)+'　'+v).join('\n')}
 ${ins[3]}
-用白底和黑字，深色只用黑色。用浅灰细线、浅蓝、薄荷或杏色区分层级，保留充分的空白。中文无衬线与 Inter 数字搭配。提供离线可用的响应式 HTML 和适合手机阅读的单张 PNG。先核对原始数据、口径、单位和舍入，再打开 390px 与 1440px 的网页和导出 PNG 检查可读性，附可复核的证据。每个数字应能在材料中定位或复算。缺失证据标注未验证，不沿用示例数据。如缺少决定结论的资料，每次只问我一个问题。`
+用白底和黑字，深色只用黑色。用浅灰细线、浅蓝、薄荷或杏色区分层级，保留充分的空白。沿用「${styles[key][0]}」的字阶与留白。提供离线可用的响应式 HTML 和适合手机阅读的单张 PNG。先核对原始数据、口径、单位和舍入，再打开 390px 与 1440px 的网页和导出 PNG 检查可读性，附可复核的证据。每个数字应能在材料中定位或复算。缺失证据标注未验证，不沿用示例数据。如缺少决定结论的资料，每次只问我一个问题。`
 }
 const menu=$('#menu'),modal=$('#sheet'),popover=$('#popover')
 $('#home').onclick=()=>navigate('pr')
@@ -38,12 +39,14 @@ function toggleMenu(show=false){
  $('#export').setAttribute('aria-expanded',show)
  if(show)menu.innerHTML=button('live','Monitor','交互网页 · HTML')+button('png','Image','一图流 · PNG')+button('csv','TableProperties','本页数据 · CSV')
 }
+function downloadLabel(){return current.title+'-'+current.h}
 function save(blob,name){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob)
- a.download=name||'Prism-'+current.title
+ a.download=name||'Prism-'+downloadLabel()
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),50000)
 }
 function exportSheet(){
+ if(current.extra)return csv(caseCSV())
  switch(current.key){
  case 'pr':return csv([['指标','实验前','实验后','单位'],...cardsFor(last).map(t=>[t.label,last.a[t.k],last.b[t.k],t.unit])])
  case 'lab':return csv([['向量数','Flat P95(ms)','IVF P95(ms)','Flat QPS','IVF QPS','IVF Recall@10(%)','平均候选数'],...db.points.map(p=>[p.size,p.a.p95,p.b.p95,p.a.qps,p.b.qps,p.b.recall,p.b.candidates])])
@@ -54,7 +57,7 @@ function exportSheet(){
  default:return csv([['查询序号','前十命中数(8个分区)','漏检数'],...INPUT.hits.map((h,i)=>[i+1,h,10-h])])
  }
 }
-function csv(rows){save(new Blob(['\uFEFF',rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'Prism-'+current.title+'.csv')}
+function csv(rows){save(new Blob(['\uFEFF',rows.map(r=>r.map(v=>/[,"\n\r]/.test(String(v))?'"'+String(v).replaceAll('"','""')+'"':v).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'Prism-'+downloadLabel()+'.csv')}
 function snapshot(){
  let clone=$('#reader').cloneNode(true)
  clone.classList.add('still')
@@ -72,7 +75,7 @@ function refHTML(paper=false){
  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width='+(paper?'450':'device-width,initial-scale=1')+'"><title>'+esc(current.h)+'</title><style>'+$('#css').textContent+'</style></head><body>'+view.outerHTML+'</body></html>'
 }
 function liveHTML(){
- const state=encodeURIComponent(JSON.stringify({page:current.key,metric,whichTrace,probe,techN,scaleIndex,percentile}))
+ const state=encodeURIComponent(JSON.stringify({page:current.key,choices,metric,whichTrace,probe,techN,scaleIndex,percentile}))
  return '<!doctype html><html lang="zh-CN" data-initial="'+state+'">'+document.head.outerHTML+'<body>'+$('.topbar').outerHTML+'<main id="reader"></main><div id="popover" hidden></div><dialog id="sheet"></dialog><div id="toast" role="status"></div>'+$('#source').outerHTML+'</body></html>'
 }
 async function asPNG(){
@@ -105,7 +108,12 @@ document.addEventListener('click',async e=>{
  if(!b)return
  const {op,v}=b.dataset
  switch(op){
- case 'nav':navigate(v);break
+ case 'nav':
+  if(b.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey))return
+  e.preventDefault();navigate(v);break
+ case 'back':navigate(lastReport);break
+ case 'display':case 'filter':selectLibrary(op,v);break
+ case 'choose':choose(b);break
  case 'info':{
  let rect=b.getBoundingClientRect()
  popover.textContent=v;popover.style.left=Math.min(window.innerWidth-248,Math.max(10,rect.left-75))+'px';popover.style.top=(rect.bottom+scrollY+9)+'px';popover.hidden=false;break
@@ -123,17 +131,17 @@ document.addEventListener('click',async e=>{
   b.innerHTML=I(zoomed?'ZoomOut':'ZoomIn',16)+(zoomed?'适应窗口':'放大')
   $('.imgStage').scrollTop=0;break
  }
- case 'saveImage':save(posterBlob,'Prism-'+current.title+'.png');break
+ case 'saveImage':save(posterBlob,'Prism-'+downloadLabel()+'.png');break
  case 'close':modal.close();break
  case 'copy':
  try{await navigator.clipboard.writeText($('#promptText').value);msg('已复制，可粘贴到原对话')}
  catch{$('#promptText').select();msg(document.execCommand('copy')?'已复制':'请手动复制选中的指令')}break
  case 'csv':exportSheet();break
- case 'paperRef':save(new Blob([refHTML(true)],{type:'text/html;charset=utf-8'}),'Prism-一图流版式-'+current.title+'.html');break
- case 'reference':save(new Blob([refHTML()],{type:'text/html;charset=utf-8'}),'Prism-版式参考-'+current.title+'.html');break
- case 'live':save(new Blob([liveHTML()],{type:'text/html;charset=utf-8'}),'Prism-'+current.title+'.html');break
+ case 'paperRef':save(new Blob([refHTML(true)],{type:'text/html;charset=utf-8'}),'Prism-一图流版式-'+downloadLabel()+'.html');break
+ case 'reference':save(new Blob([refHTML()],{type:'text/html;charset=utf-8'}),'Prism-版式参考-'+downloadLabel()+'.html');break
+ case 'live':save(new Blob([liveHTML()],{type:'text/html;charset=utf-8'}),'Prism-'+downloadLabel()+'.html');break
  case 'png':{
- let name=current.title
+ let name=downloadLabel()
  $('#export').disabled=true;msg('正在排版一图流…')
  try{save(await asPNG(),'Prism-'+name+'.png');msg('一图流已生成')}
  catch(err){console.error(err);msg('导出失败，请使用新版 Chrome 或 Edge')}
@@ -142,11 +150,12 @@ document.addEventListener('click',async e=>{
  }
 })
 addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu();popover.hidden=true}})
-addEventListener('hashchange',()=>navigate(location.hash.slice(1)))
+addEventListener('hashchange',()=>{if(modal.open)modal.close();toggleMenu();navigate(location.hash.slice(1)||'pr')})
 let start=START
 if(document.documentElement.dataset.initial){
  const conf=JSON.parse(decodeURIComponent(document.documentElement.dataset.initial))
  start=conf.page
+ Object.assign(choices,conf.choices)
  ;({metric,whichTrace,probe,techN,scaleIndex,percentile}=conf)
 }
 toggleMenu()

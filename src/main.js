@@ -28,27 +28,10 @@ const author=()=>meta([['CalendarDays',db.date.replaceAll('-','.')],['Database',
 const next=(to,t)=>`<button class="next" data-op="nav" data-v="${to}">${t}${I('ArrowRight',16)}</button>`
 const footer=()=>`<footer class="limit"><span>Prism <i>/</i> ${current.title}</span><span>${pageNote()}</span><button onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部 ${I('ArrowUp',14)}</button></footer>`
 function pageNote(){
+ if(current.extra)return extraFoot()
  if(current.key==='compare')return '合成向量　·　480 条查询　·　单线程配对实测'
  if(current.key==='pr')return 'PR 示例　·　10 万条合成向量实测'
  return 'NumPy '+db.numpy+'　·　合成数据实测　·　固定种子 2026'
-}
-function navigate(key){
- current=tabs.find(t=>t.key===key)||tabs[0]
- document.title=current.h+' · Prism'
- document.body.dataset.page=current.key
- $('#sections').innerHTML=tabs.map(t=>button('nav',t.icon,t.title,t.key,t===current?'active':'')).join('')
- $('#reader').className=current.key
- $('#reader').innerHTML=({lab:experiment,pr:pullRequest,issue:incident,compare:comparison,tech:technical})[current.key]()+footer()
- $('#sections button.active').setAttribute('aria-current','page')
- if(current.key==='lab')chartEvents()
- if(current.key==='compare')compareEvents()
- if(current.key==='tech')techEvents()
- if(current.key==='issue')traceEvents()
- $('#popover').hidden=true
- let nav=$('#sections'),btn=$('#sections .active')
- nav.scrollLeft=btn.offsetLeft-nav.offsetLeft-nav.clientWidth/2+btn.clientWidth/2
- window.scrollTo(0,0)
- if(location.hash!=='#'+current.key)try{history.replaceState(null,'','#'+current.key)}catch{}
 }
 function msg(text){
  const el=$('#toast')

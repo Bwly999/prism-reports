@@ -1,14 +1,14 @@
 // The mobile sheet has its own reading order, independent of the desktop grid.
 function posterNode(){
- const layouts={pr:prPoster,issue:issuePoster,compare:comparisonPoster,lab:labPoster,tech:techPoster}
+ const layouts={...casePosters,pr:prPoster,issue:issuePoster,compare:comparisonPoster,lab:labPoster,tech:techPoster}
  const fn=layouts[current.key]
  const paper=document.createElement('article')
  paper.className='paper paper-'+current.key
- let id={pr:'PR #128',issue:'RCA–008',compare:'EXP–024',lab:'EXP–024',tech:'IVF–FLAT'}[current.key]
+ let id=reportId()
  paper.innerHTML=`<div class="paperHeading"><div>${$('.brand svg').outerHTML}Prism</div>
  <span>${current.title}</span><em>${id}</em></div>
  ${fn()}
- <div class="paperEnd"><span>${I('Database',14)}合成向量实测　/　单线程 CPU</span>${db.date.replaceAll('-','.')}</div>`
+ <div class="paperEnd"><span>${I(current.extra?current.icon:'Database',14)}${current.extra?extraFoot():'合成向量实测　/　单线程 CPU'}</span>${current.extra?styles[current.key][0]:db.date.replaceAll('-','.')}</div>`
  return paper
 }
 function paperTable(pt){

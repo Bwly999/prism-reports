@@ -8,7 +8,8 @@ base=Path('build/index.html').read_text()
 dest=Path('build')
 evidence=Path('checks')
 for folder in ['posters','templates','prompts','desktop']: (dest/folder).mkdir(exist_ok=True)
-pages=['lab','pr','issue','compare','tech']
+extra=['weekly','brief','cost','outage','cache','bundle']
+pages=['lab','pr','issue','compare','tech']+extra
 fail=[]; result={}
 def check(value,label):
  if not value:fail.append(label);print('Fail',label)
@@ -19,17 +20,37 @@ with sync_playwright() as p:
  page=ctx.new_page()
  page.on('pageerror',lambda e:(fail.append(str(e)),print('ERR',e)))
  page.on('console',lambda c:print(c.text[:320]) if c.type=='error' else None)
- page.set_default_timeout(5000)
+ page.set_default_timeout(16000)
  page.route('**/*',lambda r:r.fulfill(status=200,body=base,content_type='text/html;charset=utf-8'))
  page.goto('http://localhost:3000/')
  page.evaluate('document.fonts.ready')
  def click(op,value=None):
+  if op=='nav' and value!='library' and page.locator(f'#sections [data-v="{value}"]:visible').count()==0:
+   if not page.is_visible('.shelf'):page.click('#browse')
+   page.locator(f'.book[data-v="{value}"]').click()
+   return
   page.locator(f'[data-op="{op}"]'+(f'[data-v="{value}"]' if value is not None else '')).first.click()
  def download(op):
   page.click('#export')
   with page.expect_download(timeout=15000) as f:page.locator(f'#menu [data-op="{op}"]').click()
   return f.value.path()
  result['views']=[]
+ page.click('#browse')
+ check(page.locator('.book').count()==11,'library count')
+ page.evaluate("Promise.all([...document.images].map(x=>x.decode()))")
+ page.screenshot(path=str(dest/'library.png'),full_page=True)
+ for category,n in [('评测研究',4),('项目沟通',3),('问题诊断',2),('工程决策',2),('全部',11)]:
+  click('filter',category)
+  check(page.locator('.book').count()==n,'library filter '+category)
+ click('display','paper')
+ check(page.locator('.shelf.thumbpaper .book').count()==11,'paper view')
+ page.evaluate("Promise.all([...document.images].map(x=>x.decode()))")
+ for w in [320,390,768,1024,1440]:
+  page.set_viewport_size({'width':w,'height':970})
+  check(page.evaluate('document.body.scrollWidth<=innerWidth'),'library width '+str(w))
+ click('display','web')
+ click('back')
+ check(page.locator('#reader.pr').count()==1,'exit library')
  for key in pages:
   print(key,flush=True)
   click('nav',key)
@@ -50,7 +71,7 @@ with sync_playwright() as p:
     check(im.width==1350 and im.height>1800,key+' PNG pixels')
     check(max(ImageStat.Stat(im.crop((0,im.height-340,im.width,im.height))).stddev[:3])>1,key+' PNG bottom')
     result[key]=[im.width,im.height]
-   check(page.evaluate('''()=>{const node=posterNode();document.body.append(node);let ok=[node,...node.querySelectorAll('section,.pTable,.iBench,.pTake,.miniRanks,.pGoals,.iTitle')].every(e=>e.scrollWidth<=e.clientWidth+1);node.remove();return ok}'''),key+' contents stay inside image')
+   check(page.evaluate('''()=>{const node=posterNode();document.body.append(node);let ok=[node,...node.querySelectorAll('section,.pTable,.iBench,.pTake,.miniRanks,.pGoals,.iTitle,.iBench,.day,.matrix,.scoreLines,.billLines,.accountMini,.paperEnd,.paperHeading,.zipBars,.capTable')].every(e=>e.scrollWidth<=e.clientWidth+1);node.remove();return ok}'''),key+' contents stay inside image')
    page.click('#reuse')
    click('copy')
    prompt=page.input_value('#promptText')
@@ -77,7 +98,7 @@ with sync_playwright() as p:
   for w,h in [(1440,970),(1280,768),(1100,840),(1024,780),(900,720),(768,900),(560,760),(430,930),(390,844),(360,780),(320,700)]:
    page.set_viewport_size({'width':w,'height':h})
    page.wait_for_timeout(70)
-   dims=page.evaluate('''()=>[...document.querySelectorAll('body,.limit,#reader,.metrics,.box,.hero,.stat,.duo,nav,.heroArt,.tablewrap,.tracebody,.legrow,.tLegend,.dotgrid,.outcome,.resultBlocks,.compLayout,.contrastRows,.contrastRow,.values,.compPair,.compKey,.prIntro,.actions,.goals,.sizeSelect,.metadata')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>[e.className,e.scrollWidth,e.clientWidth])''')
+   dims=page.evaluate('''()=>[...document.querySelectorAll('body,.limit,#reader,.metrics,.box,.hero,.stat,.duo,nav,.heroArt,.tablewrap,.tracebody,.legrow,.tLegend,.dotgrid,.outcome,.resultBlocks,.compLayout,.contrastRows,.contrastRow,.values,.compPair,.compKey,.prIntro,.actions,.goals,.sizeSelect,.metadata,.folio,.narrative,.day,.cacheOpts,.matrix,.matName,.zipStory,.billLines,.rateRail,.snippetNav,.ledger,.bookHero,.reviewBody,.pulseTicks,.mast,.postscript,.zipHero,.weekHero,.billingHero,.capTable,.scoreLines,.cacheResults,.eventPicker')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>[e.className,e.scrollWidth,e.clientWidth])''')
    dims=[t for t in dims if t[0] not in ('limit hero','heroArt','lab','tech','limit pagehero techhero') and not t[0].startswith('limit prSheet')]
    check(not dims,[key,w,dims])
    if w==390:page.screenshot(path=str(evidence/f'{key}390.png'),full_page=True)
@@ -115,7 +136,7 @@ with sync_playwright() as p:
    click('close')
   result['mobile_posters']=[]
   page.set_viewport_size({'width':390,'height':844})
-  for key in ['pr','issue']:
+  for key in ['pr','issue',*extra]:
    click('nav',key)
    mobile=download('png')
    check(mobile.read_bytes()==(dest/f'posters/{key}.png').read_bytes(),key+' mobile PNG matches desktop')
@@ -166,9 +187,45 @@ with sync_playwright() as p:
   view.set_content(live.read_text())
   check(view.inner_text('#nvalue')=='32','interactive html reload')
   view.close()
+ result['extra_states']={}
+ def cycle(k,choices):
+  for n in choices:click('choose',k+':'+str(n))
+  result['extra_states'][k]=len(choices)
+ click('nav','weekly')
+ cycle('day',range(5))
+ check('周五记录' in page.inner_text('.dayNote'),'week last day')
+ click('nav','brief')
+ cycle('snippet',range(12))
+ check('列表排序' in page.inner_text('.excerpt'),'brief last sample')
+ click('nav','cost')
+ for n in range(0,101,20):
+  click('choose','rate:'+str(n))
+  check(page.inner_text('.sumLine b:last-child')==f'¥{int(8064-37.8*n):,}', 'pricing '+str(n))
+ result['extra_states']['rate']=6
+ if '--quick' not in sys.argv:
+  live=download('live')
+  view=ctx.new_page()
+  view.set_content(live.read_text())
+  check(view.inner_text('.sumLine b:last-child')=='¥4,284','cost state')
+  view.close()
+ click('nav','outage')
+ cycle('minute',[5,10,17,23])
+ check('恢复服务' in page.inner_text('.eventDetail'),'recovered')
+ click('nav','cache')
+ cache=json.load(open('data/cases.json'))['cache']
+ for t in range(3):
+  click('choose','traffic:'+str(t))
+  for i in range(4):
+   click('choose','capacity:'+str(i))
+   hit=cache[t]['hits'][i]
+   check(page.inner_text('.winner .matName').startswith(['FIFO','LRU','LFU'][hit.index(max(hit))]),'cache leader')
+   check(page.locator('.winner .full').count()==int(max(hit)/120+.5),'matrix')
+ result['extra_states']['traffic_capacity']=12
+ click('nav','bundle')
+ cycle('level',range(3))
+ check('118,570 B' in page.inner_text('.zipBars'),'Gzip 9')
  browser.close()
 result['failures']=fail
 Path('checks/'+('quick.json' if '--quick' in sys.argv else 'validation.json')).write_text(json.dumps(result,indent=2,ensure_ascii=False))
 print('failures',fail)
 if fail:sys.exit(1)
-

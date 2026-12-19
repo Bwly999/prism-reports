@@ -1,0 +1,45 @@
+/* The library is a separate route. Report pages keep their original navigation. */
+#browse{border:1px solid #dedede;border-radius:9px;min-height:36px;padding:0 11px;font-size:13px;gap:7px}
+#browse span{font:600 11px/17px var(--ui);border-radius:5px;padding:0 5px;background:#eee}
+#browse:hover,#browse[aria-pressed=true]{background:#f6f6f6}
+#back{margin-left:auto;flex-direction:row-reverse}
+.hdr{gap:clamp(12px,1.7vw,26px);width:min(94%,1410px)}
+#sections{gap:clamp(16px,1.65vw,27px);margin-left:0}
+#sections button{font-size:14px}
+#sections:has(button:nth-child(6)) button{gap:5px}
+.libraryPage{padding-block:48px 70px}
+.libTop,.filters,.bookName,.bookName>div,.libTop h1{display:flex;align-items:center}
+.libTop,.bookName{justify-content:space-between}
+.libTop h1{font-size:42px;gap:13px;margin:0}
+.libTop sup{font:550 15px/1 var(--mono);align-self:flex-start;margin-top:9px;color:#757575;letter-spacing:0}
+.libTop .seg{background:#eaeaea}.libTop .seg button{gap:8px;padding:10px 16px}
+.filters{gap:25px;overflow:auto;margin:25px 0 27px;border-bottom:1px solid #ddd;scrollbar-width:none}
+.filters button{font-size:14px;color:#666;padding-bottom:13px;border-bottom:2px solid transparent}
+.filters button[aria-pressed=true]{border-color:#000;color:#000;font-weight:660}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.book{display:block;text-decoration:none;min-width:0}
+.previewBox{aspect-ratio:1.65/1;background:#fff;position:relative;overflow:hidden;border-radius:13px;border:1px solid #e2e2e2;transition:box-shadow .25s ease,border-color .25s ease}
+.previewBox img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s ease}
+.book:hover .previewBox,.book:focus-visible .previewBox{box-shadow:0 8px 23px #0001;border-color:#b7b7b7}
+.book:hover img{transform:scale(1.03)}
+.bookName{gap:8px;margin-top:14px;padding-inline:3px}
+.bookName>div{flex-direction:column;gap:4px;align-items:flex-start}
+.bookName h3{font-size:17px;font-weight:610}
+.bookName span{color:#696969;font-size:12.5px}
+.bookName svg{transition:transform .2s}
+.book:hover .bookName svg{transform:translate(2px,-3px)}
+.shelf.thumbpaper{width:100%;padding:0;background:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
+.shelf.thumbpaper .previewBox{aspect-ratio:450/950;box-shadow:0 3px 9px #00000005}
+.shelf.thumbpaper .previewBox img{object-fit:contain}
+.shelf.thumbpaper .bookName h3{font-size:15px}
+.shelf.thumbpaper .book:hover img{transform:none}
+@media(min-width:881px) and (max-width:1340px){#sections{gap:16px}#sections button{font-size:13px}.actions .soft{padding:0 10px}.hdr{gap:14px}.brand{font-size:22px}}
+@media(min-width:881px) and (max-width:1250px){#reuse{font-size:0;gap:0}#sections:has(button:nth-child(6)) svg{display:none}}
+@media(min-width:881px) and (max-width:1120px){#browse span,#sections button svg{display:none}.hdr{gap:10px}#sections{gap:14px}.actions{gap:7px}#viewPNG{font-size:0;gap:0}}
+@media(min-width:881px) and (max-width:960px){#sections{gap:10px}#sections button{font-size:12px}#browse{padding:0 8px}#browse svg{display:none}}
+@media(max-width:1024px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:29px 17px}.shelf.thumbpaper{grid-template-columns:repeat(3,minmax(0,1fr))}.libraryPage{padding-top:30px}}
+@media(max-width:880px){.actions{margin-left:auto}#sections{justify-content:space-between;gap:6px}#sections button{font-size:13px}body[data-page=library] .hdr{padding-bottom:13px}}
+@media(max-width:680px){#sections button{flex-direction:column;gap:2px;min-width:0;font-size:12px}#sections{height:56px;gap:0}#reuse{font-size:0;gap:0}.hdr{gap:8px}#browse span{display:none}#browse{font-size:12px;min-height:33px;padding:0 8px}.libTop h1{font-size:29px;gap:6px}.libTop sup{font-size:12px}.libTop .seg button{font-size:12px;padding:9px;gap:5px}.libTop .seg svg{display:none}.filters{justify-content:space-between;gap:14px;margin:20px 0}.filters button{font-size:12px}.shelf{grid-template-columns:1fr}.shelf.thumbpaper{grid-template-columns:1fr 1fr;gap:18px 12px}.shelf.thumbpaper .bookName svg{display:none}.shelf.thumbpaper .bookName h3{font-size:13px}.shelf.thumbpaper .bookName span{font-size:10px}.bookName{margin-top:10px}.bookName h3{font-size:16px}.hdr .brand{font-size:20px;gap:4px}}
+@media(max-width:510px){#export{font-size:0;gap:0}#viewPNG{font-size:12px;gap:5px}#sections:has(button:nth-child(6)) button{font-size:11px}#browse{padding:0 7px}.actions{gap:6px}}
+@media(max-width:385px){#browse svg{display:none}#viewPNG svg{display:none}#sections:has(button:nth-child(6)) button{font-size:10.5px}.hdr .brand{font-size:18px}#browse,#viewPNG{font-size:11.5px}#export,#reuse{padding:0 7px}.hdr{gap:6px}.filters{gap:9px}.filters button{font-size:11px}.libTop h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

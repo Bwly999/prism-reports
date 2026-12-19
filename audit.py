@@ -31,3 +31,54 @@ print('100k vectors',p)
 print('Top 10 hits',dict(sorted(Counter(hits).items())))
 print('Impacted queries',sum(h<10 for h in hits),'Missing results',sum(10-h for h in hits))
 print('Verified all ten sweep counts and three traces')
+
+# Recompute the six extra cases with a separate list-based cache implementation.
+import gzip, random
+cases=json.loads((root/'data/cases.json').read_text())
+raw=(root/'data/raw.csv').read_bytes()
+assert cases['bundle']['size']==len(raw)
+for level,count in cases['bundle']['levels']:
+ data=gzip.compress(raw,level,mtime=0)
+ assert len(data)==count and gzip.decompress(data)==raw
+assert [sum(r[i] for r in cases['weekly']) for i in [3,4]]==[18,15]
+minute_bins=cases['outage']
+assert sum(minute_bins)==1826 and minute_bins.index(max(minute_bins))==10 and max(minute_bins)==211
+assert [i for i,n in enumerate(minute_bins) if n]==list(range(5,23))
+assert f'{100*sum(minute_bins)/18000:.2f}'=='10.14'
+notes=cases['notes']
+for record in notes:
+ scored=[len({w for w in ('决定','最终','结论') if s.find(w)>=0})for s in record[1:4]]
+ assert max(range(1,4),key=lambda i:scored[i-1])==record[-1]
+assert sum(r[-2]==1 for r in notes)==4 and sum(r[-2]==r[-1] for r in notes)==8
+bill=cases['bill']
+assert bill['prices']==[12,3,36] and bill['input']==420 and bill['output']==84
+print('Verified project counts, 30 incident minutes, 12 extraction samples and 3 Gzip round trips')
+for i,flow in enumerate(cases['cache']):
+ rng=random.Random(24+i)
+ seq=[]
+ for n in range(12000):
+  local=(n//600%8)*32 if i==1 else 0
+  value=local+rng.randrange(24) if rng.random()<0.8 else rng.randrange(256)
+  if i==2 and n%300<100:value=156+n%300
+  seq.append(value)
+ assert seq[:26]==flow['first']
+ for j,capacity in enumerate((16,32,64,128)):
+  for index in range(3):
+   hits=0
+   queue=[]
+   counts={}
+   for x in seq:
+    if x in queue:
+     hits+=1
+     counts[x]+=1
+     if index:
+      queue.remove(x)
+      queue.append(x)
+    else:
+     if len(queue)==capacity:
+      target=min(queue,key=counts.get) if index==2 else queue[0]
+      queue.remove(target)
+     queue.append(x)
+     counts[x]=1
+   assert hits==flow['hits'][j][index],(i,j,index,hits)
+print('Verified 36 cache hit counts on 3 workloads with 12,000 requests each and 4 capacities')

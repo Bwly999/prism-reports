@@ -1,6 +1,6 @@
 .pr,.compare{background:white}
 .prSheet,.comparePage{width:min(85%,1190px)}
-.prHero,.prByline,.ticket,.brief,.goals>div,.ordinal,.effectHead,.sourcefoot,.values,.outcomeTop,.outcomeTop h3,.change,.twobars>div,.compIntro,.sizeSelect,.sizeSelect>div,.compPair,.contrastRow>span{display:flex;align-items:center}
+.prHero,.prByline,.ticket,.pr .brief,.goals>div,.ordinal,.effectHead,.sourcefoot,.values,.outcomeTop,.outcomeTop h3,.change,.twobars>div,.compIntro,.sizeSelect,.sizeSelect>div,.compPair,.contrastRow>span{display:flex;align-items:center}
 .prHero{position:relative;min-height:clamp(302px,23vw,346px)}
 .prIntro{z-index:1;width:57%;padding:36px 0}
 .prByline,.ticket{gap:8px}.prByline{gap:15px}.ticket{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.01em}
@@ -16,13 +16,13 @@ mark{color:black;background:linear-gradient(transparent 51%,#cceeff 51%,#cceeff 
 .chipArt img{height:96%;top:1%;left:1%}
 .chipArt .plan{background:radial-gradient(#cdcdcd .8px,transparent 1px) center/16px 16px;mask-image:radial-gradient(ellipse at 53% 51%,#000 5%,#000b 45%,transparent 72%)}
 .chipArt .waferShade{inset:55% 0 0 12%;height:48%;width:78%;background:radial-gradient(ellipse closest-side,#0002,transparent 82%);transform:rotate(4deg)}
-.brief{border-block:1px solid var(--border);align-items:stretch;padding:32px 0 34px}
-.brief>div{width:50%;padding:0 5.25% 0 0}
-.brief>div+div{padding:0 0 0 5.25%;border-left:1px solid var(--border)}
+.pr .brief{border-block:1px solid var(--border);align-items:stretch;padding:32px 0 34px}
+.pr .brief>div{width:50%;padding:0 5.25% 0 0}
+.pr .brief>div+div{padding:0 0 0 5.25%;border-left:1px solid var(--border)}
 .ordinal{gap:15px;font-size:22px;letter-spacing:-.035em}
 .ordinal>span{display:inline-flex;align-items:center;gap:13px;font:500 14px/1.25 var(--mono);color:#737373;letter-spacing:.01em}
 .ordinal>span:after{content:"";background:#cecece;width:1px;height:16px;transform:rotate(20deg)}
-.brief p,.goals{font-size:15.5px;line-height:1.85;color:#454545;margin-top:14px;text-wrap:pretty}
+.pr .brief p,.goals{font-size:15.5px;line-height:1.85;color:#454545;margin-top:14px;text-wrap:pretty}
 .goals{display:grid;gap:4px}
 .goals>div{gap:10px}.goals b{color:black;font-weight:640}
 .goals svg{color:#000;padding:3px;width:20px;height:20px;background:#dff7ed;border-radius:50%;stroke-width:2.3}
@@ -86,15 +86,15 @@ mark{color:black;background:linear-gradient(transparent 51%,#cceeff 51%,#cceeff 
 
 @media(min-width:1041px) and (max-height:850px){
 .prHero{min-height:clamp(237px,33.5vh,283px)}.prIntro{padding:24px 0}.prIntro h1{margin-block:10px 6px;font-size:45px}.prIntro .metadata{margin-top:21px}
-.brief{padding:24px 0}.brief p,.goals{margin-top:10px;font-size:15px}.effects{padding-top:24px}.effectHead{margin-bottom:16px}.resultBlocks{padding:22px 0}.values{margin:13px 0 15px}.compIntro{padding-block:26px}.compLayout{padding-block:22px}.cdf{height:172px}}
+.pr .brief{padding:24px 0}.pr .brief p,.goals{margin-top:10px;font-size:15px}.effects{padding-top:24px}.effectHead{margin-bottom:16px}.resultBlocks{padding:22px 0}.values{margin:13px 0 15px}.compIntro{padding-block:26px}.compLayout{padding-block:22px}.cdf{height:172px}}
 @container(max-width:1140px){
 .prSheet,.comparePage,.pr footer,.compare footer{width:91%}.outcome{padding:0 17px}.values{gap:8px;font-size:21px}
-.brief>div{padding-right:3%}.brief>div+div{padding-left:4%}.brief p,.goals{font-size:14px}.outcomeTop h3{font-size:14px;gap:6px}
+.pr .brief>div{padding-right:3%}.pr .brief>div+div{padding-left:4%}.pr .brief p,.goals{font-size:14px}.outcomeTop h3{font-size:14px;gap:6px}
 .compKey{padding-left:9%}.change{font-size:12px}.prIntro p{max-width:440px}.prIntro h1{font-size:40px}
 }
 @container(max-width:920px){
 .prHero{min-height:267px}.prIntro h1{font-size:36px}.prIntro p{max-width:364px}.prIntro{width:55%}.prIntro .metadata{margin-top:16px}
-.brief,.effects{padding-top:23px}.brief{padding-bottom:23px}.ordinal{font-size:20px}
+.pr .brief,.effects{padding-top:23px}.pr .brief{padding-bottom:23px}.ordinal{font-size:20px}
 .outcome{padding:0 13px}.values{gap:7px;font-size:19px}.values small{font-size:12px;margin-left:3px}.outcomeTop h3 .icon{display:none}.change{font-size:11px;padding:4px}.resultBlocks{padding:19px 0}
 .compLayout{grid-template-columns:1fr 34%}.compKey{padding-left:8%}.compPlot{padding-right:5%}.giant{font-size:62px}
 .compPair{gap:6%}.compPair b{font-size:21px}.compPair small{font-size:12px}.compKey p{font-size:14px}
@@ -105,8 +105,8 @@ mark{color:black;background:linear-gradient(transparent 51%,#cceeff 51%,#cceeff 
 .prIntro h1{font-size:clamp(28px,6.4cqw,34px);margin-block:14px 11px}.prIntro p{font-size:14px;max-width:56%;line-height:1.7}
 .prIntro .metadata{margin-top:20px}.prByline .tag{font-size:11px}.ticket{font-size:13px}
 .chipArt{width:53%;height:100%;right:-3.5%;top:0}.chipArt img{height:100%;top:0}.chipArt .waferShade{inset:55% 0 auto 12%;height:30%}
-.brief{display:grid;gap:22px}.brief>div,.brief>div+div{width:100%;padding:0;border:0}.ordinal{font-size:18px;gap:12px}.ordinal>span{font-size:12px;gap:10px}
-.brief p,.goals{margin-top:9px}.goals svg{width:18px;height:18px}
+.pr .brief{display:grid;gap:22px}.pr .brief>div,.pr .brief>div+div{width:100%;padding:0;border:0}.ordinal{font-size:18px;gap:12px}.ordinal>span{font-size:12px;gap:10px}
+.pr .brief p,.goals{margin-top:9px}.goals svg{width:18px;height:18px}
 .effectHead{margin-bottom:15px}.jumpLink{font-size:12px}.resultBlocks{display:block;padding:0 19px}.outcome{padding:19px 0 22px}.outcome+.outcome{border-left:none;border-top:1px solid var(--border)}
 .outcomeTop h3 .icon{display:inline-block}.values{gap:13px;font-size:23px;margin:11px 0 15px}.change{font-size:12px;padding:4px 7px}
 .twobars{gap:6px}.twobars span,.twobars i{height:6px}.sourcefoot{font-size:12px}.pr footer,.compare footer{margin-top:22px}
