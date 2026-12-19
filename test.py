@@ -3,6 +3,7 @@ from playwright.sync_api import sync_playwright
 import numpy as np
 import json,csv,os,base64,sys,subprocess
 from PIL import Image,ImageStat
+from reading_tests import check_reading, FOCUS
 os.chdir(Path(__file__).resolve().parent)
 base=Path('build/index.html').read_text()
 dest=Path('build')
@@ -26,7 +27,7 @@ with sync_playwright() as p:
  page.evaluate('document.fonts.ready')
  def click(op,value=None):
   if op=='nav' and value!='library' and page.locator(f'#sections [data-v="{value}"]:visible').count()==0:
-   if not page.is_visible('.shelf'):page.click('#browse')
+   if not page.locator('.shelf').first.is_visible():page.click('#browse')
    page.locator(f'.book[data-v="{value}"]').click()
    return
   page.locator(f'[data-op="{op}"]'+(f'[data-v="{value}"]' if value is not None else '')).first.click()
@@ -137,15 +138,19 @@ with sync_playwright() as p:
     print(page.evaluate("[location.hash,modal.open,modal.className,modal.innerText, document.querySelectorAll('.frame').length]"))
     raise
    check(page.eval_on_selector('.imgStage img','img=>[img.naturalWidth,img.naturalHeight]')==result[key],key+' scaled image')
+   large=page.locator('.imgStage img').bounding_box()
    click('zoomImage')
-   check(page.is_visible('.imgStage.zoomed img'),key+' zoom')
+   small=page.locator('.imgStage.fit img').bounding_box()
+   check(small['height']<=.90*970-165 and large['width']>=small['width'],key+' fit image')
+   click('zoomImage')
+   check(page.locator('.imgStage img').bounding_box()==large,key+' reading size')
    with page.expect_download() as preview:click('saveImage')
    check(preview.value.path().read_bytes()==(dest/f'posters/{key}.png').read_bytes(),key+' same PNG in preview')
    result['previews'].append(key)
    click('close')
   result['mobile_posters']=[]
   page.set_viewport_size({'width':390,'height':844})
-  for key in ['pr','issue',*extra]:
+  for key in [*FOCUS,*extra]:
    click('nav',key)
    mobile=download('png')
    check(mobile.read_bytes()==(dest/f'posters/{key}.png').read_bytes(),key+' mobile PNG matches desktop')
@@ -173,6 +178,26 @@ with sync_playwright() as p:
    qa,qb=np.percentile(a,quant),np.percentile(b,quant)
    expected=[f'{qa:.2f}',f'{qb:.2f}',f'{abs(100*(qa-qb)/qa):.1f}%',str((a>b).sum())]
    check(desc==expected,(i,quant,desc,expected))
+   synced=page.evaluate('''q=>{
+    const sheet=posterNode(), row=document.querySelector('.contrastRow.fields+div')
+    const data=sheet.querySelector('.pTable>div:nth-child(2)')
+    const b=Array.from(data.children,x=>x.textContent)
+    const separate=parent=>{
+      const [a,b]=[...parent.querySelectorAll('.curveFlag span')].map(e=>e.getBoundingClientRect())
+      return a.bottom+4<=b.top || b.bottom+4<=a.top || a.right+4<=b.left || b.right+4<=a.left
+    }
+    const clearPlot=separate(document.getElementById('comparison'))
+    document.body.append(sheet)
+    const clearPaper=separate(sheet)
+    sheet.remove()
+    return clearPlot && clearPaper && row.children[0].textContent.includes('P'+q+' 延迟') && b[0]==='P'+q+' / ms'
+      && row.children[1].textContent.trim().startsWith(b[1]+' ')
+      && row.children[2].textContent.trim().startsWith(b[2]+' ')
+      && sheet.querySelector('.pTake span').textContent.includes('P'+q)
+      && sheet.querySelector('.pTake div').textContent===document.querySelector('.giant').textContent
+      && [...sheet.querySelectorAll('.curveFlag span')].every((v,i)=>v.textContent===b[i+1])
+   }''',quant)
+   check(synced,('chart-table-poster',i,quant))
    result['quantiles'].append([int(raw[0]['size']),quant,*desc])
  if '--quick' not in sys.argv:
   page.select_option('#cohort','6')
@@ -233,6 +258,10 @@ with sync_playwright() as p:
  click('nav','bundle')
  cycle('level',range(3))
  check('118,570 B' in page.inner_text('.zipBars'),'Gzip 9')
+ if '--quick' not in sys.argv:
+  print('Reading and reuse checks',flush=True)
+  result['reading']=check_reading(browser,base)
+  check(not result['reading']['failures'],result['reading']['failures'])
  browser.close()
 result['failures']=fail
 Path('checks/'+('quick.json' if '--quick' in sys.argv else 'validation.json')).write_text(json.dumps(result,indent=2,ensure_ascii=False))

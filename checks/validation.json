@@ -730,23 +730,23 @@
   ],
   "lab": [
     1350,
-    3054
+    3378
   ],
   "pr": [
     1350,
-    2562
+    2781
   ],
   "issue": [
     1350,
-    2796
+    2928
   ],
   "compare": [
     1350,
-    2835
+    2856
   ],
   "tech": [
     1350,
-    2835
+    2871
   ],
   "weekly": [
     1350,
@@ -758,7 +758,7 @@
   ],
   "cost": [
     1350,
-    2850
+    2853
   ],
   "outage": [
     1350,
@@ -788,6 +788,9 @@
   "mobile_posters": [
     "pr",
     "issue",
+    "lab",
+    "compare",
+    "tech",
     "weekly",
     "brief",
     "cost",
@@ -1445,6 +1448,88 @@
     "minute": 4,
     "traffic_capacity": 12,
     "level": 3
+  },
+  "reading": {
+    "priority": [
+      "pr",
+      "issue",
+      "lab",
+      "compare",
+      "tech"
+    ],
+    "first_screen": {
+      "390/library": [
+        [
+          "pr",
+          226
+        ],
+        [
+          "issue",
+          528
+        ]
+      ],
+      "390/library/poster": [
+        [
+          "pr/poster",
+          226
+        ],
+        [
+          "issue/poster",
+          226
+        ]
+      ],
+      "1440/library": [
+        [
+          "pr",
+          307
+        ],
+        [
+          "issue",
+          307
+        ]
+      ],
+      "1440/library/poster": [
+        [
+          "pr/poster",
+          307
+        ],
+        [
+          "issue/poster",
+          307
+        ]
+      ]
+    },
+    "layout_checks": 88,
+    "examples": [
+      "pr/long_title",
+      "pr/shorter_subject",
+      "pr/latin_subject",
+      "pr/one_metric",
+      "pr/no_measurement",
+      "issue/long_title",
+      "issue/unconfirmed",
+      "lab/long_title",
+      "compare/long_title",
+      "tech/long_title",
+      "bundle/long_title"
+    ],
+    "failures": [],
+    "outcomes": {
+      "equal": [
+        "P95 延迟持平",
+        "0.0%P95 延迟持平5.30 → 5.30 ms",
+        "持平",
+        "逐次对照 480 次查询，0 次更快，0 次更慢，480 次持平。前十名召回率 100.00%，达到 99% 的目标。",
+        true
+      ],
+      "increase": [
+        "P95 延迟增加",
+        "20.0%P95 延迟增加5.30 → 6.37 ms",
+        "20.0%",
+        "逐次对照 480 次查询，0 次更快，480 次更慢。前十名召回率 100.00%，达到 99% 的目标。",
+        true
+      ]
+    }
   },
   "failures": []
 }

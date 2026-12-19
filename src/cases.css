@@ -243,7 +243,7 @@
 .weekMini,.zipMini,.accountMini,.wScore,.zipTotal,.incidentList>div{display:flex;align-items:center;justify-content:space-between}
 .weekMini,.zipMini,.accountMini{position:relative;isolation:isolate;padding:19px 0 19px;min-height:173px}
 .weekMini:before,.zipMini:before,.accountMini:before{content:"";position:absolute;inset:0 -26px;background:#fff5b6;z-index:-1}
-.zipMini:before{background:#efe8ff}.accountMini:before{display:none}.accountMini{margin-inline:-26px;padding-inline:26px;background:#e3f9ef}
+.zipMini{background:#efe8ff;margin-inline:-26px;padding-inline:26px}.zipMini:before{display:none}.accountMini:before{display:none}.accountMini{margin-inline:-26px;padding-inline:26px;background:#e3f9ef}
 .weekMini .caseImg,.zipMini .caseImg{position:absolute;right:-4%;height:97%;width:56%;top:0}
 .weekMini small,.zipMini small{font-size:12px;letter-spacing:.055em;font-weight:600}
 .weekMini h1,.zipMini h1{font-size:35px}
@@ -282,4 +282,7 @@
 .paper-cache .capTable{margin-top:10px}.paper-cache .capTable>div{padding:8px}
 .paper-bundle .zipBars{margin:14px 0}.paper-bundle .zipBars>div>div+div{height:10px}
 
-@container(max-width:665px){.weekHero .caseImg{right:2.5%;width:44%}.zipHero .caseImg{right:0}}
+@container(max-width:665px){.weekHero .caseImg{right:2.5%;width:44%}.zipHero .caseImg{right:0;width:44%}.zipHero h1{max-width:50%}}
+.paper-bundle .zipMini>div:first-child{width:49%}
+.paper-bundle .zipMini:has(>div:only-child)>div{width:100%}
+.paper-bundle .zipMini .caseImg{width:45%;right:18px;top:5%;height:90%}

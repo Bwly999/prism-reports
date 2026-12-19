@@ -9,68 +9,90 @@
 .paperEnd span{gap:7px}
 .paper p{font-size:15.5px;line-height:1.75;letter-spacing:.002em;color:#444;text-wrap:pretty;margin-top:9px}
 .paper b{color:#000;font-weight:630}
-.pLead{position:relative;height:166px}
+
+/* Reserve the illustration's own column. The heading sets the minimum height. */
+.pLead,.labCover{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;position:relative;min-height:166px;padding:20px 0;gap:6px}
+.pLead:has(.chipArt){margin-right:-16px;grid-template-columns:minmax(0,1fr) 51%}
+.pLead>div:first-child{min-width:0}
+.paper .pLead h1{font-size:35px;line-height:1.19;letter-spacing:-.045em}
+.paper :is(h1,h2,p,.pGoals span,.iTitle span,.pNotes){overflow-wrap:anywhere}
+.paper h1{text-wrap:balance}
+.paper h1 code{font:600 .71em/1.15 var(--mono);letter-spacing:-.04em}
+.paper .tag{flex:none}
+.paper:is(.paper-pr,.paper-issue,.paper-compare,.paper-lab,.paper-tech) p{font-size:16.5px;line-height:1.72;color:#353535}
+.paper:is(.paper-pr,.paper-issue,.paper-compare,.paper-lab,.paper-tech) .pNotes{color:#585858;font-size:14px;line-height:1.6}
+
 .paper h1{font-size:37px;line-height:1.13;letter-spacing:-.05em;margin:10px 0 0;font-weight:735}
-.paper .chipArt{width:72%;right:-6%;top:0;height:100%}
+.paper .chipArt{position:relative;right:auto;top:auto;width:100%;height:154px;margin-block:-14px}
 .paper .chipArt img{height:102%;left:0;top:0}
 .paper .chipArt .plan{background-size:11px 11px}
 .paper .chipArt .axis{opacity:.8}
-.pTake{padding:12px 20px 13px 13px;justify-content:space-between;background:linear-gradient(110deg,#ebf8ff,#d5efff);border-radius:14px}
+.pTake{flex-wrap:wrap;gap:4px 9px;padding:12px 20px 13px 13px;justify-content:space-between;background:linear-gradient(110deg,#ebf8ff,#d5efff);border-radius:14px}
 .pTake>div{display:flex;align-items:center;gap:1px;font-size:49px;line-height:1.15;font-weight:630;letter-spacing:-.072em}
 .pTake svg{stroke-width:2}
-.pTake span{font-size:14px;line-height:1.5;text-align:right}
+.pTake span{font-size:15px;margin-left:auto;line-height:1.5;text-align:right}
 .pTake b{font-size:16px;letter-spacing:-.02em}
 .paper section{margin-top:18px}
 .paper section+section,.paper-issue section,.paper-compare section{padding-top:17px;border-top:1px solid #ddd}
 .paper h2{font-size:19px;letter-spacing:-.02em}
 .paper .ordinal,.paper .ordinal>span{gap:11px}.paper .ordinal>span{font-size:13px}
-.pGoals{justify-content:space-between;margin-top:11px}
-.pGoals span{font-size:15px;gap:7px}.pGoals svg{background:#dff7ed;border-radius:50%;width:20px;height:20px;padding:3px;stroke-width:2.5}
+.pGoals{justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:11px}
+.pGoals span{font-size:15.5px;gap:7px;max-width:100%}.pGoals svg{background:#dff7ed;border-radius:50%;width:20px;height:20px;padding:3px;stroke-width:2.5}
 .pTable{margin-top:9px}
 .pTable>div{display:grid;grid-template-columns:1.28fr .85fr .95fr 1.12fr;gap:4px;text-align:right;padding:8px 0;border-bottom:1px solid #eee;font-size:16px;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
-.pTable>div:first-child{font-size:12.5px;color:#666;padding:4px 0 7px}
+.pTable>div:first-child{font-size:14px;color:#666;padding:4px 0 7px}
 .pTable>div:last-child{border-bottom:0}
-.pTable>div>:first-child{text-align:left;font-size:14px}
+.pTable>div>:first-child{text-align:left;font-size:15px}
 .pTable>div:not(:first-child)>:nth-child(2){color:#666}
 .pTable strong{font-size:18px;font-weight:650}
 .pTable .change{font-size:13px;gap:3px;vertical-align:middle}
 .pNotes{color:#676767;font-size:12.5px;line-height:1.6;margin-top:6px;text-wrap:pretty}
 .iLead,.iStats,.iTitle,.iBench{justify-content:space-between}
-.iLead{padding-top:24px;align-items:start}
+.iLead{padding-top:24px;align-items:start;gap:14px}.iLead h1{min-width:0}
 .iLead h1{font-size:34px;line-height:1.24;margin:0}
 .iLead .tag{margin-top:7px}
 .iStats{margin:21px 0 10px;font-size:15px;align-items:baseline}
 .iStats strong,.iStats b{font-size:33px;line-height:1.1;letter-spacing:-.05em;font-weight:645}
 .iStats b{background:linear-gradient(transparent 62%,#ffdfc6 62%,#ffdfc6 92%,transparent 92%)}
 .paper .dotgrid{gap:3px}.paper .dotgrid i{border-radius:1.2px}
-.paper .dotkey{margin-top:10px;gap:0;justify-content:space-between;font-size:12px}
+.paper .dotkey{margin-top:11px;gap:0;justify-content:space-between;font-size:14px}
 .paper .dotkey span:before{border-radius:2px}
-.iTitle>span{font-size:13px;color:#555}
+.iTitle{gap:6px;flex-wrap:wrap}.iTitle>span{font-size:14px;color:#555}
 .miniRanks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0 12px}
 .miniRanks>span{display:grid;justify-items:center;row-gap:4px;padding:8px 0;border-radius:6px;background:#e3f8ef;font-size:14px;line-height:1.2}
 .miniRanks .skip{background:#ffead9}
 .iBench{background:#fff4e9;border-radius:10px;padding:13px 15px;margin:13px 0 10px;align-items:stretch}
-.iBench>div{font-size:13px;color:#575757}.iBench b{display:block;font-size:19px;letter-spacing:-.04em}
+.iBench>div{font-size:14px;color:#575757}.iBench b{display:block;font-size:19px;letter-spacing:-.04em}
 .iBench>div+div{border-left:1px solid #eadfd3;padding-left:18px}
 .paper-compare .pTake{margin-block:20px}
 .paper-compare .cdf{height:162px;margin-left:30px;margin-bottom:42px}
 .paper-compare .pairKey{margin-bottom:9px}
-.preview{width:min(95vw,690px);padding:0;overflow:hidden;border-radius:16px}
+.preview{width:min(96vw,588px);padding:0;overflow:hidden;border-radius:16px}
 .preview .dialogHead,.preview .dialogFoot{padding:14px 19px}
 .preview .dialogHead h2{font-size:17px}
 .preview .dialogFoot span{margin-right:auto;font-size:13px;color:#666}
 .imgStage{display:flex;align-items:flex-start;justify-content:center;overflow:auto;max-height:calc(90dvh - 132px);padding:16px;background:#f4f4f4}
-.imgStage img{max-height:calc(90dvh - 166px);max-width:100%;width:auto;box-shadow:0 3px 14px #0001}
-.imgStage.zoomed img{max-height:none;width:100%}
-@media(max-width:540px){.preview .dialogFoot{gap:6px;padding:10px}.preview .dialogFoot span{font-size:11px}.preview .dialogFoot button{font-size:12px;padding-inline:7px}.imgStage{padding:7px}.imgStage.zoomed{justify-content:flex-start}.imgStage.zoomed img{width:510px;max-width:none;flex-shrink:0}}
+.imgStage img{width:100%;max-width:485px;height:auto;box-shadow:0 3px 14px #0001}
+.imgStage.fit img{max-width:100%;max-height:calc(90dvh - 166px);width:auto}
+@media(max-width:540px){
+ .preview[open]{display:flex;flex-direction:column;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;border:none;border-radius:0;padding-top:env(safe-area-inset-top)}
+ .preview .dialogHead{padding:13px 15px;border-bottom:1px solid #eee}
+ .preview .dialogFoot{gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee}
+ .preview .dialogFoot span{font-size:11px}
+ .preview .dialogFoot button{font-size:12px;padding-inline:7px}
+ .imgStage{padding:0;max-height:none;flex:1;min-height:0;overscroll-behavior:contain;background:white}
+ .imgStage img{max-width:none;box-shadow:none}
+ .imgStage.fit{background:#f5f5f5;padding:10px}
+ .imgStage.fit img{max-height:100%}
+}
 .still button:disabled{opacity:1;cursor:default}
 
 
-.labCover{height:144px;display:flex;align-items:center;position:relative}
+.labCover{min-height:145px}.labCover:has(img){margin-right:-21px;grid-template-columns:minmax(0,1fr) 47%}
 .labCover h1{font-size:34px;line-height:1.21;margin:0;z-index:1}
-.labCover img{width:81%;height:98%;position:absolute;right:-6%;top:1%;mask-image:linear-gradient(90deg,transparent 17%,#000 46%)}
+.labCover img{grid-column:2;grid-row:1;width:100%;height:130px;object-fit:cover;object-position:55% 50%;margin-block:-12px;mask-image:linear-gradient(90deg,transparent,#000 35%)}
 .paper-lab>p{margin-top:1px}
-.paper-lab .chartbox{min-height:150px;margin-top:21px;margin-bottom:33px;font-size:11px}
+.paper-lab .chartbox{min-height:150px;margin-top:21px;margin-bottom:33px;font-size:13px}.paper-lab .chartbox.p95{margin-left:26px}.paper-lab .chartbox.qps{margin-left:64px}.paper-lab .chartbox.recall{margin-left:48px}.paper-lab .chartbox .gridrow span{right:calc(100% + 7px)}.paper-lab .plotReading{margin-top:12px}.paper-lab .graph{cursor:default}
 .paper-lab .chartbox .xTick.t1{display:none}
 .paper-lab .legrow{margin-top:10px}
 .paper-tech .wire{margin:16px 0 8px}
@@ -82,3 +104,17 @@
 
 body>.paper{margin-inline:auto}
 @media(max-width:480px){.dialogFoot{flex-wrap:wrap}.dialogFoot button{flex:1}.needs{font-size:13px}.dialogHead h2{font-size:17px}#sheet:not(.preview) .dialogFoot{gap:6px}#sheet:not(.preview) .dialogFoot button{padding:0 5px}#sheet:not(.preview) .dialogFoot svg{display:none}}
+.paper :is(.iLead,.iTitle,.pTake,.iStats,.pGoals,.pTable,.iBench){font-variant-numeric:tabular-nums}
+.paper .pTake>p{margin:0;padding:3px 5px;line-height:1.65}
+.paper .pTake>p:only-child{font-weight:560;color:#111}
+.paper .iStats{flex-wrap:wrap;gap:8px}
+.paper .pTable>div>*{min-width:0;overflow-wrap:anywhere}
+.paper :is(.iBench,.pTable,.pGoals,.iStats):empty{display:none}
+.paper .pTable .change{white-space:normal;max-width:100%}
+.paper .wire text{font-size:23px}
+.paper .wire g[text-anchor] text{font-size:21px}
+.paper .wire rect+text{font-weight:600}
+.paper .legrow,.paper .leg{flex-wrap:wrap;gap:8px 15px}
+.paper .iStats span{font-size:16px}
+.paper:is(.paper-pr,.paper-issue,.paper-compare,.paper-lab,.paper-tech) p{text-wrap:balance}
+.paper .iBench b{white-space:nowrap}

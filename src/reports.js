@@ -1,15 +1,18 @@
-const compactN=n=>number(n).replaceAll(',','')
 const improvement=(p,k)=>pct(p.a[k],p.b[k])
-const cardsFor=p=>[
+const cardsFor=(p,selected)=>[
  ['p95','Timer','P95 延迟','ms',2,true],
  ['qps','Zap','每秒查询数','QPS',0,false],
- ['recall','Target','Top 10 召回率','%',2,false]
+ ['recall','Target','前十名召回率','%',2,false]
 ].map(([k,icon,label,unit,digits,low])=>{
- let a=p.a[k],b=p.b[k],up=b>a
- return {k,icon,label,unit,a:number(a,digits),b:number(b,digits),left:a/Math.max(a,b)*100,right:b/Math.max(a,b)*100,
- gain:low?!up:up,up,delta:k==='recall'?(a-b).toFixed(2)+' pp':pct(a,b)}
+ if(k==='p95'&&selected)label='P'+percentile+' 延迟'
+ const a=selected&&k==='p95'?selected.a:p.a[k],b=selected&&k==='p95'?selected.b:p.b[k],up=b>a
+ return {k,icon,label,unit,difference:b-a,a:number(a,digits),b:number(b,digits),left:a/(Math.max(a,b)||1)*100,right:b/(Math.max(a,b)||1)*100,
+ gain:low?!up:up,up,delta:k==='recall'?Math.abs(a-b).toFixed(2)+' pp':pct(a,b)}
 })
-function trendBadge(t){return `<span class="change ${t.gain?'gain':'loss'}">${I(t.up?'ArrowUpRight':'ArrowDownRight',15)}${t.delta}</span>`}
+function trendBadge(t){
+ if(t.difference===0)return '<span class="change flat">持平</span>'
+ if(t.delta==='—')return '<span class="change flat">—</span>'
+ return `<span class="change ${t.gain?'gain':'loss'}">${I(t.up?'ArrowUpRight':'ArrowDownRight',15)}${t.delta}</span>`}
 function metricPanels(p){
  return `<div class="resultBlocks">${cardsFor(p).map(t=>`<article class="outcome">
  <div class="outcomeTop"><h3>${I(t.icon,18)}${t.label}</h3>${trendBadge(t)}</div>
@@ -29,21 +32,21 @@ function pullRequest(){
  <div class="prHero"><div class="prIntro">
  <div class="prByline"><span class="ticket">${I('GitPullRequest',15)}PR #128</span>${tag('目标达成')}</div>
  <h1>向量检索性能优化</h1>
- <p>引入 IVF 分区索引，<br class="mobileBr">P95 延迟降低 <mark>${faster}</mark>，召回率仍高于 99%。</p>
+ <p>分区检索让 P95 延迟降低 <mark>${faster}</mark>，<wbr>前十名召回率为 ${number(last.b.recall,2)}%。</p>
  ${meta([['CalendarDays',db.date.replaceAll('-','.')],['Database','10 万条合成向量'],['Layers3','64 个分区']])}
  </div>${chipArt()}</div>
  <section class="brief">
- <div>${ordinal(1,'背景')}<p>Flat 每次扫描全部 10 万条向量，P95 延迟为 5.30 ms。改用 IVF 后，每次只搜索最接近的 8 个分区。</p></div>
- <div>${ordinal(2,'目标')}<div class="goals"><div>${I('Check',16)}<span>P95 检索延迟至少降低 <b>50%</b></span></div><div>${I('Check',16)}<span>Top 10 召回率保持在 <b>99%</b> 以上</span></div></div></div>
+ <div>${ordinal(1,'背景')}<p>原来每次都要比对 10 万条向量。改用 IVF 后，只搜最相关的 8 个分区，平均比对 ${number(last.b.candidates)} 条。</p></div>
+ <div>${ordinal(2,'目标')}<div class="goals"><div>${I('Check',16)}<span>P95 延迟至少降低 <b>50%</b></span></div><div>${I('Check',16)}<span>前十名召回率不低于 <b>99%</b></span></div></div></div>
  </section>
  <section class="effects">
  <div class="effectHead">${ordinal(3,'优化效果')}<button data-op="comparePR" class="jumpLink">查看实验对比 ${I('ArrowUpRight',16)}</button></div>
  ${metricPanels(last)}
- <div class="sourcefoot">${I('Info',15)}<span>同一批 480 条查询，单线程实测。每次平均扫描 ${number(last.b.candidates)} 条向量，较全量检索减少 ${fasterScan()}。pp 表示百分点。</span></div>
+ <div class="sourcefoot">${I('Info',15)}<span>同一批 480 次查询中，约 95% 在 1.18 ms 内完成。以全量检索为准，4,800 条目标结果中漏了 46 条，召回率下降 0.96 个百分点（pp）。</span></div>
  </section>
  </div>`
 }
-function fasterScan(){return improvement(last,'candidates')}
+
 function rankAt(arr,p){
  const x=(arr.length-1)*p/100,lo=Math.floor(x),hi=Math.ceil(x)
  return (arr[lo]+(arr[hi]-arr[lo])*(x-lo))/1e6
@@ -51,14 +54,17 @@ function rankAt(arr,p){
 function compareStats(p){
  let before=p.samples.map(t=>t[0]).sort((a,b)=>a-b),after=p.samples.map(t=>t[1]).sort((a,b)=>a-b)
  const a=rankAt(before,percentile),b=rankAt(after,percentile),win=p.samples.filter(r=>r[0]>r[1]).length
- return {before,after,a,b,win}
+ const slower=p.samples.filter(r=>r[0]<r[1]).length
+ return {before,after,a,b,win,slower}
 }
 function latencyPlot(stats){
  let {before,after,a,b}=stats
- const maxVal=Math.max(rankAt(before,99),rankAt(after,99)),step=10**Math.floor(Math.log10(maxVal/4)),top=4*step*Math.ceil(maxVal/(4*step))
+ const maxVal=Math.max(rankAt(before,99),rankAt(after,99))||1,step=10**Math.floor(Math.log10(maxVal/4)),top=4*step*Math.ceil(maxVal/(4*step))
  let axis=Array.from({length:99},(_,i)=>i+1)
  const d=A=>curve(axis.map(i=>[(i-1)/98*900,250*(1-rankAt(A,i)/top)]))
  const u=(percentile-1)/98*100
+ // At 162px (the shortest plot), reserve 29px for each 24px label and its gap.
+ const placement=percentile===50?' middle':Math.abs(a-b)*162<29*top?' paired':''
  return `<div class="cdfWrap">
  <div class="yLabel">延迟 / ms</div>
  <div class="cdf" role="img" aria-label="按各组耗时从低到高排列，第 ${percentile} 百分位，实验前 ${a.toFixed(3)}，实验后 ${b.toFixed(3)} 毫秒">
@@ -68,39 +74,44 @@ function latencyPlot(stats){
  <path d="${d(before)}" vector-effect="non-scaling-stroke" stroke="#9e9e9e" fill="none" stroke-linecap="round" stroke-dasharray="5 5" stroke-width="2.3"/>
  <path d="${d(after)}" vector-effect="non-scaling-stroke" stroke="#111" fill="none" stroke-linecap="round" stroke-width="2.5"/></svg>
  ${[1,25,50,75,99].map(p=>`<span class="xTick" style="left:${(p-1)/98*100}%">P${p}</span>`).join('')}
- <div class="cdfProbe" style="left:${u}%">${[a,b].map((v,i)=>`<div class="curveFlag f${i}" style="bottom:${v/top*100}%"><span>${v.toFixed(2)}</span></div>`).join('')}</div>
+ <div class="cdfProbe${placement}" style="left:${u}%;--after-width:${b.toFixed(2).length}ch">${[a,b].map((v,i)=>`<div class="curveFlag f${i}" style="bottom:${v/top*100}%"><span>${v.toFixed(2)}</span></div>`).join('')}</div>
  </div></div>`
 }
+function pairedFinding(p,s){
+ const tie=p.samples.length-s.win-s.slower
+ return `逐次对照 480 次查询，<b>${s.win}</b> 次更快，${s.slower} 次更慢${tie?'，'+tie+' 次持平':''}。前十名召回率 ${number(p.b.recall,2)}%，${p.b.recall>=99?'达到':'未达到'} 99% 的目标。`
+}
 function compareInner(){
- const p=db.points[scaleIndex],s=compareStats(p),{a,b,win}=s
+ const p=db.points[scaleIndex],s=compareStats(p),{a,b}=s
  const fmtA=number(a,2),fmtB=number(b,2)
  return `<div class="compLayout">
  <section class="compPlot">
  ${head('延迟分布','',seg('percentile',[[50,'P50'],[90,'P90'],[95,'P95'],[99,'P99']],percentile))}
  <div class="leg pairKey"><span><i></i>实验前 · Flat</span><span><i></i>实验后 · IVF</span></div>
  ${latencyPlot(s)}
+ <p class="plotReading">两组耗时各自从快到慢排列。P${percentile} 表示约 ${percentile}% 的查询在该时间内完成。</p>
  </section>
  <section class="compKey">
- <div><span class="kHead">P${percentile} 延迟${b<=a?'降低':'增加'}</span><strong class="giant">${pct(a,b).slice(0,-1)}<small>%</small></strong></div>
+ <div><span class="kHead">P${percentile} 延迟${b===a?'持平':b<a?'降低':'增加'}</span><strong class="giant">${a?pct(a,b).slice(0,-1)+'<small>%</small>':'—'}</strong></div>
  <div class="compPair"><div><span>实验前</span><b>${fmtA}<small> ms</small></b></div>${I('ArrowRight',25)}<div><span>实验后</span><b>${fmtB}<small> ms</small></b></div></div>
- <p>${p.size/10000} 万条向量下，480 次配对查询中有 <b>${win}</b> 次更快。${p.b.recall>=99?'召回率达到 99% 的目标。':'召回率未达到 99% 的目标。'}</p>
+ <p>${pairedFinding(p,s)}</p>
  </section></div>
  <div class="comparisonList">
  <div class="effectHead"><h2>核心指标对照</h2>${button('csv','Download','导出数据','','outline')}</div>
  <div class="contrastRows">
  <div class="contrastRow fields"><span>指标</span><span>实验前 · Flat</span><span>实验后 · IVF</span><span>变化量</span><span>变化幅度</span></div>
- ${cardsFor(p).concat([{k:'candidates',label:'候选向量数',unit:'条',icon:'Layers3',a:number(p.a.candidates),b:number(p.b.candidates),gain:true,delta:improvement(p,'candidates')}]).map(t=>{
- let d=p.b[t.k]-p.a[t.k]
- return `<div class="contrastRow"><span class="labelCol">${I(t.icon,17)}${t.label}</span><span>${t.a} <small>${t.unit}</small></span><span><b>${t.b}</b> <small>${t.unit}</small></span><span>${d>0?'+':'−'}${number(Math.abs(d),t.k==='candidates'||t.k==='qps'?0:2)} <small>${t.k==='recall'?'pp':t.unit}</small></span><span>${trendBadge(t.k==='recall'?{...t,delta:(100*Math.abs(p.b.recall-p.a.recall)/p.a.recall).toFixed(2)+'%'}:t)}</span></div>`
+ ${cardsFor(p,s).concat([{k:'candidates',difference:p.b.candidates-p.a.candidates,up:p.b.candidates>p.a.candidates,label:'候选向量数',unit:'条',icon:'Layers3',a:number(p.a.candidates),b:number(p.b.candidates),gain:true,delta:improvement(p,'candidates')}]).map(t=>{
+ let d=t.difference
+ return `<div class="contrastRow"><span class="labelCol">${I(t.icon,17)}${t.label}</span><span>${t.a} <small>${t.unit}</small></span><span><b>${t.b}</b> <small>${t.unit}</small></span><span>${d===0?'':d>0?'+':'−'}${number(Math.abs(d),t.k==='candidates'||t.k==='qps'?0:2)} <small>${t.k==='recall'?'pp':t.unit}</small></span><span>${trendBadge(t.k==='recall'?{...t,delta:p.a.recall?(100*Math.abs(p.b.recall-p.a.recall)/p.a.recall).toFixed(2)+'%':'—'}:t)}</span></div>`
  }).join('')}
  </div>
- <div class="sourcefoot">${I('Info',15)}<span>同一批查询依次运行两种方法。上图展示各自从 P1 到 P99 的延迟，表中固定列出 P95。变化量按未取整数据计算，pp 表示百分点。</span></div>
+ <div class="sourcefoot">${I('Info',15)}<span>变化量为实验后减去实验前，按未舍入的观测值计算。召回率的差值用百分点（pp）表示，变化幅度以实验前为基准。</span></div>
  </div>`
 }
 function comparison(){
  return `<div class="limit comparePage"><div class="compIntro">
  <div>${stamp('EXP–024　/　BEFORE & AFTER')}<h1>实验前后效果对比</h1>
- <p>用同一批 480 条查询，对比启用 IVF 前后的表现。</p></div>
+ <p>用 480 次相同查询，比较全量检索和分区检索（选取 8 个分区）的速度与召回率。</p></div>
  <div class="sizeSelect"><label for="cohort">向量规模</label><div>${I('Database',16)}<select id="cohort">${db.points.map((p,i)=>`<option value="${i}" ${i===scaleIndex?'selected':''}>${p.size/10000} 万条向量</option>`).join('')}</select>${I('ChevronDown',16)}</div></div>
  </div><div id="comparison">${compareInner()}</div></div>`
 }

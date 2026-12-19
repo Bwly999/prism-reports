@@ -138,3 +138,32 @@ dialog textarea{display:block;width:100%;height:190px;resize:vertical;border:1px
 @media(max-width:510px){#reuse{font-size:0;gap:0}#export,#viewPNG,#reuse{padding:0 9px}}
 @media(max-width:374px){#viewPNG{font-size:12px;gap:4px}.hdr .brand{font-size:19px}#export{font-size:0;gap:0}}
 
+
+.techhero>div:first-child{max-width:62%}
+.techhero p{max-width:36em;line-height:1.8;text-wrap:pretty}
+.impactNums span:last-child{text-align:right}
+#explain p{font-size:15px;color:#505050}
+.issueHead p,.techhero p{color:#505050}
+.tHead,.iTitle{gap:8px}
+.tHead strong,.iTitle .tag{flex-shrink:0}
+.tHead h3{overflow-wrap:anywhere}
+@container(max-width:780px){
+ .techhero>div:first-child{max-width:100%}
+ .issueHead p,.techhero p{font-size:15px}
+ .techbg{display:none}
+ .tech .readouts{margin-top:17px}
+ .tech .console .ticks{gap:0}
+ .issue .tLegend{gap:5px}
+ .issue .tLegend>div{margin-left:auto}
+}
+#reader :is(.issueHead,.herotext,.techhero,.prIntro,.compIntro,.compKey,.brief,.method,#explain) p{text-wrap:balance}
+#reader .issueHead p{max-width:29em}
+@container(max-width:780px){
+ .wire text{font-size:23px}
+ .wire g[text-anchor] text{font-size:21px}
+ .issue .dotkey{justify-content:space-between;gap:6px;flex-wrap:wrap}
+ .lab .legrow{flex-wrap:wrap;gap:8px}
+ .lab .leg{gap:9px}
+ .lab .leg span{gap:4px}
+ .lab .leg i{width:13px}
+}

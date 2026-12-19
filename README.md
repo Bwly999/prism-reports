@@ -6,6 +6,10 @@
 
 Prism 是一个中文报告设计参考库，收录 **11 套完整报告**、**18 个设计组件** 和 **16 幅图表**。可以从整篇报告看叙事节奏，也可以单独挑一张首屏、一组指标或一幅图。
 
+**常用报告**　[PR 报告](https://bwly999.github.io/prism-reports/#pr)　·　[问题分析](https://bwly999.github.io/prism-reports/#issue)　·　[实验报告](https://bwly999.github.io/prism-reports/#lab)　·　[前后对比](https://bwly999.github.io/prism-reports/#compare)　·　[技术分析](https://bwly999.github.io/prism-reports/#tech)
+
+**手机长图**　[PR 的背景、目标和效果](https://bwly999.github.io/prism-reports/#pr/poster)　·　[漏检的影响、复现和修复代价](https://bwly999.github.io/prism-reports/#issue/poster)
+
 ## 图表设计库
 
 [浏览全部 16 幅 ↗](https://bwly999.github.io/prism-reports/charts/)　 ·　 [下载 HTML、SVG 和 PNG ↓](https://bwly999.github.io/prism-reports/charts/Prism-Charts.zip)　 ·　 [读图与数据来源](charts/README.md)
@@ -95,7 +99,7 @@ Prism 是一个中文报告设计参考库，收录 **11 套完整报告**、**1
 
 ### 01　PR 报告 · 银白科技
 
-改动达到目标了吗？一起看延迟、吞吐量和召回率，再点「查看实验对比」核对代价。
+延迟降了 77.8%，召回率还达标吗？将两项目标与前后实测值对照，再看少找回了多少条结果。
 
 <p align="center">
   <a href="https://bwly999.github.io/prism-reports/#pr"><img width="73%" alt="向量检索性能优化 · 网页实拍" src="assets/gallery/web/pr.webp"></a>
@@ -141,7 +145,7 @@ Prism 是一个中文报告设计参考库，收录 **11 套完整报告**、**1
 
 ### 05　实验前后对比 · 极简双线
 
-同一批查询究竟快了多少？选择样本规模和分位点，比较两条分布曲线及逐条配对的结果。
+同一批查询究竟快了多少？切换分位点，曲线、对照表和一图流一起更新。再看 480 次配对里有几次真的变快了。
 
 <p align="center">
   <a href="https://bwly999.github.io/prism-reports/#compare"><img width="75%" alt="实验前后效果对比 · 网页实拍" src="assets/gallery/web/compare.webp"></a>
@@ -224,7 +228,7 @@ Prism 是一个中文报告设计参考库，收录 **11 套完整报告**、**1
 
 1. **选一份材料相近的报告。** 打开案例，选好指标、样本或实验档位。点「复用模板」，下载网页版式或一图流版式，复制对应的指令。
 2. **让 AI 读你的原始材料。** 把 HTML、指令和自己的数据一起交给 AI。网页本身不调用模型。也可以下载 [Prism Skill](https://bwly999.github.io/prism-reports/Prism-skill.zip)，解压后使用内含的 22 份 HTML 和 11 份指令，或查看 [写作与验收规则](skill/prism-reports/SKILL.md)。
-3. **核对后再分享。** 检查样本范围、单位、前后值和图中结论。点击「一图流」可预览、放大并下载 PNG。「导出报告」还可保存 CSV 或离线交互网页。
+3. **核对后再分享。** 检查样本范围、单位、前后值和图中结论。点击「一图流」可切换阅读和全图模式，也可下载 PNG。「导出报告」还可保存 CSV 或离线交互网页。
 
 > 只分享一份报告时，选「复用模板」里的只读 HTML 或单张 PNG。交互 HTML 会包含整个案例库和当前选项。线上链接定位到模板及视图，重新打开后使用示例默认参数。
 

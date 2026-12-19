@@ -58,3 +58,22 @@ body[data-page="library"] :is(#components,#charts):hover{text-decoration:underli
 @media(max-width:510px){#export{font-size:0;gap:0}#viewPNG{font-size:12px;gap:5px}#sections:has(button:nth-child(6)) button{font-size:11px}#browse{padding:0 7px}.actions{gap:6px}}
 @media(max-width:385px){#browse svg{display:none}#viewPNG svg{display:none}#sections:has(button:nth-child(6)) button{font-size:10.5px}.hdr .brand{font-size:18px}#browse,#viewPNG{font-size:11.5px}#export,#reuse{padding:0 7px}.hdr{gap:6px}.filters{gap:9px}.filters button{font-size:11px}.libTop h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* The five frequent reports come first in both editions. */
+.libraryPage{padding-top:clamp(26px,3vw,44px)}
+.shelfTitle{display:flex;align-items:center;gap:13px;margin:0 0 18px;font-size:18px;letter-spacing:-.02em}
+.shelf+.shelfTitle{border-top:1px solid #ddd;margin-top:42px;padding-top:31px}
+@media(min-width:1025px){
+ .primaryShelf.thumbweb{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:30px}
+ .primaryShelf.thumbweb .book{grid-column:span 2}
+ .primaryShelf.thumbweb .book:nth-child(-n+2){grid-column:span 3}
+ .primaryShelf.thumbweb .book:nth-child(-n+2) .previewBox{aspect-ratio:1.86}
+ .primaryShelf.thumbpaper{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .otherShelf.thumbpaper{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px;margin-inline:auto}
+}
+@media(max-width:680px){
+ .shelfTitle{font-size:16px;margin-bottom:13px}
+ .shelf+.shelfTitle{margin-top:27px;padding-top:21px}
+ .libraryPage{padding-top:24px}
+ .filters{margin-block:16px}
+}

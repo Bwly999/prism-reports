@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 def verify_kit():
     with urlopen(SITE + 'Prism-skill.zip', timeout=60) as response:
         data = response.read()
+    assert data == (ROOT / 'build/Prism-skill.zip').read_bytes(), 'Online kit and tested archive differ'
     with ZipFile(BytesIO(data)) as archive:
         assert archive.testzip() is None
         refs = 'prism-reports/references/'
@@ -36,13 +37,14 @@ def verify(browser, width, height):
     assert page.locator('#components').get_attribute('href') == SITE + 'sections/'
     assert page.locator('#charts').get_attribute('href') == SITE + 'charts/'
     keys = page.eval_on_selector_all('.book', 'cards=>cards.map(c=>c.dataset.v)')
+    assert keys[:5] == ['pr', 'issue', 'lab', 'compare', 'tech']
     assert len(set(keys)) == len(keys) == 11
     readme = (ROOT / 'README.md').read_text()
     assert page.get_by_role('heading', level=1).is_visible()
     results = {}
     for suffix in ('', '/poster'):
         page.goto(SITE + '#library' + suffix)
-        page.locator('.shelf.' + ('thumbpaper' if suffix else 'thumbweb')).wait_for()
+        page.locator('.shelf.' + ('thumbpaper' if suffix else 'thumbweb')).first.wait_for()
         page.evaluate('Promise.all([...document.images].map(img=>img.decode()))')
         links = page.eval_on_selector_all('.book', 'cards=>cards.map(c=>c.href)')
         assert links == [SITE + '#' + key + suffix for key in keys]
@@ -62,6 +64,8 @@ def verify(browser, width, height):
                 img.wait_for()
                 size = img.evaluate('el=>[el.naturalWidth, el.naturalHeight]')
                 assert size[0] == 1350 and size[1] > 1800
+                assert size == json.loads((ROOT / 'checks/validation.json').read_text())[key]
+                assert img.bounding_box()['width'] >= min(width, 450)
                 results[key]['png'] = size
                 page.keyboard.press('Escape')
                 page.wait_for_url(SITE + '#' + key)

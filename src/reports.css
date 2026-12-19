@@ -35,7 +35,7 @@ mark{color:black;background:linear-gradient(transparent 51%,#cceeff 51%,#cceeff 
 .outcomeTop h3{gap:8px;font-weight:560;font-size:15px}
 .change{display:inline-flex;border-radius:7px;gap:2px;padding:4px 7px;font:610 12.5px/1.3 var(--ui);white-space:nowrap;letter-spacing:-.015em;color:#111}
 .change svg{stroke-width:2.2}
-.gain{background:#dff7ed}.loss{background:#ffefdf}
+.flat{background:#f1f1f1}.gain{background:#dff7ed}.loss{background:#ffefdf}
 .values{font-size:clamp(21px,1.94vw,29px);font-weight:480;line-height:1.12;gap:clamp(9px,1vw,16px);letter-spacing:-.048em;margin:18px 0 21px;white-space:nowrap;color:#737373;align-items:baseline}
 .values strong{font-size:1.25em;font-weight:655;color:#000}
 .values small{font-size:14px;margin-left:5px;font-weight:500;letter-spacing:0}
@@ -69,6 +69,9 @@ mark{color:black;background:linear-gradient(transparent 51%,#cceeff 51%,#cceeff 
 .curveFlag.f1{background:black}
 .curveFlag span{position:absolute;right:16px;border-radius:5px;padding:5px 8px;color:#000;background:#eee;font-size:12px;font-weight:620}
 .f1 span{background:#bbe6ff}
+.cdfProbe.middle .f1 span{right:auto;left:16px}
+.cdfProbe.paired span{font-variant-numeric:tabular-nums}
+.cdfProbe.paired .f0 span{right:calc(38px + var(--after-width))}
 .kHead{font-size:16px;font-weight:570}
 .giant{display:block;font-size:clamp(68px,6.75vw,101px);letter-spacing:-.085em;font-weight:590;line-height:1.15;margin-top:4px}
 .giant small{font-size:.55em;letter-spacing:-.05em;margin-left:6px}
@@ -127,3 +130,48 @@ mark{color:black;background:linear-gradient(transparent 51%,#cceeff 51%,#cceeff 
 @container(max-width:370px){.prIntro .metadata span{font-size:10px}.compPair svg{width:14px}.compPair small{font-size:10px}.compKey{gap:8px}.contrastRow .change{font-size:10px;gap:0;padding:3px}.compPlot .seg button{font-size:11px}.compPair b{font-size:15px}.compKey p{font-size:13px}}
 @media print{.jumpLink,.comparisonList .outline{display:none}}
 
+
+/* Long or unbroken subjects must not run into adjacent artwork. */
+#reader :is(h1,h2,h3,p){overflow-wrap:anywhere}
+#reader h1{text-wrap:balance}
+.prIntro,.techhero>div:first-child,.compIntro>div:first-child,.issueHead>div,.herotext{min-width:0}
+.prIntro:not(:has(+.chipArt)),.herotext:only-child{width:100%;max-width:100%}
+.prIntro:only-child :is(h1,p){max-width:100%}
+.prIntro h1{max-width:92%}
+.resultBlocks{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.resultBlocks:has(>.outcome:only-child) .values{justify-content:flex-start}
+.outcomeTop{flex-wrap:wrap}
+.values{flex-wrap:wrap;row-gap:8px}
+.compIntro{gap:24px}
+.sizeSelect{flex-shrink:0}
+.plotReading{font-size:14px;line-height:1.65;margin-top:14px;color:#515151;text-wrap:pretty}
+.recallTarget{position:absolute;width:100%;border-top:1px dashed #111;pointer-events:none}
+.recallTarget span{position:absolute;right:4px;top:16px;font-weight:600;color:#111;background:#ffffffeb;padding:2px 5px;border-radius:4px}
+.recallTarget span:before{content:"";position:absolute;bottom:100%;right:12px;height:11px;border-left:1px solid #666}
+.graph .tooltip{z-index:2}
+#reader:is(.pr,.issue,.tech,.lab,.compare) :is(.method p,.finding p,.subtle,.optimum p,.sourcefoot){line-height:1.78;color:#555}
+#reader:is(.pr,.issue,.tech,.lab,.compare) :is(.method p,.finding p,.subtle,.optimum p){font-size:14.5px}
+#reader .sourcefoot{font-size:13.5px}
+@container(max-width:920px){
+ .prIntro h1{max-width:90%}
+ .prIntro p{max-width:95%}
+ .resultBlocks{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container(max-width:735px){
+ .prIntro:not(:only-child) h1,.prIntro:not(:only-child) p{max-width:50%}
+ .prIntro h1{font-size:clamp(29px,6.4cqw,34px)}
+ .compIntro p,.pr .brief p,.goals,.prIntro p,.compKey p{font-size:15px}
+ .compIntro p,.prIntro p{text-wrap:pretty}
+ .comparisonList .contrastRow{align-items:center}
+}
+@container(max-width:540px){
+ .prIntro:not(:only-child) h1{font-size:clamp(27px,7.7cqw,35px);max-width:49%}
+ .prIntro:not(:only-child) p{max-width:none}
+ .prHero:has(.chipArt){display:grid;grid-template-columns:minmax(0,1fr) 49%;align-items:center;row-gap:12px}
+ .prHero:has(.chipArt) .prIntro{display:contents}
+ .prHero:has(.chipArt) .prByline{grid-column:1/-1;grid-row:1}
+ .prHero:has(.chipArt) h1{grid-row:2;max-width:none;margin:0}
+ .prHero:has(.chipArt) .chipArt{position:relative;grid-column:2;grid-row:2;height:clamp(106px,33cqw,155px);width:107%;right:auto;margin-block:-13px}
+ .prHero:has(.chipArt) :is(p,.metadata){grid-column:1/-1;margin:0}
+ .prHero:has(.chipArt) .metadata{margin-top:3px}
+}

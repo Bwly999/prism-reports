@@ -23,7 +23,9 @@ const extraHints={
  bundle:['变更前的文件与传输需求','体积目标与兼容性条件','逐档体积与回读校验','使用淡紫背景、立体文件与印刷刻度。只讲背景、目标、效果，缩减率和内容一致性同等重要。']
 }
 let group='全部',mode='web',lastReport=null
-const libraryKeys=['weekly','brief','cost','outage','cache','bundle','pr','lab','issue','compare','tech']
+const everyday=['pr','issue','lab','compare','tech']
+const more=['weekly','outage','cost','cache','brief','bundle']
+const libraryKeys=[...everyday,...more]
 function route(key){
  return key+(mode==='paper'?'/poster':'')
 }
@@ -34,11 +36,16 @@ function catalog(){
  <div class="libTop"><div><h1>报告案例库<sup>${tabs.length}</sup></h1></div>
  <div class="seg">${[['web','Monitor','网页'],['paper','Image','一图流']].map(([k,i,t])=>`<button data-op="display" data-v="${k}" aria-pressed="${mode===k}">${I(i,16)}${t}</button>`).join('')}</div></div>
  <div class="filters">${filters.map(g=>`<button data-op="filter" data-v="${g}" aria-pressed="${group===g}">${g}</button>`).join('')}</div>
- <div class="shelf thumb${mode}">${keys.map(k=>{
+ ${group==='全部'?shelf(everyday,'常用报告','primaryShelf')+shelf(more,'更多场景','otherShelf'):shelf(keys)}
+ </div>`
+}
+function shelf(keys,title='',style=''){
+ const label=title?`<h2 class="shelfTitle">${title}</h2>`:''
+ return `${label}<div class="shelf thumb${mode} ${style}">${keys.map(k=>{
   const d=tabs.find(r=>r.key===k),photo=INPUT.thumb?.[mode]?.[k]
   return `<a class="book" href="#${route(k)}" data-op="nav" data-v="${route(k)}"><div class="previewBox hue-${k}">${photo?`<img alt="" src="${photo}">`:''}</div>
   <div class="bookName"><div><h3>${d.h}</h3><span>${d.title}　 /　${styles[k][0]}</span></div>${I('ArrowUpRight',19)}</div></a>`
- }).join('')}</div></div>`
+ }).join('')}</div>`
 }
 function selectLibrary(op,v){
  if(op==='display'){
@@ -78,7 +85,7 @@ function navigate(path){
   reader.innerHTML=catalog()
  }else{
   const nav=$('#sections')
-  nav.innerHTML=tabs.filter(t=>!!t.extra===!!d.extra).map(t=>button('nav',t.icon,t.title,t.key,t===d?'active':'')).join('')
+  nav.innerHTML=(d.extra?more:everyday).map(k=>tabs.find(t=>t.key===k)).map(t=>button('nav',t.icon,t.title,t.key,t===d?'active':'')).join('')
   const btn=nav.querySelector('.active')
   btn.setAttribute('aria-current','page')
   nav.scrollLeft=btn.offsetLeft-nav.clientWidth/2+btn.clientWidth/2

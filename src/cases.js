@@ -143,7 +143,7 @@ function chosenEvent(){
  const [m,title,detail]=events.find(r=>r[0]===choices.minute)
  return `<div class="eventDetail"><strong>${timeAt(m)}　${title}</strong><p>${detail}</p></div>`
 }
-const reviewSteps=[['用户影响','09:35 至 09:53 共有 1,826 次请求失败，占这 18 分钟请求量的 10.14%。没有用户去重信息。'],['根因判断','连接池超时是排查线索。回滚后恢复支持版本相关的判断，还需对照两版配置和等待时长。'],['下一次发布','先在小流量下回放，比较两版连接等待分布，增加按版本统计的错误率告警。']]
+const reviewSteps=[['用户影响','09:35 至 09:53 共有 1,826 次请求失败，占这 18 分钟请求量的 10.14%。没有用户去重信息。'],['根因判断','错误数在回滚前已开始下降。连接池超时是线索，仅凭恢复时间无法确定根因。'],['下一次发布','先在小流量下回放，比较两版连接等待分布，增加按版本统计的错误率告警。']]
 function outageReport(){
  return `<div class="folio logbook">
  <div class="eventTitle"><div>${keyline('INC–018　/　POSTMORTEM','模拟故障')}
@@ -157,7 +157,7 @@ function outagePaper(){
  return `<div class="eventTitle"><h1>发布后的 <span>18</span> 分钟</h1></div><p>09:35 至 09:53，18,000 次请求中有 <b>1,826 次失败</b>。峰值错误率 21.1%，回滚后服务恢复。</p>
  <section><h2>每分钟失败请求数</h2>${pulse()}${chosenEvent()}</section>
  <section><h2>事件时间线</h2><div class="incidentList">${events.map(([m,t])=>`<div><b>${timeAt(m)}</b>${t}<span>${errors[m]} 次失败</span></div>`).join('')}</div></section>
- <section><h2>还需要验证什么？</h2><p>日志指向连接池等待超时。回滚后的恢复支持版本相关的判断。建议在小流量下对照两版配置与等待分布，验证触发条件。</p></section>`
+ <section><h2>还需要验证什么？</h2><p>错误数在回滚前已开始下降，根因仍待确认。日志出现连接池等待超时，建议在小流量下对照两版配置与等待时长。</p></section>`
 }
 
 const caps=[16,32,64,128],policy=['FIFO','LRU','LFU']
