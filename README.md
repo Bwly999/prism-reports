@@ -1,42 +1,196 @@
-# Prism 中文报告案例库
+[![Prism 中文报告设计系统 · 交互网页、一图流与 AI 写作指令](docs/cover.webp)](https://bwly999.github.io/prism-reports/)
 
-用近期 Chrome 或 Edge 打开 index.html，点左上角「案例库」。也可以用 index.html#library 直达全部案例。网页和一图流均可在库内切换预览。点选任意样图后可在同组内切换，或者通过「案例库」挑选其他场景。默认首页保留向量检索 PR 报告。
+<p align="center">
+  <strong><a href="https://bwly999.github.io/prism-reports/">打开在线案例库 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">浏览全部一图流</a>　 ·　 <a href="https://bwly999.github.io/prism-reports/Prism-skill.zip">下载版式与 Skill</a>　 ·　 <a href="#复用模板">复用指南</a>
+</p>
 
-## 按材料挑版式
+Prism 收录 **11 套中文报告模板**。同一份材料，在网页里可以切换指标、核对样本，在一图流里可以直接读到结论、证据和限制。每套都有两份独立 HTML 版式和一条可编辑的 AI 指令。
 
-| 键名 | 场景与风格 | 适合回答的问题 | 可试的操作 |
-|---|---|---|---|
-| weekly | 研发周报 · 台历周刊 | 交付了哪些，还差什么 | 点击周一至周五的交付记录 |
-| brief | 摘要评测 · 人文书刊 | 哪种方法保留了最终决定 | 核对第 4 条和第 10 条纪要 |
-| cost | 调用成本 · 薄荷账单 | 缓存能节省多少预算 | 从 0% 调到 100%，核对月费构成 |
-| outage | 故障复盘 · 事件时间线 | 何时恶化，何时恢复 | 切换 4 个事件，核对分钟曲线 |
-| cache | 缓存选型 · 像素矩阵 | 流量变化会不会改变推荐 | 容量选 32，切换固定热点和热点迁移 |
-| bundle | PR 报告 · 浅紫工艺 | 压缩后还原是否无误 | 对照 1、6、9 级的压缩效果 |
-| pr | PR 报告 · 银白科技 | 改动是否达标，有什么代价 | 进入同一实验的前后对比 |
-| lab | 实验报告 · 点阵实验室 | 实验假设在哪些条件下成立 | 图表切换延迟、吞吐量和召回率 |
-| issue | 问题分析 · 样本格阵 | 结果遗漏发生在哪一步 | 改变搜索分区数，观察被找回的结果 |
-| compare | 实验前后对比 · 极简双线 | 同条件下究竟快了多少 | 切换 20 档规模和 4 个分位数 |
-| tech | 技术分析 · 透明线框 | 精度和延迟的约束如何平衡 | 调整参数，图示和约束判断联动 |
+| 我想回答的问题 | 直接打开模板 |
+| --- | --- |
+| [项目沟通](#项目沟通) · 这次改动带来了什么？ | [性能优化](https://bwly999.github.io/prism-reports/#pr)　[文件压缩](https://bwly999.github.io/prism-reports/#bundle)　[研发周报](https://bwly999.github.io/prism-reports/#weekly) |
+| [评测研究](#评测研究) · 哪些结果经得起对照？ | [实验报告](https://bwly999.github.io/prism-reports/#lab)　[前后对比](https://bwly999.github.io/prism-reports/#compare)　[摘要评测](https://bwly999.github.io/prism-reports/#brief)　[调用成本](https://bwly999.github.io/prism-reports/#cost) |
+| [问题诊断](#问题诊断) · 异常出现在哪一步？ | [问题分析](https://bwly999.github.io/prism-reports/#issue)　[故障复盘](https://bwly999.github.io/prism-reports/#outage) |
+| [工程决策](#工程决策) · 在限制条件下怎么选？ | [技术分析](https://bwly999.github.io/prism-reports/#tech)　[缓存选型](https://bwly999.github.io/prism-reports/#cache) |
 
-每种模板都有直达地址，例如 index.html#cost。视觉风格与案例一一对应。库中缩略图是默认状态的预览，导出会使用当前选择。
+**第一次使用**，可以沿着同一组实验数据，从 [PR 的收益](https://bwly999.github.io/prism-reports/#pr) 看 [同批查询的前后差异](https://bwly999.github.io/prism-reports/#compare)，再追到 [一条漏检记录](https://bwly999.github.io/prism-reports/#issue)。下面每组左图打开交互网页，右图打开可下载的长图。
 
-## 换成自己的内容
+## 项目沟通
 
-1. 打开需要的案例，根据材料设置指标、档位或样本。点「复用模板」，下载「网页版式」及「一图流版式」，再复制可编辑指令。
-2. 把版式、指令和原始材料一起交给 AI。要求重写例文、证据、图表和结论。示例网页在本地运行，没有接入 AI 或私有数据服务。
-3. 点「一图流」可以放大检查并下载 PNG。「导出报告」可另存交互网页、PNG、CSV。交互网页含 11 个场景及当前选择，只读 HTML 和 PNG 只含所选案例。分享前请确认范围。
+### 01　PR 报告 · 银白科技
 
-## 文件
+改动达到目标了吗？一起看延迟、吞吐量和召回率，再点「查看实验对比」核对代价。
 
-- library.png 汇总 11 个案例。desktop/ 为完整桌面截图，posters/ 为导出 PNG。templates/ 中的 键名.html 是静态网页版式，键名-poster.html 是一图流版式。图版画布宽 450 CSS 像素。
-- prompts/ 收录 11 份中文指令。skill/prism-reports 是支持 SKILL.md 的工具可以读取的技能，未自动安装。
-- data/ 包含实验数据、演示记录与复现脚本。所有编号和业务目标均为示例。周报、故障是模拟记录，费用基于假设单价。文本评测、缓存回放和压缩实测使用自编或合成材料。口径详见验证记录.md。
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#pr"><img width="73%" alt="向量检索性能优化 · 网页实拍" src="assets/gallery/web/pr.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#pr/poster"><img width="23%" alt="向量检索性能优化 · 一图流" src="assets/gallery/paper/pr.webp"></a>
+</p>
 
-## 从仓库重建
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#pr)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#pr/poster)
 
-在仓库根目录运行 python build.py，浏览器打开 build/index.html 即可。需要 Python 3，数据和素材已随源码提供。
+### 02　PR 报告 · 浅紫工艺
 
-- 复核数据用 python audit.py。重新生成新增案例用 python data/cases.py。重跑旧的向量实验用 python data/benchmark.py，计时会随负载变化。原始数据会被覆盖，建议在另一个副本中重跑，并同步核对手写解释及测量值。
-- 修改页面后运行 python build.py、python gallery.py、python build.py，依次生成页面、刷新图库缩略图、内嵌缩略图。图片脚本需要 ImageMagick。art.cjs、prism_art.py 和 case_art.py 是可选的主视觉生成脚本，使用 Node.js、Playwright 或 Blender。重做两份主视觉时，输出 PNG 后用 ImageMagick 转成同名 WebP，质量 96。
-- 生成发布包用 python audit.py > checks/data-audit.log、python test.py > checks/test.log 和 python package.py。测试使用 NumPy、Pillow、Playwright、Chromium 以及中文字体。浏览器默认位置 /usr/bin/chromium。
-- 生成的成品与技能参考页由打包程序整理，仓库主要跟踪源码、内嵌资源与核验记录。独立下载的压缩包已附成品，无需重复运行脚本。
+文件小了多少，还原后是否一致？切换三个压缩级别，把体积变化和校验结果放在一起。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#bundle"><img width="73%" alt="CSV 导出压缩 · 网页实拍" src="assets/gallery/web/bundle.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#bundle/poster"><img width="23%" alt="CSV 导出压缩 · 一图流" src="assets/gallery/paper/bundle.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#bundle)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#bundle/poster)
+
+### 03　研发周报 · 台历周刊
+
+哪一项交付顺延了？点选周一至周五，查看每天的交付记录和下一步安排。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#weekly"><img width="73%" alt="工作台研发周报 · 网页实拍" src="assets/gallery/web/weekly.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#weekly/poster"><img width="23%" alt="工作台研发周报 · 一图流" src="assets/gallery/paper/weekly.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#weekly)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#weekly/poster)
+
+## 评测研究
+
+### 04　实验报告 · 点阵实验室
+
+实验假设在哪些规模下成立？在同一张图上切换延迟、吞吐量与召回率。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#lab"><img width="76%" alt="向量检索性能优化实验 · 网页实拍" src="assets/gallery/web/lab.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#lab/poster"><img width="20%" alt="向量检索性能优化实验 · 一图流" src="assets/gallery/paper/lab.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#lab)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#lab/poster)
+
+### 05　实验前后对比 · 极简双线
+
+同一批查询究竟快了多少？选择样本规模和分位点，比较两条分布曲线及逐条配对的结果。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#compare"><img width="75%" alt="实验前后效果对比 · 网页实拍" src="assets/gallery/web/compare.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#compare/poster"><img width="21%" alt="实验前后效果对比 · 一图流" src="assets/gallery/paper/compare.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#compare)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#compare/poster)
+
+### 06　摘要评测 · 人文书刊
+
+两种选句规则，哪种保留了最终决定？翻到第 4 条和第 10 条纪要，对照原文与人工标注。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#brief"><img width="75%" alt="哪句话值得留下？ · 网页实拍" src="assets/gallery/web/brief.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#brief/poster"><img width="21%" alt="哪句话值得留下？ · 一图流" src="assets/gallery/paper/brief.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#brief)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#brief/poster)
+
+### 07　调用成本 · 薄荷账单
+
+命中缓存能省多少预算？调整缓存比例，核对三项费用和每月合计。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#cost"><img width="75%" alt="模型调用成本 · 网页实拍" src="assets/gallery/web/cost.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#cost/poster"><img width="21%" alt="模型调用成本 · 一图流" src="assets/gallery/paper/cost.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#cost)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#cost/poster)
+
+## 问题诊断
+
+### 08　问题分析 · 样本格阵
+
+整体召回率超过 99%，为什么一次查询只找到一半？选中异常样本，扩大搜索范围验证原因。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#issue"><img width="74%" alt="召回率背后的漏检问题 · 网页实拍" src="assets/gallery/web/issue.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#issue/poster"><img width="22%" alt="召回率背后的漏检问题 · 一图流" src="assets/gallery/paper/issue.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#issue)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#issue/poster)
+
+### 09　故障复盘 · 事件时间线
+
+故障何时恶化，何时恢复？沿时间线切换四个事件，核对干预前后的失败请求数。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#outage"><img width="75%" alt="发布后的 18 分钟 · 网页实拍" src="assets/gallery/web/outage.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#outage/poster"><img width="21%" alt="发布后的 18 分钟 · 一图流" src="assets/gallery/paper/outage.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#outage)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#outage/poster)
+
+## 工程决策
+
+### 10　技术分析 · 透明线框
+
+搜索多少个分区才合适？拖动滑块，让路径图、召回率和延迟上限联动。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#tech"><img width="75%" alt="IVF 索引的精度与成本 · 网页实拍" src="assets/gallery/web/tech.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#tech/poster"><img width="21%" alt="IVF 索引的精度与成本 · 一图流" src="assets/gallery/paper/tech.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#tech)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#tech/poster)
+
+### 11　缓存选型 · 像素矩阵
+
+流量分布变了，推荐方案会变吗？把容量设为 32，对照固定热点和热点迁移两种负载。
+
+<p align="center">
+  <a href="https://bwly999.github.io/prism-reports/#cache"><img width="76%" alt="三种缓存策略怎么选？ · 网页实拍" src="assets/gallery/web/cache.webp"></a>
+  <a href="https://bwly999.github.io/prism-reports/#cache/poster"><img width="20%" alt="三种缓存策略怎么选？ · 一图流" src="assets/gallery/paper/cache.webp"></a>
+</p>
+
+[体验网页 ↗](https://bwly999.github.io/prism-reports/#cache)　 ·　 [打开一图流 ↗](https://bwly999.github.io/prism-reports/#cache/poster)
+
+## 复用模板
+
+1. **选一份材料相近的报告。** 打开案例，选好指标、样本或实验档位。点「复用模板」，下载网页版式或一图流版式，复制对应的指令。
+2. **让 AI 读你的原始材料。** 把 HTML、指令和自己的数据一起交给 AI。网页本身不调用模型。也可以下载 [Prism Skill](https://bwly999.github.io/prism-reports/Prism-skill.zip)，解压后使用内含的 22 份 HTML 和 11 份指令，或查看 [写作与验收规则](skill/prism-reports/SKILL.md)。
+3. **核对后再分享。** 检查样本范围、单位、前后值和图中结论。点击「一图流」可预览、放大并下载 PNG。「导出报告」还可保存 CSV 或离线交互网页。
+
+> 只分享一份报告时，选「复用模板」里的只读 HTML 或单张 PNG。交互 HTML 会包含整个案例库和当前选项。线上链接定位到模板及视图，重新打开后使用示例默认参数。
+
+可以把这段话和材料一起交给 AI，再按实际场景替换方括号。
+
+```text
+用所附 Prism 版式整理一份[报告类型]，帮助[读者]决定[要做的决定]。
+只使用所附原始材料。标明关键数字的出处、单位和样本范围，分开写事实、推断与建议。
+遇到会改变结论的证据缺口，每次只问我一个问题。替换全部示例文案和数字。
+交付响应式 HTML 和一张手机可读的 PNG。复算前后差异，检查两版结论一致。
+```
+
+## 数据与验证
+
+- 向量检索使用合成数据的本地计时，共 [9,600 对原始观测](data/raw.csv)。[摘要评测、缓存回放和压缩实验](data/cases.py) 使用自编或合成材料。周报与故障是模拟记录，账单采用假设单价。
+- [验证记录](验证记录.md) · [布局与导出测试](checks/validation.json) · [线上链接检查](checks/pages.json) · [后续设计方向](docs/roadmap.md)
+
+<details>
+<summary><strong>在本地构建和更新案例库</strong></summary>
+
+需要 Python 3。运行以下命令后，用近期版本的 Chrome 或 Edge 打开 `build/index.html`。字体、样本和插图已内嵌，无需服务器。
+
+```sh
+python build.py
+```
+
+- 用 `#library` 浏览网页，用 `#library/poster` 浏览长图。单篇直达链接使用 `#pr`、`#pr/poster` 等锚点。
+- 以下完整检查需要 NumPy、Pillow、Playwright、系统 Chromium 和中文字体。刷新缩略图与封面还需要 ImageMagick。
+
+```sh
+python audit.py
+python gallery.py
+python docs/cover.py
+python build.py
+python test.py
+python package.py
+```
+
+`data/benchmark.py` 会覆盖实验计时，`data/cases.py` 会重建案例数据。复现实验时请使用单独副本，计时会随负载变化。更新数据后同步复核文字结论、图表和测试预期。
+
+发布目录为 [gh-pages 分支](https://github.com/Bwly999/prism-reports/tree/gh-pages) 的根目录。运行 `python publish.py --push` 可依次构建、审核数据、运行测试、打包并推送到发布分支。只有发布分支更新才会触发 GitHub Pages 自动构建，单独推送 `main` 不会发布。[部署记录](https://github.com/Bwly999/prism-reports/actions) 可查看发布进度。上线后运行 `python check_pages.py`，核对公网 HTML 摘要与全部入口。
+
+</details>
+
+[回到在线案例库 ↑](https://bwly999.github.io/prism-reports/)　 ·　 [Inter 字体许可](assets/inter-license.txt)　 ·　 [Lucide 图标许可](assets/icons-license.txt)

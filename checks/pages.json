@@ -1,0 +1,170 @@
+{
+  "1440": {
+    "sha256": "fcc8b2b0b34221443404f08610551b36f01fd3e2bdb6fd2ce0cfc8c08a4febb4",
+    "reports": {
+      "weekly": {
+        "title": "工作台研发周报 · Prism",
+        "png": [
+          1350,
+          2655
+        ]
+      },
+      "brief": {
+        "title": "哪句话值得留下？ · Prism",
+        "png": [
+          1350,
+          2913
+        ]
+      },
+      "cost": {
+        "title": "模型调用成本 · Prism",
+        "png": [
+          1350,
+          2850
+        ]
+      },
+      "outage": {
+        "title": "发布后的 18 分钟 · Prism",
+        "png": [
+          1350,
+          2955
+        ]
+      },
+      "cache": {
+        "title": "三种缓存策略怎么选？ · Prism",
+        "png": [
+          1350,
+          3099
+        ]
+      },
+      "bundle": {
+        "title": "CSV 导出压缩 · Prism",
+        "png": [
+          1350,
+          2568
+        ]
+      },
+      "pr": {
+        "title": "向量检索性能优化 · Prism",
+        "png": [
+          1350,
+          2562
+        ]
+      },
+      "lab": {
+        "title": "向量检索性能优化实验 · Prism",
+        "png": [
+          1350,
+          3054
+        ]
+      },
+      "issue": {
+        "title": "召回率背后的漏检问题 · Prism",
+        "png": [
+          1350,
+          2796
+        ]
+      },
+      "compare": {
+        "title": "实验前后效果对比 · Prism",
+        "png": [
+          1350,
+          2835
+        ]
+      },
+      "tech": {
+        "title": "IVF 索引的精度与成本 · Prism",
+        "png": [
+          1350,
+          2835
+        ]
+      }
+    }
+  },
+  "390": {
+    "sha256": "fcc8b2b0b34221443404f08610551b36f01fd3e2bdb6fd2ce0cfc8c08a4febb4",
+    "reports": {
+      "weekly": {
+        "title": "工作台研发周报 · Prism",
+        "png": [
+          1350,
+          2655
+        ]
+      },
+      "brief": {
+        "title": "哪句话值得留下？ · Prism",
+        "png": [
+          1350,
+          2913
+        ]
+      },
+      "cost": {
+        "title": "模型调用成本 · Prism",
+        "png": [
+          1350,
+          2850
+        ]
+      },
+      "outage": {
+        "title": "发布后的 18 分钟 · Prism",
+        "png": [
+          1350,
+          2955
+        ]
+      },
+      "cache": {
+        "title": "三种缓存策略怎么选？ · Prism",
+        "png": [
+          1350,
+          3099
+        ]
+      },
+      "bundle": {
+        "title": "CSV 导出压缩 · Prism",
+        "png": [
+          1350,
+          2568
+        ]
+      },
+      "pr": {
+        "title": "向量检索性能优化 · Prism",
+        "png": [
+          1350,
+          2562
+        ]
+      },
+      "lab": {
+        "title": "向量检索性能优化实验 · Prism",
+        "png": [
+          1350,
+          3054
+        ]
+      },
+      "issue": {
+        "title": "召回率背后的漏检问题 · Prism",
+        "png": [
+          1350,
+          2796
+        ]
+      },
+      "compare": {
+        "title": "实验前后效果对比 · Prism",
+        "png": [
+          1350,
+          2835
+        ]
+      },
+      "tech": {
+        "title": "IVF 索引的精度与成本 · Prism",
+        "png": [
+          1350,
+          2835
+        ]
+      }
+    }
+  },
+  "kit": {
+    "bytes": 9350146,
+    "sha256": "d0c1f86a593cde4453ce62515b3adc6ba3ec9af3451d9dd1fd0c3951e2a2a5fc"
+  }
+}

@@ -22,8 +22,11 @@ const extraHints={
  cache:['候选策略、流量与容量','同序列的回放记录','各档胜负及适用边界','用黑白点阵突出命中率，用对照表揭示变化。准确读数放在点阵旁，说明取整规则。'],
  bundle:['变更前的文件与传输需求','体积目标与兼容性条件','逐档体积与回读校验','使用淡紫背景、立体文件与印刷刻度。只讲背景、目标、效果，缩减率和内容一致性同等重要。']
 }
-let group='全部',mode='web',lastReport='pr'
+let group='全部',mode='web',lastReport=null
 const libraryKeys=['weekly','brief','cost','outage','cache','bundle','pr','lab','issue','compare','tech']
+function route(key){
+ return key+(mode==='paper'?'/poster':'')
+}
 function catalog(){
  const keys=libraryKeys.filter(k=>group==='全部'||styles[k][1]===group)
  const filters=['全部','项目沟通','评测研究','问题诊断','工程决策']
@@ -33,12 +36,15 @@ function catalog(){
  <div class="filters">${filters.map(g=>`<button data-op="filter" data-v="${g}" aria-pressed="${group===g}">${g}</button>`).join('')}</div>
  <div class="shelf thumb${mode}">${keys.map(k=>{
   const d=tabs.find(r=>r.key===k),photo=INPUT.thumb?.[mode]?.[k]
-  return `<a class="book" href="#${k}" data-op="nav" data-v="${k}"><div class="previewBox hue-${k}">${photo?`<img alt="" src="${photo}">`:''}</div>
+  return `<a class="book" href="#${route(k)}" data-op="nav" data-v="${route(k)}"><div class="previewBox hue-${k}">${photo?`<img alt="" src="${photo}">`:''}</div>
   <div class="bookName"><div><h3>${d.h}</h3><span>${d.title}　 /　${styles[k][0]}</span></div>${I('ArrowUpRight',19)}</div></a>`
  }).join('')}</div></div>`
 }
 function selectLibrary(op,v){
- if(op==='display')mode=v
+ if(op==='display'){
+  mode=v
+  history.replaceState(null,'','#'+route('library'))
+ }
  else group=v
  $('#reader').innerHTML=catalog()
  $('#reader button[data-op="'+op+'"][aria-pressed=true]').focus({preventScroll:true})
@@ -47,19 +53,25 @@ function libraryHeader(){
  $('#browse').innerHTML=I('LayoutGrid',16)+'案例库<span>'+tabs.length+'</span>'
  $('#back').innerHTML=I('ArrowRight',16)+'返回报告'
 }
-function navigate(key){
+function navigate(path){
+ const poster=path.endsWith('/poster')
+ const key=poster?path.slice(0,-7):path
  const d=tabs.find(t=>t.key===key)
- if(!d&&key!=='library')return navigate('pr')
+ if(!d&&key!=='library')return navigate('library')
  const isLib=key==='library'
  if(d)current=d
  const prior=document.body.dataset.page
- if(isLib&&current)lastReport=current.key
+ if(isLib){
+  mode=poster?'paper':'web'
+  if(current)lastReport=current.key
+ }
  document.title=(isLib?'报告案例库':current.h)+' · Prism'
  document.body.dataset.page=key
  $('#browse').setAttribute('aria-pressed',isLib)
  $('#sections').hidden=isLib
  $('.actions').hidden=isLib
- $('#back').hidden=!isLib
+ $('#back').hidden=!isLib||!lastReport
+ $('#repo').hidden=!isLib||!!lastReport
  const reader=$('#reader')
  reader.className=key
  if(isLib){
@@ -75,7 +87,8 @@ function navigate(key){
  }
  $('#popover').hidden=true
  window.scrollTo(0,0)
- if(location.hash!=='#'+key)try{history[prior?'pushState':'replaceState'](null,'','#'+key)}catch{}
+ if(location.hash!=='#'+path)try{history[prior?'pushState':'replaceState'](null,'','#'+path)}catch{}
+ if(poster&&!isLib)openPoster()
 }
 function reportId(){return current.id||{pr:'PR #128',issue:'RCA–008',compare:'EXP–024',lab:'EXP–024',tech:'IVF–FLAT'}[current.key]}
 function extraFoot(){return current.note}

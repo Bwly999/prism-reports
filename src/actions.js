@@ -16,11 +16,19 @@ ${ins[3]}
 用白底和黑字，深色只用黑色。用浅灰细线、浅蓝、薄荷或杏色区分层级，保留充分的空白。沿用「${styles[key][0]}」的字阶与留白。提供离线可用的响应式 HTML 和适合手机阅读的单张 PNG。先核对原始数据、口径、单位和舍入，再打开 390px 与 1440px 的网页和导出 PNG 检查可读性，附可复核的证据。每个数字应能在材料中定位或复算。缺失证据标注未验证，不沿用示例数据。如缺少决定结论的资料，每次只问我一个问题。`
 }
 const menu=$('#menu'),modal=$('#sheet'),popover=$('#popover')
-$('#home').onclick=()=>navigate('pr')
+$('#home').onclick=()=>navigate('library')
 $('#viewPNG').innerHTML=I('Image',16)+'一图流'
 $('#viewPNG').title='预览一图流'
 $('#export').setAttribute('aria-label','导出报告')
-modal.addEventListener('close',()=>{if(modal.querySelector('#toast'))document.body.appendChild($('#toast'));modal.className='';modal.innerHTML=''})
+modal.addEventListener('close',()=>{
+ if(modal.open)return
+ if(modal.classList.contains('preview')&&location.hash==='#'+current.key+'/poster'){
+  history.replaceState(null,'','#'+current.key)
+ }
+ if(modal.querySelector('#toast'))document.body.appendChild($('#toast'))
+ modal.className=''
+ modal.innerHTML=''
+})
 $('#export').innerHTML=I('Download',16)+'导出报告'+I('ChevronDown',15)
 $('#reuse').innerHTML=I('Copy',16)+'复用模板'
 $('#reuse').title='复用模板'
@@ -104,13 +112,17 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#export')){toggleMenu(menu.hidden);return}
  toggleMenu()
  if(e.target.closest('#reuse')){reuse();return}
- if(e.target.closest('#viewPNG')){await openPoster();return}
+ if(e.target.closest('#viewPNG')){
+  history.replaceState(null,'','#'+current.key+'/poster')
+  await openPoster()
+  return
+ }
  if(!b)return
  const {op,v}=b.dataset
  switch(op){
  case 'nav':
   if(b.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey))return
-  e.preventDefault();navigate(v);break
+  e.preventDefault();navigate(v==='library'?route(v):v);break
  case 'back':navigate(lastReport);break
  case 'display':case 'filter':selectLibrary(op,v);break
  case 'choose':choose(b);break
@@ -150,7 +162,7 @@ document.addEventListener('click',async e=>{
  }
 })
 addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu();popover.hidden=true}})
-addEventListener('hashchange',()=>{if(modal.open)modal.close();toggleMenu();navigate(location.hash.slice(1)||'pr')})
+addEventListener('hashchange',()=>{if(modal.open)modal.close();toggleMenu();navigate(location.hash.slice(1)||START)})
 let start=START
 if(document.documentElement.dataset.initial){
  const conf=JSON.parse(decodeURIComponent(document.documentElement.dataset.initial))

@@ -2,6 +2,9 @@
 #browse{border:1px solid #dedede;border-radius:9px;min-height:36px;padding:0 11px;font-size:13px;gap:7px}
 #browse span{font:600 11px/17px var(--ui);border-radius:5px;padding:0 5px;background:#eee}
 #browse:hover,#browse[aria-pressed=true]{background:#f6f6f6}
+#repo{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:550;font-size:14px;text-decoration:none}
+#repo::after{content:"↗";font-size:16px}
+#repo:hover{text-decoration:underline}
 #back{margin-left:auto;flex-direction:row-reverse}
 .hdr{gap:clamp(12px,1.7vw,26px);width:min(94%,1410px)}
 #sections{gap:clamp(16px,1.65vw,27px);margin-left:0}

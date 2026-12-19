@@ -35,8 +35,8 @@ with sync_playwright() as p:
   with page.expect_download(timeout=15000) as f:page.locator(f'#menu [data-op="{op}"]').click()
   return f.value.path()
  result['views']=[]
- page.click('#browse')
- check(page.locator('.book').count()==11,'library count')
+ check(page.locator('.book').count()==11,'library is the home page')
+ check(not page.is_visible('#back') and page.is_visible('#repo'),'no previous report on first visit')
  page.evaluate("Promise.all([...document.images].map(x=>x.decode()))")
  page.screenshot(path=str(dest/'library.png'),full_page=True)
  for category,n in [('评测研究',4),('项目沟通',3),('问题诊断',2),('工程决策',2),('全部',11)]:
@@ -48,7 +48,16 @@ with sync_playwright() as p:
  for w in [320,390,768,1024,1440]:
   page.set_viewport_size({'width':w,'height':970})
   check(page.evaluate('document.body.scrollWidth<=innerWidth'),'library width '+str(w))
+ check(page.url.endswith('#library/poster'),'poster gallery link')
+ page.locator('.book[data-v="issue/poster"]').click()
+ page.wait_for_selector('.imgStage img')
+ check(page.url.endswith('#issue/poster'),'poster deep link')
+ click('close')
+ page.wait_for_url('**/#issue')
+ page.click('#browse')
  click('display','web')
+ click('nav','pr')
+ page.click('#browse')
  click('back')
  check(page.locator('#reader.pr').count()==1,'exit library')
  for key in pages:

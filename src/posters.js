@@ -50,7 +50,7 @@ function comparisonPoster(){
 }
 let posterBlob=null
 async function openPoster(){
- const btn=$('#viewPNG')
+ const btn=$('#viewPNG'),key=current.key
  btn.disabled=true
  modal.className='preview'
  modal.innerHTML=`<div class="dialogHead"><h2>${current.title} · 一图流</h2><button data-op="close" aria-label="关闭">${I('X',20)}</button></div>
@@ -58,13 +58,13 @@ async function openPoster(){
  modal.showModal()
  try {
  const blob=await asPNG()
- if(!modal.open||!modal.classList.contains('preview'))return
+ if(!modal.open||current.key!==key||!modal.classList.contains('preview'))return
  posterBlob=blob
  const url=URL.createObjectURL(blob)
  modal.addEventListener('close',()=>{posterBlob=null;URL.revokeObjectURL(url)},{once:true})
  const img=new Image()
  img.alt=current.title+'一图流预览';img.src=url;await img.decode()
- if(!modal.open||!modal.classList.contains('preview'))return
+ if(!modal.open||current.key!==key||!modal.classList.contains('preview'))return
  $('.imgStage').replaceChildren(img)
  $('.dialogFoot').innerHTML=`<span>${img.naturalWidth} × ${img.naturalHeight} px</span>${button('zoomImage','ZoomIn','放大','','outline')}${button('saveImage','Download','下载 PNG','','primary')}`
  }catch(err){

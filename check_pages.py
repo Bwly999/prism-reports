@@ -1,0 +1,81 @@
+"""Check the public gallery, every share link and the README against a local build."""
+import hashlib
+import json
+from io import BytesIO
+from urllib.request import urlopen
+from zipfile import ZipFile
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+SITE = 'https://bwly999.github.io/prism-reports/'
+ROOT = Path(__file__).resolve().parent
+
+def verify_kit():
+    with urlopen(SITE + 'Prism-skill.zip', timeout=60) as response:
+        data = response.read()
+    with ZipFile(BytesIO(data)) as archive:
+        assert archive.testzip() is None
+        refs = 'prism-reports/references/'
+        for key in (ROOT / 'assets/gallery/web').glob('*.webp'):
+            for suffix in ('.txt', '.html', '-poster.html'):
+                assert archive.read(refs + key.stem + suffix)
+        assert archive.read('prism-reports/SKILL.md') == (ROOT / 'skill/prism-reports/SKILL.md').read_bytes()
+        return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def verify(browser, width, height):
+    page = browser.new_page(viewport={'width': width, 'height': height})
+    page.set_default_timeout(20000)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    response = page.goto(SITE, timeout=60000)
+    assert response.ok, response.status
+    digest = hashlib.sha256(response.body()).hexdigest()
+    assert digest == hashlib.sha256((ROOT / "build/index.html").read_bytes()).hexdigest(), 'Local build and public page differ'
+    assert page.url == SITE + '#library'
+    keys = page.eval_on_selector_all('.book', 'cards=>cards.map(c=>c.dataset.v)')
+    assert len(set(keys)) == len(keys) == 11
+    readme = (ROOT / 'README.md').read_text()
+    assert page.get_by_role('heading', level=1).is_visible()
+    results = {}
+    for suffix in ('', '/poster'):
+        page.goto(SITE + '#library' + suffix)
+        page.locator('.shelf.' + ('thumbpaper' if suffix else 'thumbweb')).wait_for()
+        page.evaluate('Promise.all([...document.images].map(img=>img.decode()))')
+        links = page.eval_on_selector_all('.book', 'cards=>cards.map(c=>c.href)')
+        assert links == [SITE + '#' + key + suffix for key in keys]
+        for key, link in zip(keys, links):
+            variant = 'paper' if suffix else 'web'
+            image_path = f'assets/gallery/{variant}/{key}.webp'
+            assert (ROOT / image_path).is_file()
+            assert any(f'href="{link}"' in line and f'src="{image_path}"' in line
+                       for line in readme.splitlines()), link
+            page.goto(link)
+            page.locator('#reader.' + key).wait_for()
+            page.evaluate('document.fonts.ready')
+            assert page.url == link
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), link
+            if suffix:
+                img = page.locator('dialog[open] .imgStage img')
+                img.wait_for()
+                size = img.evaluate('el=>[el.naturalWidth, el.naturalHeight]')
+                assert size[0] == 1350 and size[1] > 1800
+                results[key]['png'] = size
+                page.keyboard.press('Escape')
+                page.wait_for_url(SITE + '#' + key)
+            else:
+                results[key] = {'title': page.title()}
+                assert page.locator('#reader h1').count() == 1
+            print(width, key + suffix, flush=True)
+    assert not errors, errors
+    page.close()
+    return {'sha256': digest, 'reports': results}
+
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+        report = {str(w): verify(browser, w, h) for w, h in [(1440, 970), (390, 844)]}
+        browser.close()
+    assert report['1440'] == report['390']
+    report['kit'] = verify_kit()
+    (ROOT / 'checks/pages.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
