@@ -1,0 +1,5 @@
+20 cohorts verified / 9,600 pairs / QPS, P50, P95, recall and candidate count
+100k vectors {'size': 100000, 'a': {'p95': 5.3043, 'p50': 3.84433, 'qps': 244.31, 'recall': 100, 'candidates': 100000}, 'b': {'p95': 1.17833, 'p50': 0.7512, 'qps': 1186.44, 'recall': 99.04166666666667, 'candidates': 12507.494}}
+Top 10 hits {5: 1, 8: 2, 9: 37, 10: 440}
+Impacted queries 40 Missing results 46
+Verified all ten sweep counts and three traces

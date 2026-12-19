@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+/build/
+/proofs/
+/checks/*
+!/checks/validation.json
+!/checks/test.log
+!/checks/data-audit.log
+/skill/prism-reports/references/*
+!/skill/prism-reports/references/.gitkeep
+.DS_Store

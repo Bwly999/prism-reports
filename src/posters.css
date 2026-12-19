@@ -1,0 +1,84 @@
+.paper{width:450px;padding:0 26px;overflow:hidden;background:white;color:black;font:15px/1.65 var(--ui)}
+.paperHeading,.paperEnd,.paperHeading>div,.paperEnd span,.pLead,.pTake,.pGoals,.pGoals span,.pTable>div,.iLead,.iStats,.iTitle,.iBench{display:flex;align-items:center}
+.paperHeading{padding:19px 0 17px;border-bottom:1px solid #ddd;height:62px}
+.paperHeading>div{font-size:19px;letter-spacing:-.8px;gap:6px;font-weight:740}
+.paperHeading svg{width:24px;height:24px}
+.paperHeading>span{margin-left:13px;padding-left:13px;border-left:1px solid #ddd;font-size:13px;font-weight:550;line-height:16px}
+.paperHeading em{margin-left:auto;font:600 13px/1 var(--mono);letter-spacing:.02em}
+.paperEnd{justify-content:space-between;font-size:12px;color:#666;padding:14px 0 17px;border-top:1px solid #ddd;margin-top:18px}
+.paperEnd span{gap:7px}
+.paper p{font-size:15.5px;line-height:1.75;letter-spacing:.002em;color:#444;text-wrap:pretty;margin-top:9px}
+.paper b{color:#000;font-weight:630}
+.pLead{position:relative;height:166px}
+.paper h1{font-size:37px;line-height:1.13;letter-spacing:-.05em;margin:10px 0 0;font-weight:735}
+.paper .chipArt{width:72%;right:-6%;top:0;height:100%}
+.paper .chipArt img{height:102%;left:0;top:0}
+.paper .chipArt .plan{background-size:11px 11px}
+.paper .chipArt .axis{opacity:.8}
+.pTake{padding:12px 20px 13px 13px;justify-content:space-between;background:linear-gradient(110deg,#ebf8ff,#d5efff);border-radius:14px}
+.pTake>div{display:flex;align-items:center;gap:1px;font-size:49px;line-height:1.15;font-weight:630;letter-spacing:-.072em}
+.pTake svg{stroke-width:2}
+.pTake span{font-size:14px;line-height:1.5;text-align:right}
+.pTake b{font-size:16px;letter-spacing:-.02em}
+.paper section{margin-top:18px}
+.paper section+section,.paper-issue section,.paper-compare section{padding-top:17px;border-top:1px solid #ddd}
+.paper h2{font-size:19px;letter-spacing:-.02em}
+.paper .ordinal,.paper .ordinal>span{gap:11px}.paper .ordinal>span{font-size:13px}
+.pGoals{justify-content:space-between;margin-top:11px}
+.pGoals span{font-size:15px;gap:7px}.pGoals svg{background:#dff7ed;border-radius:50%;width:20px;height:20px;padding:3px;stroke-width:2.5}
+.pTable{margin-top:9px}
+.pTable>div{display:grid;grid-template-columns:1.28fr .85fr .95fr 1.12fr;gap:4px;text-align:right;padding:8px 0;border-bottom:1px solid #eee;font-size:16px;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.pTable>div:first-child{font-size:12.5px;color:#666;padding:4px 0 7px}
+.pTable>div:last-child{border-bottom:0}
+.pTable>div>:first-child{text-align:left;font-size:14px}
+.pTable>div:not(:first-child)>:nth-child(2){color:#666}
+.pTable strong{font-size:18px;font-weight:650}
+.pTable .change{font-size:13px;gap:3px;vertical-align:middle}
+.pNotes{color:#676767;font-size:12.5px;line-height:1.6;margin-top:6px;text-wrap:pretty}
+.iLead,.iStats,.iTitle,.iBench{justify-content:space-between}
+.iLead{padding-top:24px;align-items:start}
+.iLead h1{font-size:34px;line-height:1.24;margin:0}
+.iLead .tag{margin-top:7px}
+.iStats{margin:21px 0 10px;font-size:15px;align-items:baseline}
+.iStats strong,.iStats b{font-size:33px;line-height:1.1;letter-spacing:-.05em;font-weight:645}
+.iStats b{background:linear-gradient(transparent 62%,#ffdfc6 62%,#ffdfc6 92%,transparent 92%)}
+.paper .dotgrid{gap:3px}.paper .dotgrid i{border-radius:1.2px}
+.paper .dotkey{margin-top:10px;gap:0;justify-content:space-between;font-size:12px}
+.paper .dotkey span:before{border-radius:2px}
+.iTitle>span{font-size:13px;color:#555}
+.miniRanks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0 12px}
+.miniRanks>span{display:grid;justify-items:center;row-gap:4px;padding:8px 0;border-radius:6px;background:#e3f8ef;font-size:14px;line-height:1.2}
+.miniRanks .skip{background:#ffead9}
+.iBench{background:#fff4e9;border-radius:10px;padding:13px 15px;margin:13px 0 10px;align-items:stretch}
+.iBench>div{font-size:13px;color:#575757}.iBench b{display:block;font-size:19px;letter-spacing:-.04em}
+.iBench>div+div{border-left:1px solid #eadfd3;padding-left:18px}
+.paper-compare .pTake{margin-block:20px}
+.paper-compare .cdf{height:162px;margin-left:30px;margin-bottom:42px}
+.paper-compare .pairKey{margin-bottom:9px}
+.preview{width:min(95vw,690px);padding:0;overflow:hidden;border-radius:16px}
+.preview .dialogHead,.preview .dialogFoot{padding:14px 19px}
+.preview .dialogHead h2{font-size:17px}
+.preview .dialogFoot span{margin-right:auto;font-size:13px;color:#666}
+.imgStage{display:flex;align-items:flex-start;justify-content:center;overflow:auto;max-height:calc(90dvh - 132px);padding:16px;background:#f4f4f4}
+.imgStage img{max-height:calc(90dvh - 166px);max-width:100%;width:auto;box-shadow:0 3px 14px #0001}
+.imgStage.zoomed img{max-height:none;width:100%}
+@media(max-width:540px){.preview .dialogFoot{gap:6px;padding:10px}.preview .dialogFoot span{font-size:11px}.preview .dialogFoot button{font-size:12px;padding-inline:7px}.imgStage{padding:7px}.imgStage.zoomed{justify-content:flex-start}.imgStage.zoomed img{width:510px;max-width:none;flex-shrink:0}}
+.still button:disabled{opacity:1;cursor:default}
+
+
+.labCover{height:144px;display:flex;align-items:center;position:relative}
+.labCover h1{font-size:34px;line-height:1.21;margin:0;z-index:1}
+.labCover img{width:81%;height:98%;position:absolute;right:-6%;top:1%;mask-image:linear-gradient(90deg,transparent 17%,#000 46%)}
+.paper-lab>p{margin-top:1px}
+.paper-lab .chartbox{min-height:150px;margin-top:21px;margin-bottom:33px;font-size:11px}
+.paper-lab .chartbox .xTick.t1{display:none}
+.paper-lab .legrow{margin-top:10px}
+.paper-tech .wire{margin:16px 0 8px}
+.paper-tech .iBench{background:#eaf7ff;margin-top:15px;padding:14px 18px}
+.paper-tech .iBench>div+div{border-color:#cfe5ef;padding-left:26px}
+.paper-tech .iBench b{font-size:22px}
+.paper-tech .pTable>div{grid-template-columns:1fr 1.15fr 1.15fr 1fr}
+
+
+body>.paper{margin-inline:auto}
+@media(max-width:480px){.dialogFoot{flex-wrap:wrap}.dialogFoot button{flex:1}.needs{font-size:13px}.dialogHead h2{font-size:17px}#sheet:not(.preview) .dialogFoot{gap:6px}#sheet:not(.preview) .dialogFoot button{padding:0 5px}#sheet:not(.preview) .dialogFoot svg{display:none}}
