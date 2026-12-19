@@ -7,6 +7,8 @@ __pycache__/
 !/checks/pages.json
 !/checks/sections.json
 !/checks/charts.json
+!/checks/dense.json
+!/checks/dense-live.json
 !/checks/test.log
 !/checks/data-audit.log
 /skill/prism-reports/references/*

@@ -1,0 +1,128 @@
+{
+  "data": {
+    "pairings": 9600,
+    "faster": 478,
+    "halved": 476,
+    "slow_ids": [
+      276,
+      287,
+      357,
+      358,
+      436
+    ],
+    "both_complete_and_under_limit": 435,
+    "missing": 46,
+    "affected": 40,
+    "sweep_configs": 10,
+    "bootstrap_draws_per_size": 3000
+  },
+  "posters": {
+    "pr": {
+      "pixels": [
+        1488,
+        6711
+      ],
+      "nonspace_chars": 986,
+      "blocks": 5,
+      "table_rows": 11,
+      "classic_chars": 289,
+      "text_ratio": 3.41,
+      "normalized_height_ratio": 2.19
+    },
+    "issue": {
+      "pixels": [
+        1488,
+        7566
+      ],
+      "nonspace_chars": 994,
+      "blocks": 6,
+      "table_rows": 6,
+      "classic_chars": 322,
+      "text_ratio": 3.09,
+      "normalized_height_ratio": 2.34
+    },
+    "lab": {
+      "pixels": [
+        1488,
+        8181
+      ],
+      "nonspace_chars": 1305,
+      "blocks": 6,
+      "table_rows": 20,
+      "classic_chars": 379,
+      "text_ratio": 3.44,
+      "normalized_height_ratio": 2.2
+    },
+    "compare": {
+      "pixels": [
+        1488,
+        7662
+      ],
+      "nonspace_chars": 1137,
+      "blocks": 6,
+      "table_rows": 14,
+      "classic_chars": 289,
+      "text_ratio": 3.93,
+      "normalized_height_ratio": 2.43
+    },
+    "tech": {
+      "pixels": [
+        1488,
+        6387
+      ],
+      "nonspace_chars": 1065,
+      "blocks": 4,
+      "table_rows": 13,
+      "classic_chars": 310,
+      "text_ratio": 3.44,
+      "normalized_height_ratio": 2.02
+    }
+  },
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    430,
+    540,
+    650,
+    651,
+    768,
+    925,
+    926,
+    960,
+    1024,
+    1120,
+    1152,
+    1280,
+    1440,
+    1680
+  ],
+  "layout_checks": 90,
+  "filter_checks": 320,
+  "tech_checks": 10,
+  "failures": [],
+  "sha256": {
+    "index.html": "97bc3a055ac79db7f80e5c911bb3c3c49fb6500e17142fc57d7e2950accd20e4",
+    "raw.csv": "2b0f77524a3430623fe34c01cf2436925b84dabeadd0eeedc697724fb7d02cd0",
+    "bench.json": "a13b25057f4c8f427c8e22efb34a8f2d8853af11e00e5d9d83b2a27c0d702ad7",
+    "icons-license.txt": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+    "inter-license.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+    "pr.html": "64bd73126fb3b6838f58f8559fa01766d06df947e8a2c86380b91a08909a3144",
+    "pr-paper.html": "70b73408065ac9116749de27bcf9c86dc19b00f10beb29c0a21c4597158a8b32",
+    "pr.png": "9a7ec6d228eb52999d923806746a6f0ef9ebf55dae9c117b08e231d0c73bf740",
+    "issue.html": "32478e1cbf50a72190599ee6b02d4a353f2a7d16aa68f7e3188d91627e208ec8",
+    "issue-paper.html": "77e5f28a68750a4625dec51246de303a0736bb5e050adf33e96ac79d9a95c85a",
+    "issue.png": "321aa756ca0c5ec6c71c7ebb04fef5e6a68385c2380d84a8a4bcee7fe872334f",
+    "lab.html": "11e38b09290383e38457fca0f680a5c5e9e1d8f925af91a0b1350ce5aa5d1737",
+    "lab-paper.html": "1709cbf7e7913781e42b8c7e07a2241800357f8de659e876f927405265c239b3",
+    "lab.png": "37b716c8b335c8416fee11482ba4b955c6f157c1887636f831035b81cea1956e",
+    "compare.html": "6123d7364e709e0d50e7cafa9c8734908b6c5c59495c381e71000e2b1de559fc",
+    "compare-paper.html": "dc8bfb1a41dd5b6679dd12d9200fb549e02e37b979acd095ff00551da3c76578",
+    "compare.png": "975a2fdee7c0792ae4966d72be7b95d49f523cf7ee707fdff3a85dcfc30784e6",
+    "tech.html": "d292caf3e29cc5ea1bb5a5032dc9ba069d9225ac2e917c91ae88adb9b5cabac5",
+    "tech-paper.html": "53cd84631566a5d398a046ab3bd889f7d2db71adefab0494da01cc1219340cd5",
+    "tech.png": "4be77e02fe2d4eb4363e0a1360185702963550680293cbda38706b35e323f858",
+    "Prism-Dense.zip": "d00096f6fe8129f3f6b8d1536ba31a55781e8e4bbec4e53245efc2b4bcf40d80"
+  }
+}

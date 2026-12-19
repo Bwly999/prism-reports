@@ -1,0 +1,60 @@
+{
+  "classic_home_sha256": "13f72a5f9fab395506362869913f0fb8df090a3506f22403a6f7e32dd2bf3bfe",
+  "files": [
+    "index.html",
+    "raw.csv",
+    "bench.json",
+    "icons-license.txt",
+    "inter-license.txt",
+    "pr.html",
+    "pr-paper.html",
+    "pr.png",
+    "issue.html",
+    "issue-paper.html",
+    "issue.png",
+    "lab.html",
+    "lab-paper.html",
+    "lab.png",
+    "compare.html",
+    "compare-paper.html",
+    "compare.png",
+    "tech.html",
+    "tech-paper.html",
+    "tech.png",
+    "Prism-Dense.zip"
+  ],
+  "checksums": "dense.json",
+  "views": {
+    "390": [
+      "https://bwly999.github.io/prism-reports/dense/#pr/poster",
+      "https://bwly999.github.io/prism-reports/dense/#pr",
+      "https://bwly999.github.io/prism-reports/dense/#issue/poster",
+      "https://bwly999.github.io/prism-reports/dense/#issue",
+      "https://bwly999.github.io/prism-reports/dense/#lab/poster",
+      "https://bwly999.github.io/prism-reports/dense/#lab",
+      "https://bwly999.github.io/prism-reports/dense/#compare/poster",
+      "https://bwly999.github.io/prism-reports/dense/#compare",
+      "https://bwly999.github.io/prism-reports/dense/#tech/poster",
+      "https://bwly999.github.io/prism-reports/dense/#tech"
+    ],
+    "1440": [
+      "https://bwly999.github.io/prism-reports/dense/#pr/poster",
+      "https://bwly999.github.io/prism-reports/dense/#pr",
+      "https://bwly999.github.io/prism-reports/dense/#issue/poster",
+      "https://bwly999.github.io/prism-reports/dense/#issue",
+      "https://bwly999.github.io/prism-reports/dense/#lab/poster",
+      "https://bwly999.github.io/prism-reports/dense/#lab",
+      "https://bwly999.github.io/prism-reports/dense/#compare/poster",
+      "https://bwly999.github.io/prism-reports/dense/#compare",
+      "https://bwly999.github.io/prism-reports/dense/#tech/poster",
+      "https://bwly999.github.io/prism-reports/dense/#tech"
+    ]
+  },
+  "png_downloads_at_390": [
+    "pr",
+    "issue",
+    "lab",
+    "compare",
+    "tech"
+  ]
+}

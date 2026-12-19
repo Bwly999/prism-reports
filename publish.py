@@ -39,6 +39,13 @@ def publish():
         assert Path(name).name == name
         assert hashlib.sha256((ROOT / 'build/charts' / name).read_bytes()).hexdigest() == digest
         files['charts/' + name] = 'build/charts/' + name
+    dense = json.loads((ROOT / 'checks/dense.json').read_text())
+    assert not dense['failures'] and dense['layout_checks'] == 5 * len(dense['widths'])
+    assert len(dense['sha256']) == 21
+    for name, digest in dense['sha256'].items():
+        assert Path(name).name == name
+        assert hashlib.sha256((ROOT / 'build/dense' / name).read_bytes()).hexdigest() == digest
+        files['dense/' + name] = 'build/dense/' + name
     git('fetch', 'origin', 'refs/heads/gh-pages')
     with tempfile.TemporaryDirectory(dir=ROOT / 'checks') as tmp:
         site = Path(tmp) / 'site'
@@ -46,6 +53,7 @@ def publish():
         try:
             (site / 'sections').mkdir(exist_ok=True)
             (site / 'charts').mkdir(exist_ok=True)
+            (site / 'dense').mkdir(exist_ok=True)
             for name, source in files.items():
                 shutil.copyfile(ROOT / source, site / name)
             (site / '.nojekyll').touch()
@@ -63,7 +71,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--push', action='store_true', help='Update origin/gh-pages after tests')
     args = parser.parse_args()
-    for script in ('build.py', 'audit.py', 'test.py', 'sections/render.py', 'charts/render.py', 'package.py'):
+    for script in ('build.py', 'audit.py', 'test.py', 'sections/render.py', 'charts/render.py', 'dense/render.py', 'package.py'):
         subprocess.run([sys.executable, script], cwd=ROOT, check=True)
     if args.push:
         publish()

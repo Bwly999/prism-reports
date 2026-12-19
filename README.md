@@ -1,14 +1,73 @@
 [![Prism 中文报告设计系统 · 交互网页、一图流与 AI 写作指令](docs/cover.webp)](https://bwly999.github.io/prism-reports/)
 
 <p align="center">
-  <strong><a href="https://bwly999.github.io/prism-reports/">完整报告 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/sections/">设计组件 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/charts/">图表库 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">报告长图</a>　 ·　 <a href="#复用模板">复用指南</a>
+  <strong><a href="https://bwly999.github.io/prism-reports/">经典版 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/dense/">高密版 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/sections/">设计组件 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/charts/">图表库 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">报告长图</a>　 ·　 <a href="#复用模板">复用指南</a>
 </p>
 
-Prism 是一个中文报告设计参考库，收录 **11 套完整报告**、**18 个设计组件** 和 **16 幅图表**。可以从整篇报告看叙事节奏，也可以单独挑一张首屏、一组指标或一幅图。
+Prism 是一个中文报告设计参考库，收录 **11 套经典报告**、**5 套高密报告**、**18 个设计组件** 和 **16 幅图表**。可以从整篇报告看叙事节奏，也可以单独挑一张首屏、一组指标或一幅图。
 
 **常用报告**　[PR 报告](https://bwly999.github.io/prism-reports/#pr)　·　[问题分析](https://bwly999.github.io/prism-reports/#issue)　·　[实验报告](https://bwly999.github.io/prism-reports/#lab)　·　[前后对比](https://bwly999.github.io/prism-reports/#compare)　·　[技术分析](https://bwly999.github.io/prism-reports/#tech)
 
 **手机长图**　[PR 的背景、目标和效果](https://bwly999.github.io/prism-reports/#pr/poster)　·　[漏检的影响、复现和修复代价](https://bwly999.github.io/prism-reports/#issue/poster)
+
+## Prism Dense · 高密版
+
+[进入高密版 ↗](https://bwly999.github.io/prism-reports/dense/)　·　[下载五套离线模板 ↓](https://bwly999.github.io/prism-reports/dense/Prism-Dense.zip)　·　[数据与验证](dense/README.md)
+
+需要同时看结果、异常样本和适用条件时，可以从这五份报告开始。每份都提供交互网页、单独排版的长图和可编辑的 HTML。经典版继续保留原来的入口。
+
+[![PR 报告高密版预览](dense/pr-web.webp)](https://bwly999.github.io/prism-reports/dense/#pr)
+
+| 场景 | 可以从中读到什么 | 网页 | 一图流 |
+| --- | --- | --- | --- |
+| PR 报告 | P95 降低 77.8%，召回率还允许漏几条？ | [网页 ↗](https://bwly999.github.io/prism-reports/dense/#pr) | [长图 ↗](https://bwly999.github.io/prism-reports/dense/#pr/poster) |
+| 问题分析 | 为什么召回率达到 99.04%，仍有 40 次查询受影响？ | [网页 ↗](https://bwly999.github.io/prism-reports/dense/#issue) | [长图 ↗](https://bwly999.github.io/prism-reports/dense/#issue/poster) |
+| 实验报告 | 20 档规模里，哪 4 档同时达到速度和精度目标？ | [网页 ↗](https://bwly999.github.io/prism-reports/dense/#lab) | [长图 ↗](https://bwly999.github.io/prism-reports/dense/#lab/poster) |
+| 前后对比 | 整体变快了，哪两次请求反而更慢？ | [网页 ↗](https://bwly999.github.io/prism-reports/dense/#compare) | [长图 ↗](https://bwly999.github.io/prism-reports/dense/#compare/poster) |
+| 技术分析 | 延迟预算为 2 ms 时，8、12、16 个分区怎么选？ | [网页 ↗](https://bwly999.github.io/prism-reports/dense/#tech) | [长图 ↗](https://bwly999.github.io/prism-reports/dense/#tech/poster) |
+
+<details>
+<summary>PR 报告 · 查看完整一图流</summary>
+
+[![PR 报告一图流](dense/pr-paper.webp)](https://bwly999.github.io/prism-reports/dense/#pr/poster)
+
+</details>
+
+<details>
+<summary>问题分析 · 查看网页和完整一图流</summary>
+
+[![问题分析网页预览](dense/issue-web.webp)](https://bwly999.github.io/prism-reports/dense/#issue)
+
+[![问题分析一图流](dense/issue-paper.webp)](https://bwly999.github.io/prism-reports/dense/#issue/poster)
+
+</details>
+
+<details>
+<summary>实验报告 · 查看网页和完整一图流</summary>
+
+[![实验报告网页预览](dense/lab-web.webp)](https://bwly999.github.io/prism-reports/dense/#lab)
+
+[![实验报告一图流](dense/lab-paper.webp)](https://bwly999.github.io/prism-reports/dense/#lab/poster)
+
+</details>
+
+<details>
+<summary>前后对比 · 查看网页和完整一图流</summary>
+
+[![前后对比网页预览](dense/compare-web.webp)](https://bwly999.github.io/prism-reports/dense/#compare)
+
+[![前后对比一图流](dense/compare-paper.webp)](https://bwly999.github.io/prism-reports/dense/#compare/poster)
+
+</details>
+
+<details>
+<summary>技术分析 · 查看网页和完整一图流</summary>
+
+[![技术分析网页预览](dense/tech-web.webp)](https://bwly999.github.io/prism-reports/dense/#tech)
+
+[![技术分析一图流](dense/tech-paper.webp)](https://bwly999.github.io/prism-reports/dense/#tech/poster)
+
+</details>
 
 ## 图表设计库
 
@@ -266,6 +325,7 @@ python build.py
 python test.py
 python sections/render.py
 python charts/render.py
+python dense/render.py
 python package.py
 ```
 
