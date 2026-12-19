@@ -1,5 +1,7 @@
 """Build and test Prism. Only --push publishes the allowlisted Pages files."""
 import argparse
+import json
+import hashlib
 from pathlib import Path
 import shutil
 import subprocess
@@ -21,15 +23,25 @@ def git(*args, cwd=ROOT):
 
 
 def publish():
+    report = json.loads((ROOT / 'checks/sections.json').read_text())
+    assert not report['failures'] and len(report['poster_pixels']) == 6
+    for name, digest in report['sha256'].items():
+        assert hashlib.sha256((ROOT / 'build/sections' / name).read_bytes()).hexdigest() == digest
+    names = ['index.html', 'Prism-sections.zip']
+    for key in report['poster_pixels']:
+        names.append(f'poster-{key}.png')
+        names.extend(f'{kind}-{key}.html' for kind in ('hero','metrics','compare','poster'))
+    files = {**FILES, **{f'sections/{name}': f'build/sections/{name}' for name in names}}
     git('fetch', 'origin', 'refs/heads/gh-pages')
     with tempfile.TemporaryDirectory(dir=ROOT / 'checks') as tmp:
         site = Path(tmp) / 'site'
         git('worktree', 'add', '--detach', str(site), 'FETCH_HEAD')
         try:
-            for name, source in FILES.items():
+            (site / 'sections').mkdir(exist_ok=True)
+            for name, source in files.items():
                 shutil.copyfile(ROOT / source, site / name)
             (site / '.nojekyll').touch()
-            git('add', '--', '.nojekyll', *FILES, cwd=site)
+            git('add', '--', '.nojekyll', *files, cwd=site)
             if not git('diff', '--cached', '--name-only', cwd=site):
                 print('Pages is up to date.')
                 return
@@ -43,7 +55,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--push', action='store_true', help='Update origin/gh-pages after tests')
     args = parser.parse_args()
-    for script in ('build.py', 'audit.py', 'test.py', 'package.py'):
+    for script in ('build.py', 'audit.py', 'test.py', 'sections/render.py', 'package.py'):
         subprocess.run([sys.executable, script], cwd=ROOT, check=True)
     if args.push:
         publish()

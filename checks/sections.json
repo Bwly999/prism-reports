@@ -1,0 +1,44 @@
+{
+  "widths": [
+    320,
+    390,
+    450,
+    640,
+    768,
+    1160,
+    1440
+  ],
+  "poster_pixels": {
+    "silver": [
+      1350,
+      3360
+    ],
+    "glass": [
+      1350,
+      3369
+    ],
+    "journal": [
+      1350,
+      3993
+    ],
+    "press": [
+      1350,
+      3717
+    ],
+    "grid": [
+      1350,
+      3090
+    ],
+    "ink": [
+      1350,
+      3258
+    ]
+  },
+  "component_checks": 168,
+  "gallery_checks": 48,
+  "failures": [],
+  "sha256": {
+    "index.html": "53f38e930a2cc6c555b17f6ac37befc4e169e5265282d334c583dd1866dc7bfc",
+    "Prism-sections.zip": "a4940d96877344246e4b75e16f7660d532390c25cee3c20fe91cece4fdbf549b"
+  }
+}

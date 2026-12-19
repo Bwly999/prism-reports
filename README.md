@@ -1,10 +1,52 @@
 [![Prism 中文报告设计系统 · 交互网页、一图流与 AI 写作指令](docs/cover.webp)](https://bwly999.github.io/prism-reports/)
 
 <p align="center">
-  <strong><a href="https://bwly999.github.io/prism-reports/">打开在线案例库 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">浏览全部一图流</a>　 ·　 <a href="https://bwly999.github.io/prism-reports/Prism-skill.zip">下载版式与 Skill</a>　 ·　 <a href="#复用模板">复用指南</a>
+  <strong><a href="https://bwly999.github.io/prism-reports/">完整报告 ↗</a></strong>　 ·　 <strong><a href="https://bwly999.github.io/prism-reports/sections/">设计组件 ↗</a></strong>　 ·　 <a href="https://bwly999.github.io/prism-reports/#library/poster">报告长图</a>　 ·　 <a href="#复用模板">复用指南</a>
 </p>
 
-Prism 收录 **11 套中文报告模板**。同一份材料，在网页里可以切换指标、核对样本，在一图流里可以直接读到结论、证据和限制。每套都有两份独立 HTML 版式和一条可编辑的 AI 指令。
+Prism 是一个中文报告设计参考库。浏览 **11 套完整报告**，或从 **18 个独立组件** 中挑一张首屏、一组指标和一张对比图。每套设计都可以查看手机版式和一图流。
+
+## 设计组件
+
+同一组向量检索数据，六种视觉表达。想看一项改动能带来多大提升，先看「黑黄构成」。想知道总体指标背后遗漏了什么，打开「逐条观察」。
+
+[报告首屏](https://bwly999.github.io/prism-reports/sections/#hero)　 ·　 [核心指标](https://bwly999.github.io/prism-reports/sections/#metrics)　 ·　 [前后对比](https://bwly999.github.io/prism-reports/sections/#compare)　 ·　 [一图流](https://bwly999.github.io/prism-reports/sections/#poster)　 ·　 [下载设计合集 ↓](https://bwly999.github.io/prism-reports/sections/Prism-sections.zip)
+
+[![银色扭带、八层折光、实验手记、逐条观察、黑黄构成、山间留白的网页首屏](docs/sections-hero.webp)](https://bwly999.github.io/prism-reports/sections/#hero)
+
+| 设计 | 首屏 | 核心指标 | 前后对比 | 长图 |
+| --- | --- | --- | --- | --- |
+| **银色扭带** | [金属雕塑](https://bwly999.github.io/prism-reports/sections/#hero/silver) | [微型趋势图](https://bwly999.github.io/prism-reports/sections/#metrics/silver) | [刻度条](https://bwly999.github.io/prism-reports/sections/#compare/silver) | [全图](https://bwly999.github.io/prism-reports/sections/#poster/silver) |
+| **八层折光** | [玻璃叠片](https://bwly999.github.io/prism-reports/sections/#hero/glass) | [半透明卡片](https://bwly999.github.io/prism-reports/sections/#metrics/glass) | [分位数曲线](https://bwly999.github.io/prism-reports/sections/#compare/glass) | [全图](https://bwly999.github.io/prism-reports/sections/#poster/glass) |
+| **实验手记** | [期刊图文](https://bwly999.github.io/prism-reports/sections/#hero/journal) | [精确数表](https://bwly999.github.io/prism-reports/sections/#metrics/journal) | [箱线图](https://bwly999.github.io/prism-reports/sections/#compare/journal) | [全图](https://bwly999.github.io/prism-reports/sections/#poster/journal) |
+| **逐条观察** | [样本点阵](https://bwly999.github.io/prism-reports/sections/#hero/press) | [漏检分组](https://bwly999.github.io/prism-reports/sections/#metrics/press) | [配对结果](https://bwly999.github.io/prism-reports/sections/#compare/press) | [全图](https://bwly999.github.io/prism-reports/sections/#poster/press) |
+| **黑黄构成** | [超大数字](https://bwly999.github.io/prism-reports/sections/#hero/grid) | [数字索引](https://bwly999.github.io/prism-reports/sections/#metrics/grid) | [吞吐量条形图](https://bwly999.github.io/prism-reports/sections/#compare/grid) | [全图](https://bwly999.github.io/prism-reports/sections/#poster/grid) |
+| **山间留白** | [山景版画](https://bwly999.github.io/prism-reports/sections/#hero/ink) | [分区刻度](https://bwly999.github.io/prism-reports/sections/#metrics/ink) | [面积对比](https://bwly999.github.io/prism-reports/sections/#compare/ink) | [全图](https://bwly999.github.io/prism-reports/sections/#poster/ink) |
+
+<details>
+<summary>展开六款核心指标预览</summary>
+
+[![六款核心指标设计](docs/sections-metrics.webp)](https://bwly999.github.io/prism-reports/sections/#metrics)
+
+</details>
+
+<details>
+<summary>展开六款前后对比预览</summary>
+
+[![六款前后对比设计](docs/sections-compare.webp)](https://bwly999.github.io/prism-reports/sections/#compare)
+
+</details>
+
+<details>
+<summary>展开六款一图流预览</summary>
+
+[![六款一图流设计](docs/sections-poster.webp)](https://bwly999.github.io/prism-reports/sections/#poster)
+
+</details>
+
+在设计详情中切换「桌面 / 手机」，按左右方向键换设计，按 Esc 返回目录。[设计合集](https://bwly999.github.io/prism-reports/sections/Prism-sections.zip) 包含 18 个独立 HTML 组件、6 份长图版式、6 张 PNG 和离线目录。可直接打开 HTML 查看，字形取决于本机中文字体。
+
+## 完整报告
 
 | 我想回答的问题 | 直接打开模板 |
 | --- | --- |
@@ -164,12 +206,12 @@ Prism 收录 **11 套中文报告模板**。同一份材料，在网页里可以
 ## 数据与验证
 
 - 向量检索使用合成数据的本地计时，共 [9,600 对原始观测](data/raw.csv)。[摘要评测、缓存回放和压缩实验](data/cases.py) 使用自编或合成材料。周报与故障是模拟记录，账单采用假设单价。
-- [验证记录](验证记录.md) · [布局与导出测试](checks/validation.json) · [线上链接检查](checks/pages.json) · [后续设计方向](docs/roadmap.md)
+- [验证记录](验证记录.md) · [布局与导出测试](checks/validation.json) · [线上链接检查](checks/pages.json) · [组件说明](sections/README.md) · [组件测试](checks/sections.json)
 
 <details>
 <summary><strong>在本地构建和更新案例库</strong></summary>
 
-需要 Python 3。运行以下命令后，用近期版本的 Chrome 或 Edge 打开 `build/index.html`。字体、样本和插图已内嵌，无需服务器。
+需要 Python 3。运行以下命令后，用近期版本的 Chrome 或 Edge 打开 `build/index.html`。Inter 字体、样本和插图已内嵌，无需服务器。
 
 ```sh
 python build.py
@@ -184,6 +226,7 @@ python gallery.py
 python docs/cover.py
 python build.py
 python test.py
+python sections/render.py
 python package.py
 ```
 

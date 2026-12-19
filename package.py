@@ -29,8 +29,8 @@ def write(path,pairs,base):
   print(path,len(z.namelist()),z.testzip(),os.stat(path).st_size)
   assert z.testzip()==None
 write(out/'Prism-skill.zip',[(p,p.relative_to('skill')) for p in kit],'')
-files='README.md checks/pages.json check_pages.py publish.py 验证记录.md checks/validation.json checks/test.log build.py test.py art.cjs prism_art.py audit.py checks/data-audit.log package.py case_art.py gallery.py look.py'.split()
-pairs=[(Path(n),Path(n))for n in files]+add('src')+add('data')+add('assets')+add('docs')+[(p,p) for p in kit]
+files='README.md checks/sections.json checks/pages.json check_pages.py publish.py 验证记录.md checks/validation.json checks/test.log build.py test.py art.cjs prism_art.py audit.py checks/data-audit.log package.py case_art.py gallery.py look.py'.split()
+pairs=[(Path(n),Path(n))for n in files]+add('src')+add('data')+add('assets')+add('docs')+add('sections')+[(p,p) for p in kit]
 pairs+=[(p,p.relative_to(out))for p,n in add(out) if p.suffix not in ('.zip','.bundle') and p.name!='verification.md']
 write(out/'Prism.zip',pairs,'Prism')
 shutil.copy('验证记录.md',out/'verification.md')

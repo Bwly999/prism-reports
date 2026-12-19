@@ -33,6 +33,7 @@ def verify(browser, width, height):
     digest = hashlib.sha256(response.body()).hexdigest()
     assert digest == hashlib.sha256((ROOT / "build/index.html").read_bytes()).hexdigest(), 'Local build and public page differ'
     assert page.url == SITE + '#library'
+    assert page.locator('#components').get_attribute('href') == SITE + 'sections/'
     keys = page.eval_on_selector_all('.book', 'cards=>cards.map(c=>c.dataset.v)')
     assert len(set(keys)) == len(keys) == 11
     readme = (ROOT / 'README.md').read_text()
@@ -71,10 +72,47 @@ def verify(browser, width, height):
     page.close()
     return {'sha256': digest, 'reports': results}
 
+
+def verify_sections(browser):
+    base = SITE + 'sections/'
+    expected = json.loads((ROOT / 'checks/sections.json').read_text())
+    readme = (ROOT / 'README.md').read_text()
+    gallery = browser.new_page(viewport={'width': 1440, 'height': 970})
+    errors = []
+    gallery.on('pageerror', lambda error: errors.append(str(error)))
+    response = gallery.goto(base)
+    assert response.ok
+    assert hashlib.sha256(response.body()).hexdigest() == expected['sha256']['index.html']
+    with urlopen(gallery.locator('#kit').get_attribute('href'), timeout=60) as response:
+        package = response.read()
+    assert hashlib.sha256(package).hexdigest() == expected['sha256']['Prism-sections.zip']
+    downloads = set()
+    with ZipFile(BytesIO(package)) as archive:
+        assert archive.testzip() is None
+        for kind in ['hero', 'metrics', 'compare', 'poster']:
+            gallery.goto(base + '#' + kind)
+            gallery.locator(f'.sample[href="#{kind}/silver"]').wait_for()
+            links = gallery.eval_on_selector_all('.sample', 'cards => cards.map(c=>c.href)')
+            assert links == [base + '#' + kind + '/' + key for key in expected['poster_pixels']]
+            for link in links:
+                assert link in readme, link
+                gallery.goto(link)
+                key = link.split('/')[-1]
+                gallery.locator(f'.files a[href="{kind}-{key}.html"]').wait_for()
+                for name in gallery.locator('.files a').evaluate_all('els=>els.map(el=>el.getAttribute("href"))'):
+                    with urlopen(base + name, timeout=30) as response:
+                        assert response.read() == archive.read('Prism-sections/' + name), name
+                    downloads.add(name)
+            print(kind, 'validated', flush=True)
+    assert len(downloads) == 30 and not errors, errors
+    gallery.close()
+    return {'views': 24, 'verified_files': sorted(downloads), 'sha256': expected['sha256']}
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
         report = {str(w): verify(browser, w, h) for w, h in [(1440, 970), (390, 844)]}
+        report['sections'] = verify_sections(browser)
         browser.close()
     assert report['1440'] == report['390']
     report['kit'] = verify_kit()

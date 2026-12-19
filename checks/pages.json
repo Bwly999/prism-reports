@@ -1,6 +1,6 @@
 {
   "1440": {
-    "sha256": "fcc8b2b0b34221443404f08610551b36f01fd3e2bdb6fd2ce0cfc8c08a4febb4",
+    "sha256": "0f27f8bcda4cc668cf03579f9e3b60c834660acb0febb2bd70f77c0adda1dfba",
     "reports": {
       "weekly": {
         "title": "工作台研发周报 · Prism",
@@ -82,7 +82,7 @@
     }
   },
   "390": {
-    "sha256": "fcc8b2b0b34221443404f08610551b36f01fd3e2bdb6fd2ce0cfc8c08a4febb4",
+    "sha256": "0f27f8bcda4cc668cf03579f9e3b60c834660acb0febb2bd70f77c0adda1dfba",
     "reports": {
       "weekly": {
         "title": "工作台研发周报 · Prism",
@@ -163,8 +163,47 @@
       }
     }
   },
+  "sections": {
+    "views": 24,
+    "verified_files": [
+      "compare-glass.html",
+      "compare-grid.html",
+      "compare-ink.html",
+      "compare-journal.html",
+      "compare-press.html",
+      "compare-silver.html",
+      "hero-glass.html",
+      "hero-grid.html",
+      "hero-ink.html",
+      "hero-journal.html",
+      "hero-press.html",
+      "hero-silver.html",
+      "metrics-glass.html",
+      "metrics-grid.html",
+      "metrics-ink.html",
+      "metrics-journal.html",
+      "metrics-press.html",
+      "metrics-silver.html",
+      "poster-glass.html",
+      "poster-glass.png",
+      "poster-grid.html",
+      "poster-grid.png",
+      "poster-ink.html",
+      "poster-ink.png",
+      "poster-journal.html",
+      "poster-journal.png",
+      "poster-press.html",
+      "poster-press.png",
+      "poster-silver.html",
+      "poster-silver.png"
+    ],
+    "sha256": {
+      "index.html": "53f38e930a2cc6c555b17f6ac37befc4e169e5265282d334c583dd1866dc7bfc",
+      "Prism-sections.zip": "a4940d96877344246e4b75e16f7660d532390c25cee3c20fe91cece4fdbf549b"
+    }
+  },
   "kit": {
-    "bytes": 9350146,
-    "sha256": "d0c1f86a593cde4453ce62515b3adc6ba3ec9af3451d9dd1fd0c3951e2a2a5fc"
+    "bytes": 9353150,
+    "sha256": "ad34cfaf58da5c9c61ba0196be0c7cd917ff0519e48e5cda746f821d8bcbf529"
   }
 }

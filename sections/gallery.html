@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用同一次向量检索实验，展示六种中文报告设计。18 个首屏、指标和对比组件，附 6 张一图流。">
+<title>设计组件 · Prism</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M2 36L20 3h11L14 36zm16 0L31 12l8 24z'/%3E%3C/svg%3E">
+<style>@@theme@@</style>
+<style>@@ui@@</style>
+</head>
+<body>
+<header class="mast"><div class="wide">
+<a class="brand" aria-label="Prism 案例库" href="https://bwly999.github.io/prism-reports/">@@brand@@</a>
+<a class="go" href="https://bwly999.github.io/prism-reports/">案例库</a>
+<a class="go on" href="#hero" aria-current="page">设计组件</a>
+<a class="action" id="kit" href="https://bwly999.github.io/prism-reports/sections/Prism-sections.zip" download>下载合集</a>
+</div></header>
+<main class="wide">
+<div id="intro">
+  <h1>报告设计组件<sup>18</sup></h1>
+  <p>同一组向量检索实验，六种视觉风格。</p>
+</div>
+<div id="crumbs" hidden></div>
+<div class="category"><nav aria-label="组件类型" id="types"></nav><a class="origin" href="https://bwly999.github.io/prism-reports/#lab">查看原实验</a></div>
+<div id="collection"></div>
+<div id="detail" hidden></div>
+<footer class="end"><span>Prism　/　合成向量实验　·　480 次配对查询</span>
+<a href="https://github.com/Bwly999/prism-reports#readme">GitHub ↗</a></footer>
+</main>
+@@inc@@
+<script>
+const {kinds,styles,icons}=@@prefs@@
+const $=sel=>document.querySelector(sel)
+const ids=Object.keys(styles)
+const mobile='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5.5" y="2" width="13" height="20" rx="2"/><path d="M10.5 18.7h3"/></svg>'
+$('#kit').insertAdjacentHTML('afterbegin',icons.Download)
+$('.origin').insertAdjacentHTML('beforeend',icons.ArrowUpRight)
+let screen=matchMedia('(max-width:640px)').matches?'mobile':'desktop'
+let active,styleId,sourceY=0
+function piece(id,kind){
+ if(kind==='poster')return ['hero','metrics','compare'].map(k=>piece(id,k)).join('')+'<footer class="credit">PRISM　/　向量检索实验<span>合成向量 · 单线程 CPU 实测</span></footer>'
+ return document.getElementById(id+'-'+kind).innerHTML
+}
+function link(k,id){return '#'+k+(id?'/'+id:'')}
+function browse(){
+ const isPaper=active==='poster'
+ $('#collection').className=isPaper?'sheets':'samples'
+ $('#collection').innerHTML=ids.map((id,i)=>{
+  const [title,category]=styles[id]
+  return '<a class="sample" aria-label="查看'+title+'的'+kinds[active]+'" href="'+link(active,id)+'">'+
+   '<div class="tile"><div aria-hidden="true" class="sheet">'+piece(id,active)+'</div></div>'+
+   '<div class="caption"><span class="serial">0'+(i+1)+'</span><b>'+title+'</b><span class="label">'+category+'</span>'+icons.ArrowUpRight+'</div></a>'
+ }).join('')
+}
+function switcher(){
+ const i=ids.indexOf(styleId)
+ const prev=ids[(i+ids.length-1)%ids.length],next=ids[(i+1)%ids.length]
+ return '<div class="switcher"><a href="'+link(active,prev)+'" aria-label="上一款">'+icons.ChevronLeft+'</a><span>0'+(i+1)+' / 06</span><a href="'+link(active,next)+'" aria-label="下一款">'+icons.ChevronRight+'</a></div>'
+}
+function inspect(){
+ const [name,category,caption]=styles[styleId]
+ const isPaper=active==='poster'
+ $('#crumbs').innerHTML='<div><a href="'+link(active)+'">'+icons.ChevronLeft+'全部设计</a><h1>'+name+'</h1><span class="label">'+category+'</span></div>'+switcher()
+ const toggle=isPaper?'': '<div class="device">'+[['desktop',icons.Monitor,'桌面'],['mobile',mobile,'手机']].map(([key,ic,label])=>'<button type="button" data-screen="'+key+'" aria-pressed="'+(screen===key)+'">'+ic+label+'</button>').join('')+'</div>'
+ const downloads='<div class="files"><a href="'+active+'-'+styleId+'.html" download>'+icons.Download+'HTML</a>'+(isPaper?'<a href="poster-'+styleId+'.png" download>'+icons.Download+'PNG</a>':'')+'</div>'
+ $('#detail').innerHTML='<div class="tools">'+toggle+downloads+'</div><div class="stage '+(isPaper?'paper':screen)+'"><div class="sheet">'+piece(styleId,active)+'</div></div><p class="captionText">'+caption+'</p>'
+}
+function render(){
+ const last=styleId
+ const [kind,id]=location.hash.slice(1).split('/')
+ active=Object.hasOwn(kinds,kind)?kind:'hero'
+ styleId=ids.includes(id)?id:null
+ document.title=[styleId&&styles[styleId][0],kinds[active],'Prism 设计组件'].filter(Boolean).join(' · ')
+ $('#types').innerHTML=Object.entries(kinds).map(([key,text])=>'<a href="'+link(key,styleId)+'" '+(key===active?'aria-current="page"':'')+'>'+text+'</a>').join('')
+ $('#collection').hidden=$('#intro').hidden=!!styleId
+ $('#crumbs').hidden=$('#detail').hidden=!styleId
+ if(styleId){
+  if(!last) sourceY=scrollY
+  $('#collection').replaceChildren()
+  inspect()
+ }else{
+  $('#detail').replaceChildren()
+  browse()
+ }
+ window.scrollTo(0,last&&!styleId?sourceY:0)
+}
+document.addEventListener('click',e=>{
+ const control=e.target.closest('[data-screen]')
+ if(control){
+  screen=control.dataset.screen
+  document.querySelectorAll('[data-screen]').forEach(btn=>btn.setAttribute('aria-pressed',control===btn))
+  $('.stage').className='stage '+screen
+ }
+})
+addEventListener('keydown',e=>{
+ if(!styleId||e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.key==='Escape')location.hash=link(active)
+ if(e.key==='ArrowRight')$('.switcher a:last-child').click()
+ if(e.key==='ArrowLeft')$('.switcher a:first-child').click()
+})
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+addEventListener('hashchange',render)
+render()
+</script>
+</body>
+</html>
